@@ -1,11 +1,11 @@
 ZEBRA PROGRAMMING BOOK - EXAMPLE VALIDATION REPORT
 ======================================================================
 
-Generated: 2026-10-22T10:36:37.838042
+Generated: 2026-11-07T18:47:14.626492
 Compiler:  C:\Projects\zebra-language\zig-out\bin\zebra.exe
 
-Total:  803
-Passed: 586
+Total:  809
+Passed: 592
 Failed: 217
 
 FAILURES
@@ -169,7 +169,7 @@ FAILURES
   14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_096abb79.zbr
       C:\Projects\zebra-language-book\examples\14b-memory-management-and-lifetimes\14b-memory-management-and-lifetimes_096abb79.zbr:2:8: error: '^Tree' is invalid — a class is already a reference; drop the 
   14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_177786cc.zbr
-      C:\Projects\zebra-language-book\examples\14b-memory-management-and-lifetimes\14b-memory-management-and-lifetimes_177786cc.zbr:6:16: error: unexpected expression token: ';'
+      C:\Projects\zebra-language-book\examples\14b-memory-management-and-lifetimes\14b-memory-management-and-lifetimes_177786cc.zbr:6:16: error: `;` follows a complete statement on the same line -- one stat
   14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_295f4141.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\14b-memory-management-and-lifetimes\14b-memory-management-and-lifetimes_295f4141__asfragment.zbr:4:17: error: undefined name: 'tmp
   14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_57c9399b.zbr
@@ -326,18 +326,18 @@ FAILURES
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_9100241f__asfragment.zbr:6:19: error: undefined name: 'text'
   appendix-b-stdlib/appendix-b-stdlib_93e2a037.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_93e2a037__asfragment.zbr:4:5: error: undefined name: 'value'
-  appendix-b-stdlib/appendix-b-stdlib_a841398e.zbr
-      as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_a841398e__asfragment.zbr:5:13: error: undefined name: 'name'
   appendix-b-stdlib/appendix-b-stdlib_a8845bbc.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_a8845bbc__asfragment.zbr:4:11: error: undefined name: 'value'
   appendix-b-stdlib/appendix-b-stdlib_b8c47de1.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_b8c47de1__asfragment.zbr:4:5: error: undefined name: 'items'
   appendix-b-stdlib/appendix-b-stdlib_bbbb70ce.zbr
-      as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_bbbb70ce__asfragment.zbr:7:20: error: unexpected expression token: ')'
+      as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_bbbb70ce__asfragment.zbr:7:20: error: `)` follows a complete statement on the same line -- one
   appendix-b-stdlib/appendix-b-stdlib_c310bc80.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_c310bc80__asfragment.zbr:4:13: error: undefined name: 'str_to_int'
   appendix-b-stdlib/appendix-b-stdlib_d8e69aa3.zbr
       C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_d8e69aa3.zbr:2:13: error: undefined name: 'divide'
+  appendix-b-stdlib/appendix-b-stdlib_db78f560.zbr
+      as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_db78f560__asfragment.zbr:5:16: error: undefined name: 'name'
   appendix-b-stdlib/appendix-b-stdlib_f3398174.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\appendix-b-stdlib\appendix-b-stdlib_f3398174__asfragment.zbr:4:15: error: undefined name: 'filename'
   appendix-c-troubleshooting/appendix-c-troubleshooting_01f7bac9.zbr
@@ -412,12 +412,12 @@ FAILURES
       `use MathUtils`: module not found -- no MathUtils.zbr (or .c / .lib / .a / .so / .dylib, libMathUtils.a/.so/.dylib, .zig) beside C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-chea
   ref-cheatsheet-syntax/ref-cheatsheet-syntax_ca15e190.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_ca15e190__asfragment.zbr:6:14: error: undefined name: 'x'
+  ref-cheatsheet-syntax/ref-cheatsheet-syntax_cba12282.zbr
+      as a fragment inside main(): C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_cba12282__asfragment.zbr:4:11: error: `,` follows a complete statement on the same lin
   ref-cheatsheet-syntax/ref-cheatsheet-syntax_d0331aea.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_d0331aea__asfragment.zbr:4:8: error: undefined name: 'x'
   ref-cheatsheet-syntax/ref-cheatsheet-syntax_f6cfe617.zbr
       as a fragment inside main(): C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_f6cfe617__asfragment.zbr:13:12: error: undefined name: 'v'
-  ref-cheatsheet-syntax/ref-cheatsheet-syntax_f9c0ad06.zbr
-      as a fragment inside main(): C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_f9c0ad06__asfragment.zbr:4:11: error: unexpected expression token: ','
   ref-cheatsheet-syntax/ref-cheatsheet-syntax_fad686e2.zbr
       C:\Projects\zebra-language-book\examples\ref-cheatsheet-syntax\ref-cheatsheet-syntax_fad686e2.zbr:1:14: error: undefined name: 'text'
   ref-patterns-common-tasks/ref-patterns-common-tasks_3fddbb95.zbr

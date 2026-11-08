@@ -1,0 +1,8 @@
+# Server with route handler: it takes the request and RETURNS the response
+def handle(req: HttpRequest): HttpResponse
+    if req.path == "/health"
+        return HttpResponse.ok("ok")
+    return HttpResponse.notFound("not found")
+
+def main()
+    Http.serve(8080, handle)

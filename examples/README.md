@@ -583,7 +583,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `20-file-io-and-system-access_eb2bdbc3.zbr` — basic example
 - `20-file-io-and-system-access_e14125ea.zbr` — basic example
 - `20-file-io-and-system-access_a6fab3da.zbr` — basic example
-- `20-file-io-and-system-access_f46780c7.zbr` — basic example
+- `20-file-io-and-system-access_f573b3d7.zbr` — basic example
 - `file-config-management.zbr` — loading and parsing configuration files
 - `file-logging.zbr` — generating timestamped log files
 - `file-data-import.zbr` — importing and exporting structured data

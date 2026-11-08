@@ -496,17 +496,18 @@ For HTTP-specific code there's a dedicated `Http` module covering both
 client and server with the right request/response abstractions:
 
 ```zebra
-# Server with route handler:
+# Server with route handler: it takes the request and RETURNS the response
+def handle(req: HttpRequest): HttpResponse
+    if req.path == "/health"
+        return HttpResponse.ok("ok")
+    return HttpResponse.notFound("not found")
+
 def main()
-    Http.serve(8080, def(req: HttpRequest, res: HttpResponse)
-        if req.path == "/health"
-            res.status = 200
-            res.body = "ok"
-        else
-            res.status = 404
-            res.body = "not found"
-    )
+    Http.serve(8080, handle)
 ```
+
+`HttpResponse.new(status, body)` builds a response with any other status code; a
+response's body is its `.text`.
 
 For a typical small server (under 1000 RPS) the server primitives are
 sufficient. For high-traffic services or HTTP/2 / HTTP/3, drop into the
