@@ -46,6 +46,7 @@ located explicitly, and the compiler itself is the only judge of validity.
 Outputs: validation-report.json, validation-report.txt, validation-baseline.txt
 """
 
+import re
 import json
 import os
 import shutil
@@ -212,7 +213,10 @@ def main() -> int:
                     msg = "as a fragment inside main(): " + fmsg
         (passed if ok else failed).append(rel)
         if not ok:
-            detail[rel] = msg[:DETAIL_WIDTH]
+            # The directory part of the example's own path is dropped before the cut: on the CI
+            # runner it was ~90 of the 200 characters, and many reports ended mid-word
+            # ("error: undefined na"). The file name and line:col stay.
+            detail[rel] = re.sub(r"(?:[A-Za-z]:)?[^\s:]*[/\\](?=[^/\\\s]+\.zbr:)", "", msg)[:DETAIL_WIDTH]
         if i % 50 == 0 or i == len(examples):
             print("  [" + str(i) + "/" + str(len(examples)) + "] " +
                   str(len(passed)) + " pass / " + str(len(failed)) + " fail")
