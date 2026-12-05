@@ -44,3 +44,15 @@ jobs:
 
       - name: Validate against the baseline
         run: python3 validate-examples.py
+
+      # The log carries only the tally; WHICH examples fail and WHY is in the report. Kept
+      # with the run (pass or fail) so a reader of a red -- or of a green with 200 baselined
+      # failures -- can see the messages without installing anything.
+      - name: Keep the validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: |
+            validation-report.txt
+            validation-report.json
