@@ -9,7 +9,7 @@
 
 ## The Big Picture
 
-Zebra's error model is **exceptions** — `throws`/`raise`/`try`/`catch`.
+Zebra's error model is **exceptions** — `throws`/`raise`/`?`/`catch`.
 The shape is inspired by Zig's error-set system (each `throws` function returns
 `anyerror!T` in the generated Zig), but enriched: `raise "msg"` carries a
 string message, and `raise "msg", obj` attaches a structured details object

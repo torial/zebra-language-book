@@ -623,10 +623,9 @@ forged ciphertext. Don't `!` the result without thinking about it.
 The `DateTime` module ships with an embedded IANA timezone table covering
 ~75 zones. `inZone("Region/City")` is an **instance** method — call it on
 a `DateTime` value (such as the one `DateTime.now()` returns), not on the
-`DateTime` module itself. `DateTime.inZone(...)` called directly on the
-module compiles under `zebra -c` but fails at full compile with `error:
-use of undeclared identifier 'DateTime'` — a checker blind spot. There's
-also no `toString()` on `DateTime`; printing a value directly dumps its
+`DateTime` module itself: `DateTime.inZone(...)` is refused, and the message
+names the module's static functions (`fromEpoch`, `local`, `now`, `of`).
+There's also no `toString()` on `DateTime`; printing a value directly dumps its
 internal struct, so format it with `toIso8601()` (or `format(pattern)`,
 covered in Appendix B) instead:
 
@@ -647,11 +646,9 @@ The table includes the major US, EU, AU, and NZ zones plus the typical
 international set. DST is handled correctly for the included rule families
 (US, EU, AU, NZ).
 
-> **`DateTime.listZones()` is currently broken.** Calling it — as a
-> static call, the only form documented — compiles under `zebra -c` but
-> fails full compile with `error: unreachable code`. Until that's fixed,
-> there's no way to enumerate the embedded zone table at runtime; treat
-> the ~75-zone list above as the reference.
+> **There is no way to list the zone table at run time.** `DateTime.listZones()`
+> does not exist (the compiler refuses it by name), so treat the zone families
+> above as the reference.
 
 ---
 

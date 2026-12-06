@@ -421,7 +421,7 @@ var name = "Alice"
 var age = 30
 print("${name} is ${age} years old")
 print("Sum: ${10 + 5}")
-print("Upper: ${"hello".upper(}"))
+print("Upper: ${"hello".upper()}")
 ```
 
 ---
@@ -492,16 +492,27 @@ branch value
         print("Value is ${value}")
 ```
 
-### Result Pattern Matching
+### Handling a Call That Can Fail
+
+Zebra has no `Result` type to match on: a function that can fail says `throws`, and the
+caller either supplies a fallback with a postfix `catch` or handles the error after the
+function's body (Chapter 12):
 
 ```zebra
-var result = operation()
+def operation(): int throws
+    raise "not ready"
 
-branch result
-    on ok(value)
-        print("Success: ${value}")
-    on err(error)
-        print("Error: ${error}")
+# A fallback value when the call fails:
+def with_fallback()
+    var value = operation() catch -1
+    print("Got: ${value}")
+
+# Or handle the error for the whole function, after its body:
+def with_handler()
+    var value = operation()
+    print("Success: ${value}")
+catch |e|
+    print("Error: ${e.message}")
 ```
 
 ---

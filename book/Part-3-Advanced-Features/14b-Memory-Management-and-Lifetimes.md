@@ -46,7 +46,8 @@ def main()
     var t = " world"
     var combined = s + t          # allocates a new str — arena handles it
     var nums = List(int)()
-    nums.add(1); nums.add(2)       # List growth — arena handles it
+    nums.add(1)                    # List growth — arena handles it
+    nums.add(2)
     var c = Circle(radius: 5.0)   # class instance — arena handles it
     print(combined)
     # Program exits; arena is destroyed; all of the above freed at once.
@@ -343,18 +344,25 @@ def main()
 The classic AST shape:
 
 ```zebra
+struct Add
+    var left: ^Expr
+    var right: ^Expr
+
 union Expr
-    num(value: int)
-    add(left: ^Expr, right: ^Expr)
+    num: int
+    add: Add
+
+def eval(e: Expr): int
+    branch e
+        on Expr.num as n
+            return n
+        on Expr.add as a
+            # a.left is an Expr, not a ^Expr: a ^T field reads as its value
+            return eval(a.left) + eval(a.right)
 
 def main()
-    var e = Expr.add(left: Expr.num(1), right: Expr.num(2))
-    branch e
-        on Expr.add as a
-            # a.left: Expr (not ^Expr — auto-deref'd)
-            print("add")
-        on Expr.num as n
-            print(n.value)
+    var e = Expr.add(Add(Expr.num(1), Expr.num(2)))
+    print(eval(e))   # 3
 ```
 
 This is exactly how Zebra's own compiler models its AST.

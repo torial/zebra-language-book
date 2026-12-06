@@ -5,11 +5,9 @@
 **Prerequisites:** 05-Control-Flow, 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types
 **You'll learn:** The MVU (Model-View-Update) architecture, `Gui.run`, dispatching messages with `g.send`, laying out widgets with `using g.vbox`/`g.hbox`, the widget catalogue, forms, the native tree, drawing on a canvas, the embedded code editor, and how to test a GUI without ever opening a window
 
-> **Version note:** this chapter tracks Zebra **0.9.0-rc3 or newer**. Trees,
-> toolbars, `g.scope`, window-wide hotkeys (`g.hotkey`) and the `g.area` canvas all
-> landed after 0.9.0-rc2 and are not in the rc1 or rc2 releases. A compiler built
-> from the main branch after rc2 has them too, even though its `zebra --version`
-> may still say rc2.
+> **Version note:** this chapter tracks Zebra **0.9.0**. Trees, toolbars, `g.scope`,
+> window-wide hotkeys (`g.hotkey`) and the `g.area` canvas are not in the 0.9.0-rc1 or
+> rc2 release candidates.
 
 ---
 
@@ -357,8 +355,8 @@ indented block — you cannot forget an `endVBox`. The explicit pair exists too:
 
 ```zebra
 g.beginHBox("##row", false)
-    g.button("Left", Msg.left)
-    g.button("Right", Msg.right)
+g.button("Left", Msg.left)      # ordinary statements: no block opens here,
+g.button("Right", Msg.right)    # so nothing is indented
 g.endHBox()
 ```
 

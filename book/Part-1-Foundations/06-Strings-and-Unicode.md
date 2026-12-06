@@ -277,8 +277,8 @@ def main()
     # Find matches
     var text = "I have 2 apples and 3 oranges"
     var digit_pattern = Regex.compile("\\d+")
-    if digit_pattern.find(text) as found
-        print(found)  # 2
+    var found = digit_pattern.find(text)   # the first match, or "" when there is none
+    print(found)  # 2
 
     # Replace
     var clean = digit_pattern.replace(text, "X")
@@ -367,7 +367,7 @@ def parse_url(url: str): HashMap(str, str)
 def template(text: str, values: HashMap(str, str)): str
     var result = text
     for key, value in values
-        var placeholder = "${${key}}"
+        var placeholder = "\${" + key + "}"   # the text ${key}: \$ is a literal dollar
         result = result.replace(placeholder, value)
     return result
 ```
@@ -386,7 +386,7 @@ def template(text: str, values: HashMap(str, str)): str
 > ✅ **Better:**
 > ```zebra
 > var text = "hello"
-> var capitalized = "H".concat(text[1..])
+> var capitalized = "H".concat(text[1..text.len])
 > ```
 
 > ❌ **Mistake:** Ignoring Unicode length

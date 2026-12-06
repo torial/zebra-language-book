@@ -592,27 +592,29 @@ Create a `ValidatedBox(T)` that only accepts values passing a validation functio
 ```zebra
 class ValidatedBox(T)
     var item: T?
-    var validator: T -> bool
-    
-    cue init(validator: T -> bool)
-        this.validator = validator
-    
-    def set(value: T): bool
-        if validator(value)
-            item = value
+    var validator: def(T): bool
+
+    cue init(validator: def(T): bool)
+        .item = nil
+        .validator = validator
+
+    def store(value: T): bool
+        if .validator(value)
+            .item = value
             return true
         return false
-    
-    def get(): T?
-        return item
+
+    def retrieve(): T?
+        return .item
 
 def main()
-    var age_box = ValidatedBox(int)()
-    age_box.init({ x in x >= 0 and x <= 150 })
-    
+    var valid_age: def(int): bool = def(x: int): bool = x >= 0 and x <= 150
+    var age_box = ValidatedBox(int)(valid_age)
+
     if age_box.store(25)
-        print("Valid age: ${age_box.retrieve()}")
-    
+        if age_box.retrieve() as age
+            print("Valid age: ${age}")
+
     if not age_box.store(200)
         print("Invalid age")
 ```

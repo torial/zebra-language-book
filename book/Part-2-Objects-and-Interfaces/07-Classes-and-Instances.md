@@ -664,7 +664,7 @@ class Point
 ```zebra
 class EmailService
     static
-        def send(to: str, subject: str, body: str): bool
+        def send(recipient: str, subject: str, body: str): bool
             # Implementation
             return true
 ```
@@ -914,7 +914,7 @@ class Product
     var quantity: int = 0
 
     def total_value(): float
-        return this.price * @as(f64, @floatFromInt(this.quantity))
+        return this.price * this.quantity.toFloat()
 
 class Store
     var products: List(Product) = List(Product)()
@@ -946,7 +946,7 @@ def main()
     print("Total value: ${store.total_inventory_value()}")
 ```
 
-> The `@as(f64, @floatFromInt(this.quantity))` is a temporary float-from-int cast — Zebra's `int * float` doesn't auto-promote (mixed-type arithmetic is rejected, by design). Once a typed `float(int)` builtin lands, that escape hatch becomes a clean conversion.
+> `this.quantity.toFloat()` converts the `int` before multiplying: Zebra's `int * float` doesn't auto-promote (mixed-type arithmetic is rejected, by design), so the conversion is written where it happens.
 
 </details>
 

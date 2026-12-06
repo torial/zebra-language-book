@@ -150,11 +150,8 @@ Functions can create inner functions that capture outer variables:
 # teaches: closures and variable capture
 # chapter: 04-Functions-and-Scope
 
-def make_multiplier(factor: int): def(int)
-    return def(x: int)
-        capture
-            var factor: int = factor
-        return x * factor
+def make_multiplier(factor: int): def(int): int
+    return def(x: int): int = x * factor
 
 def main()
     var double = make_multiplier(2)
@@ -239,7 +236,7 @@ def repeat_str(text: str, times: int): str
     return result
 
 def pad_left(text: str, width: int): str
-    var padding_needed = width - @as(int, text.len)
+    var padding_needed = width - text.len
     if padding_needed <= 0
         return text
     var padding = repeat_str(" ", padding_needed)
@@ -250,7 +247,6 @@ def main()
     print("[${padded}]")  # [     hello]
 ```
 
-> **Aside:** the `@as(int, text.len)` cast works around BUG-093 (`s.len` is `usize`, not `int`, so it can't be subtracted from an `int` literal directly). Once that bug is fixed the cast becomes optional.
 
 ---
 
@@ -468,7 +464,7 @@ def main()
 > def process()
 >     var data = fetch_data()
 >
-> def use()
+> def report()
 >     print(data)  # ❌ data doesn't exist here
 > ```
 >
@@ -478,7 +474,7 @@ def main()
 >     var data = fetch_data()
 >     return data
 >
-> def use()
+> def report()
 >     var data = process()
 >     print(data)  # ✅ data is here
 > ```

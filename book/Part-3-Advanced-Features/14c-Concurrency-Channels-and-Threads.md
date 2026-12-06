@@ -491,7 +491,12 @@ most other batch I/O patterns.
 >
 > ✅ **Better:** wait first, then close:
 > ```zebra
-> for i in 0..8: pool.submit(...)
+> for i in 0..8
+>     pool.submit(def()
+>         capture
+>             var ch: Chan(int) = ch
+>         ch.send(work())
+>     )
 > pool.wait()             # all sends are complete
 > ch.close()
 > ```

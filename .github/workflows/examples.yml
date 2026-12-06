@@ -21,6 +21,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      update_baseline:
+        description: "Re-take the baseline on Linux (case-sensitive, as the file requires) and keep it as an artifact"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -43,7 +48,15 @@ jobs:
         run: python3 extract-examples.py
 
       - name: Validate against the baseline
+        if: ${{ !inputs.update_baseline }}
         run: python3 validate-examples.py
+
+      # A by-hand run (workflow_dispatch, update_baseline) re-takes the baseline here rather
+      # than on a contributor's Windows machine, where a `use` can resolve case-insensitively
+      # and lock in an example that fails everywhere else. Download the artifact and commit it.
+      - name: Re-take the baseline
+        if: ${{ inputs.update_baseline }}
+        run: python3 validate-examples.py --update-baseline
 
       # The log carries only the tally; WHICH examples fail and WHY is in the report. Kept
       # with the run (pass or fail) so a reader of a red -- or of a green with 200 baselined
@@ -56,3 +69,4 @@ jobs:
           path: |
             validation-report.txt
             validation-report.json
+            validation-baseline.txt
