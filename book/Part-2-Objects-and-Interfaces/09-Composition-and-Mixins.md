@@ -62,11 +62,6 @@ Then use `adds` on the class:
 
 ```zebra
 class UserService adds Loggable, Cacheable
-    var _cache: HashMap(str, str)   # redeclared — see the note below
-
-    cue init()
-        _cache = HashMap(str, str)()
-
     def lookup(id: str): str
         var hit = this.cache_get(id)
         if hit as found
@@ -93,22 +88,14 @@ def main()
 - No method-resolution magic: if two mixins define a method with the same
   name, that's a compile error — pick one or rename one.
 
-> **Two workarounds you'll need with the current compiler.** The current
-> Zebra compiler (2026-09) has a codegen gap with mixin state that a plain
-> reading of the language wouldn't predict, so both patterns below are
-> deliberate, not stylistic:
-> 1. **Redeclare mixin `var` fields on the class itself** (`var _cache:
->    HashMap(str, str)` on `UserService` above, matching the mixin's
->    declaration exactly). Without the redeclaration, the field type-checks
->    fine but the compiler never emits it into the class's struct, and every
->    access — even `this.field` — fails at compile time with "no field named
->    … in struct". This is a compiler bug, not a language rule; it has no
->    workaround inside the mixin's own methods, only at the class that adds it.
-> 2. **Call a mixin method from the class's *own* methods with an explicit
->    `this.` prefix** (`this.cache_get(id)`, not bare `cache_get(id)`). Bare
->    calls to mixin methods only resolve for an *external* caller
->    (`svc.cache_get(...)`); called bare from inside the class that added the
->    mixin, they fail with "undefined name". `this.` sidesteps it.
+> **One workaround you'll need with the 0.9.0 compiler.** Call a mixin
+> method from the class's *own* methods with an explicit `this.` prefix
+> (`this.cache_get(id)`, not bare `cache_get(id)`). Bare calls to mixin
+> methods resolve for an *external* caller (`svc.cache_get(...)`), but called
+> bare from inside the class that added the mixin they fail with "undefined
+> name". This is a compiler bug, not a language rule. (The mixin's fields and
+> its `cue init` need nothing from the class: `_cache` above is declared and
+> initialised by `Cacheable` alone.)
 
 ---
 
