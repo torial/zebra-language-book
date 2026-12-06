@@ -1,6 +1,6 @@
 def template(text: str, values: HashMap(str, str)): str
     var result = text
     for key, value in values
-        var placeholder = "${${key}}"
+        var placeholder = "\${" + key + "}"   # the text ${key}: \$ is a literal dollar
         result = result.replace(placeholder, value)
     return result

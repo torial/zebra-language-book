@@ -1,0 +1,27 @@
+class ValidatedBox(T)
+    var item: T?
+    var validator: def(T): bool
+
+    cue init(validator: def(T): bool)
+        .item = nil
+        .validator = validator
+
+    def store(value: T): bool
+        if .validator(value)
+            .item = value
+            return true
+        return false
+
+    def retrieve(): T?
+        return .item
+
+def main()
+    var valid_age: def(int): bool = def(x: int): bool = x >= 0 and x <= 150
+    var age_box = ValidatedBox(int)(valid_age)
+
+    if age_box.store(25)
+        if age_box.retrieve() as age
+            print("Valid age: ${age}")
+
+    if not age_box.store(200)
+        print("Invalid age")

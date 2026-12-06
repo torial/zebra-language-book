@@ -1,5 +1,5 @@
 def process()
     var data = fetch_data()
 
-def use()
+def report()
     print(data)  # ❌ data doesn't exist here

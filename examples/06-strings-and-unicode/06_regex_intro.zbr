@@ -12,8 +12,8 @@ def main()
     # Find matches
     var text = "I have 2 apples and 3 oranges"
     var digit_pattern = Regex.compile("\\d+")
-    if digit_pattern.find(text) as found
-        print(found)  # 2
+    var found = digit_pattern.find(text)   # the first match, or "" when there is none
+    print(found)  # 2
 
     # Replace
     var clean = digit_pattern.replace(text, "X")

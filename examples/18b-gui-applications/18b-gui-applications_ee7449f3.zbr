@@ -1,0 +1,4 @@
+g.beginHBox("##row", false)
+g.button("Left", Msg.left)      # ordinary statements: no block opens here,
+g.button("Right", Msg.right)    # so nothing is indented
+g.endHBox()

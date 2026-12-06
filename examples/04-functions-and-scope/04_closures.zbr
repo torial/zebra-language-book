@@ -2,11 +2,8 @@
 # teaches: closures and variable capture
 # chapter: 04-Functions-and-Scope
 
-def make_multiplier(factor: int): def(int)
-    return def(x: int)
-        capture
-            var factor: int = factor
-        return x * factor
+def make_multiplier(factor: int): def(int): int
+    return def(x: int): int = x * factor
 
 def main()
     var double = make_multiplier(2)

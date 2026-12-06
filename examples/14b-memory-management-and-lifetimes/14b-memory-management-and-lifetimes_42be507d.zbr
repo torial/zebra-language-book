@@ -1,0 +1,19 @@
+struct Add
+    var left: ^Expr
+    var right: ^Expr
+
+union Expr
+    num: int
+    add: Add
+
+def eval(e: Expr): int
+    branch e
+        on Expr.num as n
+            return n
+        on Expr.add as a
+            # a.left is an Expr, not a ^Expr: a ^T field reads as its value
+            return eval(a.left) + eval(a.right)
+
+def main()
+    var e = Expr.add(Add(Expr.num(1), Expr.num(2)))
+    print(eval(e))   # 3

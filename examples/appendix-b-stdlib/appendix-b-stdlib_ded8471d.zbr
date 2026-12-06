@@ -1,0 +1,14 @@
+def operation(): int throws
+    raise "not ready"
+
+# A fallback value when the call fails:
+def with_fallback()
+    var value = operation() catch -1
+    print("Got: ${value}")
+
+# Or handle the error for the whole function, after its body:
+def with_handler()
+    var value = operation()
+    print("Success: ${value}")
+catch |e|
+    print("Error: ${e.message}")

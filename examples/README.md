@@ -1,6 +1,6 @@
 # Zebra Programming Book - Code Examples
 
-This directory contains 809 runnable code examples extracted from the Zebra Programming Book.
+This directory contains 808 runnable code examples extracted from the Zebra Programming Book.
 
 ## Organization
 
@@ -47,7 +47,7 @@ build (`--check-full`) for the examples that have a `main`.
 
 ## By the Numbers
 
-- **Total Examples:** 809
+- **Total Examples:** 808
 - **Chapters Covered:** 36
 - **Topics:** 228
 
@@ -143,8 +143,8 @@ build (`--check-full`) for the examples that have a `main`.
 - `04_nested_lambda.zbr` — nested lambda as argument
 - `04-functions-and-scope_a08f772f.zbr` — basic example
 - `04-functions-and-scope_c277040d.zbr` — basic example
-- `04-functions-and-scope_1d066557.zbr` — basic example
-- `04-functions-and-scope_c307c846.zbr` — basic example
+- `04-functions-and-scope_74e0dbf9.zbr` — basic example
+- `04-functions-and-scope_3556c352.zbr` — basic example
 - `04-functions-and-scope_9620d369.zbr` — basic example
 - `04-functions-and-scope_95a99283.zbr` — basic example
 - `04-functions-and-scope_8f662d40.zbr` — basic example
@@ -192,9 +192,9 @@ build (`--check-full`) for the examples that have a `main`.
 - `06_text_processing.zbr` — practical text operations
 - `06-strings-and-unicode_20ce1a50.zbr` — basic example
 - `06-strings-and-unicode_e7a97887.zbr` — basic example
-- `06-strings-and-unicode_2bf0ec41.zbr` — basic example
+- `06-strings-and-unicode_f70ecbd7.zbr` — basic example
 - `06-strings-and-unicode_ccbfc266.zbr` — basic example
-- `06-strings-and-unicode_f4191d80.zbr` — basic example
+- `06-strings-and-unicode_5f4d56bf.zbr` — basic example
 - `06-strings-and-unicode_0235037c.zbr` — basic example
 - `06-strings-and-unicode_692f9664.zbr` — basic example
 - `06-strings-and-unicode_edc42ee7.zbr` — basic example
@@ -217,7 +217,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `07-classes-and-instances_5bbcf3df.zbr` — basic example
 - `07_user_system.zbr` — realistic class design
 - `07-classes-and-instances_b7847e8f.zbr` — basic example
-- `07-classes-and-instances_8f4af621.zbr` — basic example
+- `07-classes-and-instances_350ce223.zbr` — basic example
 - `07-classes-and-instances_206fd7cf.zbr` — basic example
 - `07-classes-and-instances_acd52f2c.zbr` — basic example
 - `07-classes-and-instances_80f4a214.zbr` — basic example
@@ -230,7 +230,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `07-classes-and-instances_aebc2574.zbr` — basic example
 - `07-classes-and-instances_a5cd9e0c.zbr` — basic example
 - `07-classes-and-instances_5df57d66.zbr` — basic example
-- `07-classes-and-instances_999d2640.zbr` — basic example
+- `07-classes-and-instances_ee87b93d.zbr` — basic example
 
 ### 07b-Structs-Unions-and-Value-Types (12 examples)
 - `07b_struct_basic.zbr` — struct definition and value semantics
@@ -267,7 +267,7 @@ build (`--check-full`) for the examples that have a `main`.
 
 ### 09-Composition-and-Mixins (15 examples)
 - `09_mixin_basic.zbr` — declaring and using mixins
-- `09-composition-and-mixins_5791e66f.zbr` — basic example
+- `09-composition-and-mixins_8bcf1e73.zbr` — basic example
 - `09_composition.zbr` — composition with helper classes
 - `09_multiple_mixins.zbr` — combining multiple mixins
 - `09_polymorphism.zbr` — interface-based polymorphism (instead of inheritance)
@@ -303,7 +303,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `10-properties-and-computed-values_16e0e3cf.zbr` — basic example
 - `10-properties-and-computed-values_d969d240.zbr` — basic example
 
-### 10b-Modules-Namespaces-and-Visibility (36 examples)
+### 10b-Modules-Namespaces-and-Visibility (35 examples)
 - `math_utils.zbr` — basic example
 - `main.zbr` — basic example
 - `main__2.zbr` — basic example
@@ -318,7 +318,6 @@ build (`--check-full`) for the examples that have a `main`.
 - `10b-modules-namespaces-and-visibility_afbd02f8.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_c18b5c93.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_8ecdbb90.zbr` — basic example
-- `10b-modules-namespaces-and-visibility_954bbcd9.zbr` — basic example
 - `helpers.zbr` — basic example
 - `main__4.zbr` — basic example
 - `Wallet__2.zbr` — basic example
@@ -392,7 +391,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `13-generics-and-type-constraints_61e197a7.zbr` — basic example
 - `13-generics-and-type-constraints_c3dd165d.zbr` — basic example
 - `13-generics-and-type-constraints_2b47179c.zbr` — basic example
-- `13-generics-and-type-constraints_b13a66ab.zbr` — basic example
+- `13-generics-and-type-constraints_37ce413a.zbr` — basic example
 
 ### 14-Contracts-and-Assertions (16 examples)
 - `14-contracts-and-assertions_2785b00d.zbr` — basic example
@@ -413,7 +412,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `14-contracts-and-assertions_024f63e6.zbr` — basic example
 
 ### 14b-Memory-Management-and-Lifetimes (25 examples)
-- `14b-memory-management-and-lifetimes_177786cc.zbr` — basic example
+- `14b-memory-management-and-lifetimes_811cac23.zbr` — basic example
 - `14b-memory-management-and-lifetimes_70896cbb.zbr` — basic example
 - `14b-memory-management-and-lifetimes_0e543589.zbr` — basic example
 - `14b-memory-management-and-lifetimes_8f128a32.zbr` — basic example
@@ -423,7 +422,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `14b-memory-management-and-lifetimes_edc3f51a.zbr` — basic example
 - `14b-memory-management-and-lifetimes_8d8bb072.zbr` — basic example
 - `14b-memory-management-and-lifetimes_25265c25.zbr` — basic example
-- `14b-memory-management-and-lifetimes_651c75c0.zbr` — basic example
+- `14b-memory-management-and-lifetimes_42be507d.zbr` — basic example
 - `14b-memory-management-and-lifetimes_62f04674.zbr` — basic example
 - `14b_streaming_processor.zbr` — allocate + <<- + using together
 - `14b-memory-management-and-lifetimes_ce9fd152.zbr` — basic example
@@ -456,7 +455,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `14c-concurrency-channels-and-threads_872d3c5e.zbr` — basic example
 - `14c-concurrency-channels-and-threads_5967e626.zbr` — basic example
 - `14c-concurrency-channels-and-threads_75531924.zbr` — basic example
-- `14c-concurrency-channels-and-threads_dcba6f55.zbr` — basic example
+- `14c-concurrency-channels-and-threads_c148b2e5.zbr` — basic example
 - `14c-concurrency-channels-and-threads_f4fc7653.zbr` — basic example
 - `14c-concurrency-channels-and-threads_8684b53a.zbr` — basic example
 - `14c-concurrency-channels-and-threads_bed5ba0b.zbr` — basic example
@@ -511,7 +510,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `greeter.zbr` — payload messages, g.field, mixed unions
 - `widgets.zbr` — toggle, field, slider; the on function
 - `layout.zbr` — using g.vbox / g.hbox, nesting, stretch
-- `18b-gui-applications_9904c184.zbr` — basic example
+- `18b-gui-applications_ee7449f3.zbr` — basic example
 - `settings_form.zbr` — g.beginForm / g.endForm, a widget's label as its row label, m except
 - `file_tree.zbr` — g.beginTree / treeNode / treeLeaf / treePop / endTree, the model owns what is open
 - `board.zbr` — g.area, a draw closure with capture, the mouse-press message
@@ -753,7 +752,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `appendix-b-stdlib_84c20f89.zbr` — basic example
 - `appendix-b-stdlib_e6198bb8.zbr` — basic example
 - `appendix-b-stdlib_d8e69aa3.zbr` — basic example
-- `appendix-b-stdlib_2ad30dcd.zbr` — basic example
+- `appendix-b-stdlib_b4428cb5.zbr` — basic example
 - `appendix-b-stdlib_266a0a77.zbr` — basic example
 - `appendix-b-stdlib_7866898d.zbr` — basic example
 - `appendix-b-stdlib_93e2a037.zbr` — basic example
@@ -761,7 +760,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `appendix-b-stdlib_0a00b9d8.zbr` — basic example
 - `appendix-b-stdlib_2739d3f3.zbr` — basic example
 - `appendix-b-stdlib_b3fa2054.zbr` — basic example
-- `appendix-b-stdlib_bbbb70ce.zbr` — basic example
+- `appendix-b-stdlib_ded8471d.zbr` — basic example
 - `appendix-b-stdlib_c9ce7322.zbr` — basic example
 - `appendix-b-stdlib_29abc7cc.zbr` — basic example
 - `appendix-b-stdlib_12df5116.zbr` — basic example

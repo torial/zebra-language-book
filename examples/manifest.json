@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "total_examples": 809,
+  "total_examples": 808,
   "generated": "1790380721.5064442",
   "examples": [
     {
@@ -565,17 +565,17 @@
     },
     {
       "chapter": "04-Functions-and-Scope",
-      "file": "04-functions-and-scope_1d066557.zbr",
+      "file": "04-functions-and-scope_74e0dbf9.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/04-functions-and-scope/04-functions-and-scope_1d066557.zbr"
+      "path": "examples/04-functions-and-scope/04-functions-and-scope_74e0dbf9.zbr"
     },
     {
       "chapter": "04-Functions-and-Scope",
-      "file": "04-functions-and-scope_c307c846.zbr",
+      "file": "04-functions-and-scope_3556c352.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/04-functions-and-scope/04-functions-and-scope_c307c846.zbr"
+      "path": "examples/04-functions-and-scope/04-functions-and-scope_3556c352.zbr"
     },
     {
       "chapter": "04-Functions-and-Scope",
@@ -880,10 +880,10 @@
     },
     {
       "chapter": "06-Strings-and-Unicode",
-      "file": "06-strings-and-unicode_2bf0ec41.zbr",
+      "file": "06-strings-and-unicode_f70ecbd7.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/06-strings-and-unicode/06-strings-and-unicode_2bf0ec41.zbr"
+      "path": "examples/06-strings-and-unicode/06-strings-and-unicode_f70ecbd7.zbr"
     },
     {
       "chapter": "06-Strings-and-Unicode",
@@ -894,10 +894,10 @@
     },
     {
       "chapter": "06-Strings-and-Unicode",
-      "file": "06-strings-and-unicode_f4191d80.zbr",
+      "file": "06-strings-and-unicode_5f4d56bf.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/06-strings-and-unicode/06-strings-and-unicode_f4191d80.zbr"
+      "path": "examples/06-strings-and-unicode/06-strings-and-unicode_5f4d56bf.zbr"
     },
     {
       "chapter": "06-Strings-and-Unicode",
@@ -1041,10 +1041,10 @@
     },
     {
       "chapter": "07-Classes-and-Instances",
-      "file": "07-classes-and-instances_8f4af621.zbr",
+      "file": "07-classes-and-instances_350ce223.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/07-classes-and-instances/07-classes-and-instances_8f4af621.zbr"
+      "path": "examples/07-classes-and-instances/07-classes-and-instances_350ce223.zbr"
     },
     {
       "chapter": "07-Classes-and-Instances",
@@ -1132,10 +1132,10 @@
     },
     {
       "chapter": "07-Classes-and-Instances",
-      "file": "07-classes-and-instances_999d2640.zbr",
+      "file": "07-classes-and-instances_ee87b93d.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/07-classes-and-instances/07-classes-and-instances_999d2640.zbr"
+      "path": "examples/07-classes-and-instances/07-classes-and-instances_ee87b93d.zbr"
     },
     {
       "chapter": "07b-Structs-Unions-and-Value-Types",
@@ -1349,10 +1349,10 @@
     },
     {
       "chapter": "09-Composition-and-Mixins",
-      "file": "09-composition-and-mixins_5791e66f.zbr",
+      "file": "09-composition-and-mixins_8bcf1e73.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/09-composition-and-mixins/09-composition-and-mixins_5791e66f.zbr"
+      "path": "examples/09-composition-and-mixins/09-composition-and-mixins_8bcf1e73.zbr"
     },
     {
       "chapter": "09-Composition-and-Mixins",
@@ -1675,13 +1675,6 @@
       "teaches": null,
       "project": null,
       "path": "examples/10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_8ecdbb90.zbr"
-    },
-    {
-      "chapter": "10b-Modules-Namespaces-and-Visibility",
-      "file": "10b-modules-namespaces-and-visibility_954bbcd9.zbr",
-      "teaches": null,
-      "project": null,
-      "path": "examples/10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_954bbcd9.zbr"
     },
     {
       "chapter": "10b-Modules-Namespaces-and-Visibility",
@@ -2154,10 +2147,10 @@
     },
     {
       "chapter": "13-Generics-and-Type-Constraints",
-      "file": "13-generics-and-type-constraints_b13a66ab.zbr",
+      "file": "13-generics-and-type-constraints_37ce413a.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/13-generics-and-type-constraints/13-generics-and-type-constraints_b13a66ab.zbr"
+      "path": "examples/13-generics-and-type-constraints/13-generics-and-type-constraints_37ce413a.zbr"
     },
     {
       "chapter": "14-Contracts-and-Assertions",
@@ -2273,10 +2266,10 @@
     },
     {
       "chapter": "14b-Memory-Management-and-Lifetimes",
-      "file": "14b-memory-management-and-lifetimes_177786cc.zbr",
+      "file": "14b-memory-management-and-lifetimes_811cac23.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_177786cc.zbr"
+      "path": "examples/14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_811cac23.zbr"
     },
     {
       "chapter": "14b-Memory-Management-and-Lifetimes",
@@ -2343,10 +2336,10 @@
     },
     {
       "chapter": "14b-Memory-Management-and-Lifetimes",
-      "file": "14b-memory-management-and-lifetimes_651c75c0.zbr",
+      "file": "14b-memory-management-and-lifetimes_42be507d.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_651c75c0.zbr"
+      "path": "examples/14b-memory-management-and-lifetimes/14b-memory-management-and-lifetimes_42be507d.zbr"
     },
     {
       "chapter": "14b-Memory-Management-and-Lifetimes",
@@ -2560,10 +2553,10 @@
     },
     {
       "chapter": "14c-Concurrency-Channels-and-Threads",
-      "file": "14c-concurrency-channels-and-threads_dcba6f55.zbr",
+      "file": "14c-concurrency-channels-and-threads_c148b2e5.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/14c-concurrency-channels-and-threads/14c-concurrency-channels-and-threads_dcba6f55.zbr"
+      "path": "examples/14c-concurrency-channels-and-threads/14c-concurrency-channels-and-threads_c148b2e5.zbr"
     },
     {
       "chapter": "14c-Concurrency-Channels-and-Threads",
@@ -2889,10 +2882,10 @@
     },
     {
       "chapter": "18b-GUI-Applications",
-      "file": "18b-gui-applications_9904c184.zbr",
+      "file": "18b-gui-applications_ee7449f3.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/18b-gui-applications/18b-gui-applications_9904c184.zbr"
+      "path": "examples/18b-gui-applications/18b-gui-applications_ee7449f3.zbr"
     },
     {
       "chapter": "18b-GUI-Applications",
@@ -4457,10 +4450,10 @@
     },
     {
       "chapter": "Appendix-B-Stdlib",
-      "file": "appendix-b-stdlib_2ad30dcd.zbr",
+      "file": "appendix-b-stdlib_b4428cb5.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_2ad30dcd.zbr"
+      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_b4428cb5.zbr"
     },
     {
       "chapter": "Appendix-B-Stdlib",
@@ -4513,10 +4506,10 @@
     },
     {
       "chapter": "Appendix-B-Stdlib",
-      "file": "appendix-b-stdlib_bbbb70ce.zbr",
+      "file": "appendix-b-stdlib_ded8471d.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_bbbb70ce.zbr"
+      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_ded8471d.zbr"
     },
     {
       "chapter": "Appendix-B-Stdlib",

@@ -11,7 +11,7 @@ def repeat_str(text: str, times: int): str
     return result
 
 def pad_left(text: str, width: int): str
-    var padding_needed = width - @as(int, text.len)
+    var padding_needed = width - text.len
     if padding_needed <= 0
         return text
     var padding = repeat_str(" ", padding_needed)

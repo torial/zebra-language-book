@@ -1,4 +1,0 @@
-g.beginHBox("##row", false)
-    g.button("Left", Msg.left)
-    g.button("Right", Msg.right)
-g.endHBox()

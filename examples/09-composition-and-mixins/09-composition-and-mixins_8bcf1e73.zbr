@@ -1,9 +1,4 @@
 class UserService adds Loggable, Cacheable
-    var _cache: HashMap(str, str)   # redeclared — see the note below
-
-    cue init()
-        _cache = HashMap(str, str)()
-
     def lookup(id: str): str
         var hit = this.cache_get(id)
         if hit as found

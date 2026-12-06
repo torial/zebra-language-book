@@ -4,7 +4,7 @@ class Product
     var quantity: int = 0
 
     def total_value(): float
-        return this.price * @as(f64, @floatFromInt(this.quantity))
+        return this.price * this.quantity.toFloat()
 
 class Store
     var products: List(Product) = List(Product)()
