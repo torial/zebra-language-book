@@ -78,6 +78,24 @@ zebra up            # download the latest release, verify it, swap it in
 zebra up --check    # only report whether a newer release exists
 ```
 
+### Editor support (VS Code)
+
+Each release also carries a VS Code extension, `zebra-vscode-<version>.vsix`. Besides syntax
+colouring, it gives you the compiler's own diagnostics as you type, hover, go-to-definition,
+rename, completion and formatting -- all from `zebra lsp`, the language server built into the
+compiler you just installed. Download the `.vsix` from
+[the latest release](https://github.com/torial/zebra-language/releases/latest), then in VS Code
+open the **Extensions** view, choose **Install from VSIX...** from its `...` menu, and pick the
+file. From a terminal:
+
+```
+code --install-extension zebra-vscode-<version>.vsix
+```
+
+The extension runs the `zebra` on your `PATH`; its
+[README](https://github.com/torial/zebra-language/blob/main/editors/vscode/README.md) covers
+the settings and what it does not do yet.
+
 ### Manual install
 
 Download the archive for your platform from
@@ -86,8 +104,8 @@ and put that folder on your `PATH`.
 
 ### From source
 
-Building from source needs **Zig 0.16.0** on your `PATH` (other versions are not
-supported):
+Building from source needs **Zig 0.17.1** on your `PATH` -- the version in the repository's
+`.zig-version` (other versions are not supported):
 
 ```bash
 git clone https://github.com/torial/zebra-language.git
