@@ -36,7 +36,12 @@ check with `zebra --version`. Windows, Linux and macOS (Apple Silicon,
 first-class since 0.9.0-rc2) are all supported, and `zebra up` later updates
 an installed release.
 
-Prefer to build from source? With Zig 0.16 on your `PATH`:
+Using VS Code? The latest release also carries `zebra-vscode-<version>.vsix`:
+syntax colouring plus the compiler's diagnostics, hover, go-to-definition and
+completion. Install it with **Extensions > ... > Install from VSIX...**
+(Chapter 1 has the details).
+
+Prefer to build from source? With Zig 0.17.1 on your `PATH`:
 
 ```bash
 git clone https://github.com/torial/zebra-language
