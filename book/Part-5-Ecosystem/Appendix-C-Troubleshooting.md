@@ -590,7 +590,7 @@ person.age = 30                 # Now OK
 
 ---
 
-### "error: unimplemented interface method"
+### "error: class Circle implements Shape but has no method `perimeter`"
 
 **What it means:** Your class doesn't implement all methods required by interface.
 

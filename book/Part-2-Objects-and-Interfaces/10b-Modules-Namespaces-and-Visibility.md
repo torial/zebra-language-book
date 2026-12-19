@@ -502,7 +502,14 @@ Two things worth noticing:
 > # helpers.zbr
 > extend int
 >     def is_prime(): bool
->         # ...
+>         if this < 2
+>             return false
+>         var i = 2
+>         while i * i <= this
+>             if this % i == 0
+>                 return false
+>             i += 1
+>         return true
 >
 > # main.zbr
 > use helpers
@@ -514,7 +521,14 @@ Two things worth noticing:
 > ```zebra
 > # helpers.zbr
 > def is_prime(n: int): bool
->     # ...
+>     if n < 2
+>         return false
+>     var i = 2
+>     while i * i <= n
+>         if n % i == 0
+>             return false
+>         i += 1
+>     return true
 >
 > # main.zbr
 > use helpers exposing is_prime

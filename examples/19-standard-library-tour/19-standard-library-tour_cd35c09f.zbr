@@ -1,0 +1,8 @@
+def main()
+    var now_utc = DateTime.now()
+    print("UTC:    ${now_utc.toIso8601()}")
+    for zone in ["America/New_York", "Asia/Tokyo", "Australia/Sydney", "Mars/Olympus"]
+        if now_utc.inZone(zone) as local
+            print("${zone}: ${local.toIso8601()}")
+        else
+            print("${zone}: not in the zone table")

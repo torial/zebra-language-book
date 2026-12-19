@@ -311,7 +311,7 @@ def function_name(param: Type): ReturnType
 **"error: nil pointer"**
 → You force-unwrapped nil with `!`. Check before unwrapping: `if x != nil`
 
-**"error: unimplemented interface method"**
+**"error: class X implements Y but has no method `m`"**
 → Your class doesn't implement all interface methods. Add the missing method.
 
 **Performance tips:**

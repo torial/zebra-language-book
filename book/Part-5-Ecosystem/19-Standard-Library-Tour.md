@@ -627,20 +627,25 @@ a `DateTime` value (such as the one `DateTime.now()` returns), not on the
 names the module's static functions (`fromEpoch`, `local`, `now`, `of`).
 There's also no `toString()` on `DateTime`; printing a value directly dumps its
 internal struct, so format it with `toIso8601()` (or `format(pattern)`,
-covered in Appendix B) instead:
+covered in Appendix B) instead. `inZone` returns `DateTime?`: a zone name that is not in
+the table gives `nil`, never a silent UTC, so bind the result before using it:
 
 ```zebra
 def main()
-    var now_utc   = DateTime.now()
-    var now_ny    = now_utc.inZone("America/New_York")
-    var now_tokyo = now_utc.inZone("Asia/Tokyo")
-    var now_syd   = now_utc.inZone("Australia/Sydney")
-
+    var now_utc = DateTime.now()
     print("UTC:    ${now_utc.toIso8601()}")
-    print("NY:     ${now_ny.toIso8601()}")
-    print("Tokyo:  ${now_tokyo.toIso8601()}")
-    print("Sydney: ${now_syd.toIso8601()}")
+    for zone in ["America/New_York", "Asia/Tokyo", "Australia/Sydney", "Mars/Olympus"]
+        if now_utc.inZone(zone) as local
+            print("${zone}: ${local.toIso8601()}")
+        else
+            print("${zone}: not in the zone table")
 ```
+
+> **Known issue (0.9.1):** the zoned value prints with a `Z` suffix, which
+> claims UTC; `11:07:41Z` for New York should read `11:07:41-05:00`. Comparing a
+> zoned value with a UTC one is off by the offset for the same reason
+> ([#107](https://github.com/torial/zebra-language/issues/107)). Use the zoned
+> value for display, and compare the UTC ones.
 
 The table includes the major US, EU, AU, and NZ zones plus the typical
 international set. DST is handled correctly for the included rule families

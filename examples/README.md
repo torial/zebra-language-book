@@ -328,8 +328,8 @@ build (`--check-full`) for the examples that have a `main`.
 - `10b-modules-namespaces-and-visibility_37d7f8a5.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_204aadbb.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_cd323f0c.zbr` — basic example
-- `10b-modules-namespaces-and-visibility_a21845dc.zbr` — basic example
-- `10b-modules-namespaces-and-visibility_2feef21c.zbr` — basic example
+- `10b-modules-namespaces-and-visibility_151b488b.zbr` — basic example
+- `10b-modules-namespaces-and-visibility_a560de21.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_e574ce18.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_e30ee4d2.zbr` — basic example
 - `10b-modules-namespaces-and-visibility_bf1dca5c.zbr` — basic example
@@ -563,7 +563,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `19-standard-library-tour_b340ac6e.zbr` — basic example
 - `19-standard-library-tour_c66f6eb5.zbr` — basic example
 - `19-standard-library-tour_2f7f8822.zbr` — basic example
-- `19-standard-library-tour_a8709205.zbr` — basic example
+- `19-standard-library-tour_cd35c09f.zbr` — basic example
 - `stdlib-data-processing.zbr` — combining stdlib functions for data processing
 
 ### 20-File-IO-and-System-Access (19 examples)

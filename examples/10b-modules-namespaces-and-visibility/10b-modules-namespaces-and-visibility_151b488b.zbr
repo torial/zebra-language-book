@@ -1,0 +1,16 @@
+# helpers.zbr
+extend int
+    def is_prime(): bool
+        if this < 2
+            return false
+        var i = 2
+        while i * i <= this
+            if this % i == 0
+                return false
+            i += 1
+        return true
+
+# main.zbr
+use helpers
+def main()
+    print(7.is_prime())         # ERROR: extension not visible here
