@@ -60,7 +60,6 @@
 04-functions-and-scope/04-functions-and-scope_7a99a107.zbr
 04-functions-and-scope/04-functions-and-scope_8f662d40.zbr
 04-functions-and-scope/04-functions-and-scope_95a99283.zbr
-04-functions-and-scope/04-functions-and-scope_9620d369.zbr
 04-functions-and-scope/04-functions-and-scope_ad9fd5bf.zbr
 04-functions-and-scope/04-functions-and-scope_c277040d.zbr
 04-functions-and-scope/04-functions-and-scope_fe19b111.zbr
@@ -144,7 +143,6 @@
 07b-structs-unions-and-value-types/07b_struct_basic.zbr
 07b-structs-unions-and-value-types/07b_struct_cues.zbr
 07b-structs-unions-and-value-types/07b_union_basic.zbr
-08-interfaces-and-protocols/08-interfaces-and-protocols_1e528267.zbr
 08-interfaces-and-protocols/08-interfaces-and-protocols_5721bf55.zbr
 08-interfaces-and-protocols/08-interfaces-and-protocols_68521313.zbr
 08-interfaces-and-protocols/08-interfaces-and-protocols_6949889b.zbr
@@ -188,11 +186,11 @@
 10-properties-and-computed-values/10_setter_validation.zbr
 10-properties-and-computed-values/10_temperature.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_12af035b.zbr
-10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_2feef21c.zbr
+10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_151b488b.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_38e75178.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_617af081.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_8ecdbb90.zbr
-10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_a21845dc.zbr
+10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_a560de21.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_afbd02f8.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_bf1dca5c.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_bf9e70d6.zbr
@@ -205,6 +203,7 @@
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_e574ce18.zbr
 10b-modules-namespaces-and-visibility/10b-modules-namespaces-and-visibility_e996c51f.zbr
 10b-modules-namespaces-and-visibility/Wallet__2.zbr
+10b-modules-namespaces-and-visibility/colors.zbr
 10b-modules-namespaces-and-visibility/helpers.zbr
 10b-modules-namespaces-and-visibility/main.zbr
 10b-modules-namespaces-and-visibility/main__2.zbr
@@ -341,9 +340,9 @@
 19-22_final-chapters/19-22_final-chapters_eeba5bbf.zbr
 19-standard-library-tour/19-standard-library-tour_2f7f8822.zbr
 19-standard-library-tour/19-standard-library-tour_64552e94.zbr
-19-standard-library-tour/19-standard-library-tour_a8709205.zbr
 19-standard-library-tour/19-standard-library-tour_b340ac6e.zbr
 19-standard-library-tour/19-standard-library-tour_c66f6eb5.zbr
+19-standard-library-tour/19-standard-library-tour_cd35c09f.zbr
 19-standard-library-tour/stdlib-arg-parse.zbr
 19-standard-library-tour/stdlib-console-io.zbr
 19-standard-library-tour/stdlib-data-processing.zbr
@@ -530,7 +529,6 @@ appendix-c-troubleshooting/appendix-c-troubleshooting_b074544d.zbr
 appendix-c-troubleshooting/appendix-c-troubleshooting_cefd8fc4.zbr
 appendix-c-troubleshooting/appendix-c-troubleshooting_d19cd133.zbr
 appendix-c-troubleshooting/appendix-c-troubleshooting_da67e718.zbr
-appendix-c-troubleshooting/appendix-c-troubleshooting_eee87649.zbr
 appendix-d-attributes/appendix-d-attributes_17e9dbf9.zbr
 appendix-d-attributes/appendix-d-attributes_4476b8be.zbr
 appendix-d-attributes/appendix-d-attributes_816270dd.zbr
