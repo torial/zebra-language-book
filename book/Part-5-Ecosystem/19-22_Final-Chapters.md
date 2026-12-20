@@ -263,7 +263,7 @@ def function_name(param: Type): ReturnType
 ```
 
 **Control Flow:**
-- `if condition ... elif ... else ...`
+- `if condition ... else if ... else ...` (there is no `elif`)
 - `while condition ... break ... continue`
 - `for item in collection ...`
 - `branch value on case ...`
@@ -292,6 +292,7 @@ def function_name(param: Type): ReturnType
 
 **System:**
 - `sys.args()` — command-line arguments
+- `sys.targetOs()`, `sys.targetArch()` — the OS and CPU the program was built for (`"windows"`, `"x86_64"`, ...)
 - `sys.errln(msg)` — error output
 - `File.exists(path)`, `File.delete(path)`
 

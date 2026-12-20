@@ -27,12 +27,14 @@
 02-values-and-types/02-values-and-types_9cd62d3c.zbr
 02-values-and-types/02-values-and-types_c6bd144c.zbr
 02-values-and-types/02_bools.zbr
+02-values-and-types/02_chained_comparisons.zbr
 02-values-and-types/02_comparisons.zbr
 02-values-and-types/02_conversions.zbr
 02-values-and-types/02_floats.zbr
 02-values-and-types/02_integers.zbr
 02-values-and-types/02_literal_suffixes.zbr
 02-values-and-types/02_mixing_ints.zbr
+02-values-and-types/02_multi_assign.zbr
 02-values-and-types/02_narrowing.zbr
 02-values-and-types/02_nullables.zbr
 02-values-and-types/02_overflow_trap.zbr
@@ -343,6 +345,7 @@
 19-standard-library-tour/19-standard-library-tour_b340ac6e.zbr
 19-standard-library-tour/19-standard-library-tour_c66f6eb5.zbr
 19-standard-library-tour/19-standard-library-tour_cd35c09f.zbr
+19-standard-library-tour/19_target_os.zbr
 19-standard-library-tour/stdlib-arg-parse.zbr
 19-standard-library-tour/stdlib-console-io.zbr
 19-standard-library-tour/stdlib-data-processing.zbr

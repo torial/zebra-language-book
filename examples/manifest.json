@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "total_examples": 808,
+  "total_examples": 811,
   "generated": "1790380721.5064442",
   "examples": [
     {
@@ -166,6 +166,13 @@
     },
     {
       "chapter": "02-Values-and-Types",
+      "file": "02_multi_assign.zbr",
+      "teaches": "several targets in one assignment",
+      "project": null,
+      "path": "examples/02-values-and-types/02_multi_assign.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
       "file": "02-values-and-types_350676a8.zbr",
       "teaches": null,
       "project": null,
@@ -191,6 +198,13 @@
       "teaches": "comparison operators",
       "project": null,
       "path": "examples/02-values-and-types/02_comparisons.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
+      "file": "02_chained_comparisons.zbr",
+      "teaches": "chained comparisons",
+      "project": null,
+      "path": "examples/02-values-and-types/02_chained_comparisons.zbr"
     },
     {
       "chapter": "02-Values-and-Types",
@@ -3166,6 +3180,13 @@
       "teaches": "accessing command-line arguments",
       "project": null,
       "path": "examples/19-standard-library-tour/stdlib-sys-args.zbr"
+    },
+    {
+      "chapter": "19-Standard-Library-Tour",
+      "file": "19_target_os.zbr",
+      "teaches": "sys.targetOs / sys.targetArch",
+      "project": null,
+      "path": "examples/19-standard-library-tour/19_target_os.zbr"
     },
     {
       "chapter": "19-Standard-Library-Tour",

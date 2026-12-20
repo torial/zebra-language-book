@@ -290,6 +290,38 @@ two values from one function) or **structural** (a coordinate pair).
 For values you'll pass through many functions or attach methods to,
 a `struct` (Chapter 07b) reads better.
 
+### Assigning Several Targets at Once
+
+Python's `a, b = b, a + b` works as written. The whole right side is evaluated first, then
+each target is assigned in order, so `a, b = b, a` swaps:
+
+```zebra
+# file: 02_multi_assign.zbr
+# teaches: several targets in one assignment
+# chapter: 02-Values-and-Types
+
+def fib(n: int): int
+    var a = 0
+    var b = 1
+    for i in 0..n
+        a, b = b, a + b
+    return a
+
+def main()
+    print(fib(10))          # 55
+    var xs = [10, 20, 30]
+    xs[0], xs[2] = xs[2], xs[0]
+    print(xs)               # [30, 20, 10]
+    var n = 0
+    n, _ = (fib(5), 0)      # `_` skips a value
+    print(n)                # 5
+```
+
+Targets can be names, fields (`p.x`) and list elements (`xs[i]`). The right side is a list of
+values, a tuple, or any call that returns a tuple. The compiler refuses a name assigned twice,
+a nested target such as `a, (b, c) = ...`, and a compound operator such as `a, b += 1, 2`,
+each at its line.
+
 ---
 
 ## Declaring Variables
@@ -355,6 +387,24 @@ def main()
     var name = "Alice"
     print(name == "Alice")  # true
     print(name == "Bob")  # false
+```
+
+Comparisons chain as they do in Python: `0 < x < 10` means `0 < x and x < 10`, and operators
+can be mixed (`a <= b < c`). Each operand is evaluated once, left to right, and evaluation stops
+at the first comparison that is false:
+
+```zebra
+# file: 02_chained_comparisons.zbr
+# teaches: chained comparisons
+# chapter: 02-Values-and-Types
+
+def main()
+    var x = 7
+    print(0 < x < 10)       # true
+    print(0 < x < 5)        # false
+    var lo = 1
+    var hi = 9
+    print(lo <= x <= hi)    # true
 ```
 
 ---

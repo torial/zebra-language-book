@@ -322,11 +322,11 @@ extend List(str)
 ```
 
 `extend` adds methods and nothing else. It does not make an existing type
-implement an interface or include a mixin: `extend str is Printable` is
-refused as of 0.9.0 (the compiler reports `extend 'str' must have a body`,
-because it reads nothing after the type name). To pass a value where an
-interface is expected, wrap it in a class or struct that implements the
-interface.
+implement an interface or include a mixin, and since 0.9.1 the compiler says so: an `is`,
+`implements` or `adds` clause on `extend str is Printable` is refused with "`extend` adds
+methods only -- it takes no `is` clause", naming the fix. To pass a value where an interface is
+expected, wrap it in a class or struct that implements the interface
+(`struct Text implements Printable` holding a `str`).
 
 ### Important: extensions are file-scoped
 

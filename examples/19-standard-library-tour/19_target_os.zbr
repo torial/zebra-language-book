@@ -1,0 +1,9 @@
+# file: 19_target_os.zbr
+# teaches: sys.targetOs / sys.targetArch
+# chapter: 19
+
+def main()
+    var sep = "/"
+    if sys.targetOs() == "windows"
+        sep = "\\"
+    print("built for ${sys.targetOs()} on ${sys.targetArch()}; path separator ${sep}")

@@ -341,6 +341,25 @@ def main()
         sys.exit(1)
 ```
 
+### Which Platform Was This Built For?
+
+`sys.targetOs()` and `sys.targetArch()` name the operating system and CPU the program was
+**built for**, as Zig names them (`"windows"`, `"linux"`, `"macos"`; `"x86_64"`, `"aarch64"`).
+A cross-compiled program reports its target, not the machine it happens to run on. These are
+ordinary run-time values, so both branches of an `if` on them must compile everywhere:
+
+```zebra
+# file: 19_target_os.zbr
+# teaches: sys.targetOs / sys.targetArch
+# chapter: 19
+
+def main()
+    var sep = "/"
+    if sys.targetOs() == "windows"
+        sep = "\\"
+    print("built for ${sys.targetOs()} on ${sys.targetArch()}; path separator ${sep}")
+```
+
 ### Argument Parsing with `Arg`
 
 `Arg.parse()` returns an `ArgResult` with accessor methods — printing the
@@ -529,9 +548,14 @@ def main()
 | `Sqlite.open(path)` | `SqliteDb?` | `nil` on failure — always unwrap/check before use; `:memory:` for in-memory |
 | `db.exec(sql)` | `void` | Run a statement without expecting rows |
 | `db.query(sql)` | list | Snapshot of rows — `for row in db.query(...)` iterates it |
-| `row.asInt(col)` / `asStr(col)` / `asFloat(col)` / `asBool(col)` | typed | Column value at `col` — the **column name**, not an index |
+| `row.asInt(col)` / `asStr(col)` / `asFloat(col)` / `asBool(col)` | typed | Column value at `col` — the **column name**, not an index. Each converts as SQLite does (a `REAL` read by `asInt` truncates; `asBool` is "the number is not zero"); `NULL` reads as the zero value |
+| `row.has(col)` / `row.isNull(col)` | `bool` | Does the row have that column; is its stored value `NULL` |
 | `db.begin()` / `db.commit()` / `db.rollback()` | `void` | Transaction control |
 | `db.close()` | `void` | Release the database handle |
+
+A column name the row does not have **stops the program**, naming the columns it does have
+(`no column 'nmae' in this row (columns: id, name)`): a misspelt name is a bug, not a zero.
+Ask with `row.has(col)` when a column may be missing.
 
 For parameterised queries, build the SQL string explicitly — the API
 doesn't yet have prepared statements. Use `Crypto` (below) for any

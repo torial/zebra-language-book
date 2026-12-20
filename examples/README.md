@@ -1,6 +1,6 @@
 # Zebra Programming Book - Code Examples
 
-This directory contains 808 runnable code examples extracted from the Zebra Programming Book.
+This directory contains 811 runnable code examples extracted from the Zebra Programming Book.
 
 ## Organization
 
@@ -47,9 +47,9 @@ build (`--check-full`) for the examples that have a `main`.
 
 ## By the Numbers
 
-- **Total Examples:** 808
+- **Total Examples:** 811
 - **Chapters Covered:** 36
-- **Topics:** 228
+- **Topics:** 231
 
 ## Quick Reference
 
@@ -71,7 +71,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `01-getting-started_dc5bda7c.zbr` — basic example
 - `01-getting-started_1abdcdcc.zbr` — basic example
 
-### 02-Values-and-Types (29 examples)
+### 02-Values-and-Types (31 examples)
 - `02_integers.zbr` — integer types, arithmetic
 - `02-values-and-types_8821ebd1.zbr` — basic example
 - `02_overflow_trap.zbr` — integer overflow stops the program
@@ -82,10 +82,12 @@ build (`--check-full`) for the examples that have a `main`.
 - `02_bools.zbr` — boolean values, logic
 - `02_strings.zbr` — string type, string operations
 - `02_tuples.zbr` — tuple types, literals, destructuring, and indexing
+- `02_multi_assign.zbr` — several targets in one assignment
 - `02-values-and-types_350676a8.zbr` — basic example
 - `02-values-and-types_7861a141.zbr` — basic example
 - `02-values-and-types_5fb1a5d4.zbr` — basic example
 - `02_comparisons.zbr` — comparison operators
+- `02_chained_comparisons.zbr` — chained comparisons
 - `02-values-and-types_9cd62d3c.zbr` — basic example
 - `02_narrowing.zbr` — checked vs truncating narrowing
 - `02_conversions.zbr` — type conversion
@@ -543,7 +545,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `19-22_final-chapters_9f6e3064.zbr` — basic example
 - `19-22_final-chapters_b28cfe07.zbr` — basic example
 
-### 19-Standard-Library-Tour (21 examples)
+### 19-Standard-Library-Tour (22 examples)
 - `stdlib-string-inspect.zbr` — string properties and inspection methods
 - `stdlib-string-case.zbr` — case conversion methods
 - `stdlib-string-split-join.zbr` — splitting and joining strings
@@ -555,6 +557,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `stdlib-math-functions.zbr` — Math module functions
 - `stdlib-type-conversions.zbr` — converting between types and strings
 - `stdlib-sys-args.zbr` — accessing command-line arguments
+- `19_target_os.zbr` — sys.targetOs / sys.targetArch
 - `stdlib-arg-parse.zbr` — structured argument parsing
 - `stdlib-json.zbr` — JSON parsing and generation
 - `stdlib-file-io.zbr` — file system operations

@@ -295,6 +295,10 @@ project-build equivalent goes through `target.option(key, val)`.
 | Flag | Effect |
 |---|---|
 | `--emit-zig` | Write generated Zig source to stdout instead of compiling |
+| `--emit-exe=PATH` | Build once and keep the executable at `PATH` (`.exe` added on Windows); do not run it |
+| `--print-signatures` | Check the file, then print its functions' and types' signatures as JSON; no build (for tools that would otherwise scrape `def` lines) |
+| `--single-threaded` | Promise no threads: the allocator drops its mutex; spawning a thread is then a compile error |
+| `--keep-temp` | Keep the scratch build directory and print where it is (it is kept anyway when the build fails) |
 | `--output-dir DIR` | Write generated Zig files to `DIR/` (project-style output) |
 | `--release` | Build optimised; contracts still fire |
 | `--turbo` | Strip all contract checks (`require`/`ensure`/`invariant`) — see Ch14; `assert` still fires |
@@ -306,6 +310,8 @@ project-build equivalent goes through `target.option(key, val)`.
 | `--warnings-as-errors` | Fail the compile on any warning (e.g. a call to a `@deprecated` function) |
 | `--cpu=VALUE` | Pass `-mcpu=VALUE` to Zig (e.g. `native`, `x86_64+avx2`) |
 | `--gui-backend=libui_ng` | Use native OS controls (Win32/GTK3/Cocoa) |
+| `--scaffold-only` | With `--gui-backend`: write the GUI project beside the emitted code; do not build or run it |
+| `--allow-inference-guess` | One-release migration aid: guess a type the compiler cannot infer, with a warning, instead of refusing |
 
 `--release` and `--turbo` are **independent** and compose: `--release`
 optimises, `--turbo` strips contracts, and neither implies the other. A
