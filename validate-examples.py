@@ -83,8 +83,27 @@ def find_compiler() -> Path:
         "(zig build).")
 
 
+# Files whose first check timed out and that were checked again (named in the summary).
+TIMEOUT_RETRIES = []
+
+
 def compile_example(zebra: Path, filepath: Path, full: bool = False):
-    """Return (ok, detail). The compiler is the only judge — no pre-filtering."""
+    """Return (ok, detail). The compiler is the only judge — no pre-filtering.
+
+    A timeout is checked ONCE more before it counts as a failure: a cold runner has taken
+    over 60 s on an example that takes under a second (22-ffi-and-interop/ffi-c-header.zbr,
+    twice: the rc8 run and the 0.9.1 run). A file that times out twice still fails, and every
+    re-check is named on the summary line, so a rising count stays visible."""
+    ok, detail = _compile_once(zebra, filepath, full)
+    if not ok and detail.startswith("compilation timeout"):
+        TIMEOUT_RETRIES.append(str(filepath))
+        ok, detail = _compile_once(zebra, filepath, full)
+        if not ok and detail.startswith("compilation timeout"):
+            detail += " (twice)"
+    return ok, detail
+
+
+def _compile_once(zebra: Path, filepath: Path, full: bool):
     # `-c --check-full`, never `--check-full` alone: before rc3 the bare flag compiled
     # AND RAN the program, so a "full check" of every example would start the book's
     # HTTP server and open its GUI windows. The explicit pair is safe on every release.
@@ -251,7 +270,10 @@ def main() -> int:
 
     print("\nTotal " + str(len(examples)) +
           " | pass " + str(len(passed)) + " (" + str(len(as_fragment)) +
-          " only as a fragment inside a synthesized main) | fail " + str(len(failed)))
+          " only as a fragment inside a synthesized main) | fail " + str(len(failed)) +
+          " | timeout re-checks " + str(len(TIMEOUT_RETRIES)))
+    for t in TIMEOUT_RETRIES:
+        print("  timed out once, checked again: " + t)
 
     if update:
         baseline_path.write_text(
