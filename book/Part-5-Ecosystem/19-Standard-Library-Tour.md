@@ -381,12 +381,7 @@ def main()
 
     var path = args.positional(0)
     if path as p
-        # Explicit `str` annotation works around a compiler bug where an
-        # inferred string pulled through Arg/positional() prints as its
-        # raw byte array instead of text (same bug as sys.cwd() in
-        # Chapter 20's File I/O chapter — annotate the type to avoid it).
-        var pstr: str = p
-        print("path: ${pstr}")
+        print("path: ${p}")
     else
         print("no positional arg")
 
@@ -578,10 +573,7 @@ def main()
 
     var decompressed = Compress.gunzip(compressed)
     if decompressed as d
-        # Explicit `str` annotation works around a compiler bug where an
-        # unwrapped optional prints as its raw byte array instead of text.
-        var dstr: str = d
-        print(dstr)  # same as src
+        print(d)  # same as src
     else
         print("gunzip failed")
 ```

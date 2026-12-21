@@ -2,25 +2,23 @@ mixin Compensated
     var name: str = ""
     var salary: float = 0.0
 
+    def set_pay(n: str, s: float)
+        name = n
+        salary = s
+
     def info(): str
         return "${name} (${salary})"
 
 class Employee adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
 
     cue init(n: str, s: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
 
 class Manager adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
     var team: List(Employee)
 
     cue init(n: str, s: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
         team = List(Employee)()
 
     def add_report(e: Employee)
@@ -30,14 +28,11 @@ class Manager adds Compensated
         return "${this.info()}, manages ${team.count()}"
 
 class Director adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
     var managers: List(Manager)
     var budget: float = 0.0
 
     cue init(n: str, s: float, b: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
         budget = b
         managers = List(Manager)()
 

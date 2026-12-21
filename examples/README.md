@@ -280,8 +280,8 @@ build (`--check-full`) for the examples that have a `main`.
 - `09-composition-and-mixins_c3430bba.zbr` — basic example
 - `09-composition-and-mixins_37f752cf.zbr` — basic example
 - `09-composition-and-mixins_5e2ee9d9.zbr` — basic example
-- `09-composition-and-mixins_f2ee0e78.zbr` — basic example
-- `09-composition-and-mixins_d011b693.zbr` — basic example
+- `09-composition-and-mixins_a7ae32ed.zbr` — basic example
+- `09-composition-and-mixins_e83355e2.zbr` — basic example
 - `09-composition-and-mixins_b1cb8fa5.zbr` — basic example
 
 ### 10-Properties-and-Computed-Values (19 examples)
@@ -564,7 +564,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `stdlib-console-io.zbr` — printing to console
 - `19-standard-library-tour_64552e94.zbr` — basic example
 - `19-standard-library-tour_b340ac6e.zbr` — basic example
-- `19-standard-library-tour_c66f6eb5.zbr` — basic example
+- `19-standard-library-tour_f7cad1ff.zbr` — basic example
 - `19-standard-library-tour_2f7f8822.zbr` — basic example
 - `19-standard-library-tour_cd35c09f.zbr` — basic example
 - `stdlib-data-processing.zbr` — combining stdlib functions for data processing

@@ -5,9 +5,6 @@ def main()
 
     var decompressed = Compress.gunzip(compressed)
     if decompressed as d
-        # Explicit `str` annotation works around a compiler bug where an
-        # unwrapped optional prints as its raw byte array instead of text.
-        var dstr: str = d
-        print(dstr)  # same as src
+        print(d)  # same as src
     else
         print("gunzip failed")

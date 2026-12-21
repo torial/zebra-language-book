@@ -8,10 +8,9 @@ def main()
     items.add("second")
     items.add("third")
 
-    # Simple iteration (typed local works around print's {s} fallback)
+    # Simple iteration
     for item in items
-        var s: str = item
-        print(s)
+        print(item)
 
     # Iteration with index — interpolation into a string handles the type fine
     var i = 0

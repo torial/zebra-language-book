@@ -37,12 +37,12 @@ Let's get your environment set up and run your first program.
 
 ## Installation
 
-> **Which Zebra this book targets.** The book tracks Zebra **0.9.0**, the current
-> release, and every example in it is checked against that release on each change. The
-> release candidates before it lack parts of what the later chapters teach (the GUI
-> chapter's toolbars, trees, `g.scope` and hotkeys; the integer-overflow rules and the
-> wrapping and saturating operators), so install 0.9.0. `zebra --version` tells you
-> what you have.
+> **Which Zebra this book targets.** The book tracks Zebra **0.9.1**, the current
+> release, and every example in it is checked against that release on each change.
+> Earlier releases lack parts of what the later chapters teach (0.9.1 added
+> several-target assignment, chained comparisons and `sys.targetOs()`; the 0.9.0 release
+> candidates lack the GUI chapter's toolbars, trees, `g.scope` and hotkeys), so install
+> 0.9.1. `zebra --version` tells you what you have.
 
 A release is one folder: the `zebra` compiler, the Zig toolchain it was built and tested
 with, the language guide and the examples. **You do not need to install Zig

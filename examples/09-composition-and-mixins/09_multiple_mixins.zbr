@@ -8,6 +8,9 @@ mixin Timestamped
     def stamp_now()
         this.created_at_ms = DateTime.now().toEpoch()
 
+    def created_at(): int
+        return this.created_at_ms
+
 mixin Tagged
     var tags: List(str)
 
@@ -17,20 +20,20 @@ mixin Tagged
     def tag(t: str)
         this.tags.add(t)
 
+    def tag_count(): int
+        return this.tags.count()
+
 class BlogPost adds Timestamped, Tagged
     var title: str = ""
     var body: str = ""
-    var created_at_ms: int = 0      # redeclared from Timestamped — see the note above
-    var tags: List(str)             # redeclared from Tagged
 
     cue init(t: str, b: str)
         this.title = t
         this.body = b
-        this.tags = List(str)()
         this.stamp_now()
 
 def main()
     var p = BlogPost("Hello", "First post body")
     p.tag("intro")
     p.tag("zebra")
-    print("${p.title} — ${p.tags.count()} tags @ ${p.created_at_ms} ms")
+    print("${p.title} — ${p.tag_count()} tags @ ${p.created_at()} ms")

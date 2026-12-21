@@ -11,6 +11,9 @@ mixin Versioned
     def bump()
         this.version = this.version + 1
 
+    def current_version(): int
+        return this.version
+
 class Storage
     var path: str = ""
 
@@ -24,7 +27,6 @@ class BlogPost implements Publishable adds Versioned
     var title: str = ""
     var body: str = ""
     var storage: Storage
-    var version: int = 0            # redeclared from Versioned — see the note above
 
     cue init(t: str, store_path: str)
         title = t
@@ -32,7 +34,7 @@ class BlogPost implements Publishable adds Versioned
 
     def publish()
         this.bump()                              # mixin method
-        var content = "${this.title} v${this.version}\n\n${this.body}"
+        var content = "${this.title} v${this.current_version()}\n\n${this.body}"
         this.storage.write(content)              # composition
 
 def main()

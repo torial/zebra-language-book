@@ -81,21 +81,25 @@ def main()
 
 - A mixin is declared with `mixin`, not `class`. It can't be instantiated on
   its own.
-- `class C adds M1, M2, M3` includes `M1`'s, `M2`'s, and `M3`'s methods (and
-  fields) into `C` as if they were declared on `C` directly.
+- `class C adds M1, M2, M3` includes `M1`'s, `M2`'s, and `M3`'s methods into
+  `C` as if they were declared on `C` directly.
+- A mixin's **fields** come along too, but they stay the mixin's own: the class
+  and its callers reach them through the mixin's methods, never by name
+  (`svc._cache` is refused). The mixin declares and initialises them itself, in
+  its own `cue init`, so `Cacheable` above needs nothing from `UserService`.
 - From **outside** the class, mixin members look identical to native ones:
   `svc.log(...)` and `svc.cache_get(...)` need no dotted prefix.
 - No method-resolution magic: if two mixins define a method with the same
   name, that's a compile error — pick one or rename one.
 
-> **One workaround you'll need with the 0.9.0 compiler.** Call a mixin
-> method from the class's *own* methods with an explicit `this.` prefix
-> (`this.cache_get(id)`, not bare `cache_get(id)`). Bare calls to mixin
-> methods resolve for an *external* caller (`svc.cache_get(...)`), but called
-> bare from inside the class that added the mixin they fail with "undefined
-> name". This is a compiler bug, not a language rule. (The mixin's fields and
-> its `cue init` need nothing from the class: `_cache` above is declared and
-> initialised by `Cacheable` alone.)
+> **Do not redeclare a mixin's field or method on the class.** A field with
+> the mixin field's name is not the same field: Zebra 0.9.1 accepts it and gives
+> the class a second, separate copy, which the mixin's methods never see. The
+> program runs and prints stale values. A method with the mixin method's name
+> fails when the program is built (a "duplicate struct member" error). Both
+> should be refused when they are declared; that is
+> [issue #124](https://github.com/torial/zebra-language/issues/124). To read a
+> mixin's state, give the mixin a method that returns it.
 
 ---
 
@@ -175,6 +179,9 @@ mixin Timestamped
     def stamp_now()
         this.created_at_ms = DateTime.now().toEpoch()
 
+    def created_at(): int
+        return this.created_at_ms
+
 mixin Tagged
     var tags: List(str)
 
@@ -184,27 +191,28 @@ mixin Tagged
     def tag(t: str)
         this.tags.add(t)
 
+    def tag_count(): int
+        return this.tags.count()
+
 class BlogPost adds Timestamped, Tagged
     var title: str = ""
     var body: str = ""
-    var created_at_ms: int = 0      # redeclared from Timestamped — see the note above
-    var tags: List(str)             # redeclared from Tagged
 
     cue init(t: str, b: str)
         this.title = t
         this.body = b
-        this.tags = List(str)()
         this.stamp_now()
 
 def main()
     var p = BlogPost("Hello", "First post body")
     p.tag("intro")
     p.tag("zebra")
-    print("${p.title} — ${p.tags.count()} tags @ ${p.created_at_ms} ms")
+    print("${p.title} — ${p.tag_count()} tags @ ${p.created_at()} ms")
 ```
 
-The class picks up `created_at_ms`, `tags`, `stamp_now()`, and `tag(...)`
-as if they were declared directly on `BlogPost`.
+The class picks up `stamp_now()`, `created_at()`, `tag(...)` and
+`tag_count()` as if they were declared directly on `BlogPost`. The two fields
+behind them, `created_at_ms` and `tags`, stay inside their mixins.
 
 ---
 
@@ -273,6 +281,9 @@ mixin Versioned
     def bump()
         this.version = this.version + 1
 
+    def current_version(): int
+        return this.version
+
 class Storage
     var path: str = ""
 
@@ -286,7 +297,6 @@ class BlogPost implements Publishable adds Versioned
     var title: str = ""
     var body: str = ""
     var storage: Storage
-    var version: int = 0            # redeclared from Versioned — see the note above
 
     cue init(t: str, store_path: str)
         title = t
@@ -294,7 +304,7 @@ class BlogPost implements Publishable adds Versioned
 
     def publish()
         this.bump()                              # mixin method
-        var content = "${this.title} v${this.version}\n\n${this.body}"
+        var content = "${this.title} v${this.current_version()}\n\n${this.body}"
         this.storage.write(content)              # composition
 
 def main()
@@ -431,7 +441,6 @@ mixin Engine
 class Car adds Engine
     var brand: str = ""
     var doors: int = 4
-    var running: bool = false       # redeclared from Engine — see the note above
 
     cue init(b: str)
         brand = b
@@ -441,7 +450,6 @@ class Car adds Engine
 
 class Motorcycle adds Engine
     var brand: str = ""
-    var running: bool = false       # redeclared from Engine
 
     cue init(b: str)
         brand = b
@@ -452,7 +460,6 @@ class Motorcycle adds Engine
 class Truck adds Engine
     var brand: str = ""
     var payload_kg: int = 0
-    var running: bool = false       # redeclared from Engine
 
     cue init(b: str, p: int)
         brand = b
@@ -484,25 +491,23 @@ mixin Compensated
     var name: str = ""
     var salary: float = 0.0
 
+    def set_pay(n: str, s: float)
+        name = n
+        salary = s
+
     def info(): str
         return "${name} (${salary})"
 
 class Employee adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
 
     cue init(n: str, s: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
 
 class Manager adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
     var team: List(Employee)
 
     cue init(n: str, s: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
         team = List(Employee)()
 
     def add_report(e: Employee)
@@ -512,14 +517,11 @@ class Manager adds Compensated
         return "${this.info()}, manages ${team.count()}"
 
 class Director adds Compensated
-    var name: str = ""               # redeclared from Compensated
-    var salary: float = 0.0          # redeclared from Compensated
     var managers: List(Manager)
     var budget: float = 0.0
 
     cue init(n: str, s: float, b: float)
-        name = n
-        salary = s
+        this.set_pay(n, s)
         budget = b
         managers = List(Manager)()
 
@@ -531,13 +533,12 @@ class Director adds Compensated
 Compensated` independently. Where a manager needs to know its reports, it
 holds them by composition (`team: List(Employee)`).
 
-Note two things that follow from the workarounds described earlier in this
-chapter: `name` and `salary` are redeclared on every class that adds
-`Compensated`, and `Manager`/`Director` can't simply override `info()` —
-redeclaring a mixin's *method* name on the class is a separate compiler bug
-(a "duplicate struct member" error at build time, even though it type-checks).
-So each defines a differently-named `full_info()` that calls the mixin's
-`info()` via `this.info()` and appends its own detail, rather than shadowing it.
+Two things follow from the rule that a mixin's members stay its own. The
+classes set `name` and `salary` through the mixin's `set_pay`, not by
+assignment, since the fields are `Compensated`'s. And `Manager`/`Director`
+can't override `info()`: a class method with a mixin method's name fails at
+build time (issue #124). So each defines a differently-named `full_info()`
+that calls the mixin's `info()` and appends its own detail.
 
 </details>
 

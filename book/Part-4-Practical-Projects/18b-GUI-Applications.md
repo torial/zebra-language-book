@@ -5,9 +5,9 @@
 **Prerequisites:** 05-Control-Flow, 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types
 **You'll learn:** The MVU (Model-View-Update) architecture, `Gui.run`, dispatching messages with `g.send`, laying out widgets with `using g.vbox`/`g.hbox`, the widget catalogue, forms, the native tree, drawing on a canvas, the embedded code editor, and how to test a GUI without ever opening a window
 
-> **Version note:** this chapter tracks Zebra **0.9.0**. Trees, toolbars, `g.scope`,
-> window-wide hotkeys (`g.hotkey`) and the `g.area` canvas are not in the 0.9.0-rc1 or
-> rc2 release candidates.
+> **Version note:** this chapter tracks Zebra **0.9.1**. Trees, toolbars, `g.scope`,
+> window-wide hotkeys (`g.hotkey`) and the `g.area` canvas arrived during the 0.9.0
+> release candidates, so a compiler older than 0.9.0 lacks them.
 
 ---
 

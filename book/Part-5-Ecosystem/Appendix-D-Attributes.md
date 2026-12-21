@@ -266,7 +266,7 @@ DynLib interface.
 ## Compatibility Notes
 
 These are the attributes this book covers, as accepted by the current compiler
-(the 0.9.0 pre-releases). Zebra has not reached 1.0, so the list can still
+(0.9.1). Zebra has not reached 1.0, so the list can still
 change; `QUICKSTART.md` in the language repository is the authority on anything
 newer.
 

@@ -13,7 +13,7 @@ Thank you for your interest in improving this book! Here's how to help.
 ### 1. Report an Error
 - **Code doesn't compile?** File an issue with: the chapter, the code block, the error message
 - **Typo or unclear explanation?** File an issue with a quote of the problematic text
-- **Example is outdated?** Zig 0.16 broke it? File an issue with the version affected
+- **Example is outdated?** A newer Zebra release broke it? File an issue with the version affected
 
 ### 2. Suggest an Example
 - Clearer way to explain a concept? Suggest it in an issue with:
