@@ -161,9 +161,9 @@
 08-interfaces-and-protocols/08_logger_system.zbr
 09-composition-and-mixins/09-composition-and-mixins_37f752cf.zbr
 09-composition-and-mixins/09-composition-and-mixins_5e2ee9d9.zbr
+09-composition-and-mixins/09-composition-and-mixins_a7ae32ed.zbr
 09-composition-and-mixins/09-composition-and-mixins_b1cb8fa5.zbr
-09-composition-and-mixins/09-composition-and-mixins_d011b693.zbr
-09-composition-and-mixins/09-composition-and-mixins_f2ee0e78.zbr
+09-composition-and-mixins/09-composition-and-mixins_e83355e2.zbr
 09-composition-and-mixins/09_composition.zbr
 09-composition-and-mixins/09_document_capabilities.zbr
 09-composition-and-mixins/09_mixin_basic.zbr
@@ -343,8 +343,8 @@
 19-standard-library-tour/19-standard-library-tour_2f7f8822.zbr
 19-standard-library-tour/19-standard-library-tour_64552e94.zbr
 19-standard-library-tour/19-standard-library-tour_b340ac6e.zbr
-19-standard-library-tour/19-standard-library-tour_c66f6eb5.zbr
 19-standard-library-tour/19-standard-library-tour_cd35c09f.zbr
+19-standard-library-tour/19-standard-library-tour_f7cad1ff.zbr
 19-standard-library-tour/19_target_os.zbr
 19-standard-library-tour/stdlib-arg-parse.zbr
 19-standard-library-tour/stdlib-console-io.zbr
