@@ -41,6 +41,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # The installer asks the GitHub API for the latest tag anonymously, and that limit is
+      # shared by every job on the runner's IP: on 2026-12-22 the run job got HTTP 403 there
+      # and failed before reading a line of the book. So the tag is looked up with this job's
+      # token and handed to the same installer (ZEBRA_VERSION), which then does what a reader's does.
+      - name: Which release is the latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "ZEBRA_VERSION=$(gh release view -R torial/zebra-language --json tagName --jq .tagName)" >> "$GITHUB_ENV"
+
       - name: Install the latest Zebra release (the reader's installer)
         run: |
           curl -fsSL https://raw.githubusercontent.com/torial/zebra-language/main/install/install.sh | sh
@@ -86,6 +95,15 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
+
+      # The installer asks the GitHub API for the latest tag anonymously, and that limit is
+      # shared by every job on the runner's IP: on 2026-12-22 the run job got HTTP 403 there
+      # and failed before reading a line of the book. So the tag is looked up with this job's
+      # token and handed to the same installer (ZEBRA_VERSION), which then does what a reader's does.
+      - name: Which release is the latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "ZEBRA_VERSION=$(gh release view -R torial/zebra-language --json tagName --jq .tagName)" >> "$GITHUB_ENV"
 
       - name: Install the latest Zebra release (the reader's installer)
         run: |
