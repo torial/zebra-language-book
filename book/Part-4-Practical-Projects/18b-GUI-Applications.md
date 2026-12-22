@@ -1,5 +1,7 @@
 # 18b: Building GUI Applications
 
+![](../img/zebra-gui.png)
+
 **Audience:** All — anyone who wants a window instead of a terminal
 **Time:** 120 minutes
 **Prerequisites:** 05-Control-Flow, 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types

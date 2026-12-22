@@ -1,5 +1,7 @@
 # Chapter 20: File I/O and System Access
 
+![](../img/zebra-file-io.png)
+
 **Time:** 90 min | **Audience:** Intermediate | **Prerequisites:** Chapters 06, 12
 
 ---

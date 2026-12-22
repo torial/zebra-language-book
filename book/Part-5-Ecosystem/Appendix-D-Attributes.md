@@ -1,5 +1,7 @@
 # Appendix D: Attribute Reference
 
+![](../img/zebra-attributes.png)
+
 This appendix is a one-page quick reference for every `@attribute` (and
 the related `export` keyword) in Zebra. Use it to recall syntax and
 behaviour; the chapter sections in this book teach each pattern in

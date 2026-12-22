@@ -1,5 +1,7 @@
 # Appendix B: Standard Library Reference
 
+![](../img/zebra-stdlib-ref.png)
+
 API reference for Zebra's built-in functions and standard library.  For
 detailed usage examples, see Chapter 19 (Standard Library Tour).
 

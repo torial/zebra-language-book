@@ -1,5 +1,7 @@
 # 02: Values and Types
 
+![](../img/zebra-values-types.png)
+
 **Audience:** All  
 **Time:** 90 minutes  
 **Prerequisites:** 01-Getting-Started  

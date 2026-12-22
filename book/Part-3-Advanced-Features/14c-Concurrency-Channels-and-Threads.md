@@ -1,5 +1,7 @@
 # 14c: Concurrency — Channels and Threads
 
+![](../img/zebra-concurrency.png)
+
 **Audience:** All — required for servers, parallel computation, or any I/O at scale
 **Time:** 120 minutes
 **Prerequisites:** 04-Functions-and-Scope, 14b-Memory-Management-and-Lifetimes

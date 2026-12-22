@@ -1,5 +1,7 @@
 # Appendix A: Grammar Reference
 
+![](../img/zebra-grammar.png)
+
 This appendix is a quick reference for Zebra's syntax. For detailed explanations, refer to the chapter listed for each feature.
 
 ---

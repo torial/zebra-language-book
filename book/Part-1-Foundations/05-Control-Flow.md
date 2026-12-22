@@ -1,5 +1,7 @@
 # 05: Control Flow
 
+![](../img/zebra-control-flow.png)
+
 **Audience:** All  
 **Time:** 90 minutes  
 **Prerequisites:** 01-04  

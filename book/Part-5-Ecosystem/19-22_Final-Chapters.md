@@ -1,5 +1,7 @@
 # Part 5: Ecosystem (Chapters 19-22)
 
+![](../img/zebra-where-next.png)
+
 ## Chapter 19: Standard Library Tour
 
 **Time:** 90 min | **Prereq:** 01-06

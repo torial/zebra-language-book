@@ -193,27 +193,29 @@ SVG handling if the diagrams stay as SVG.
 
 ## Chapter mascots
 
-Seven chapters open with a zebra render, the same set as zebralang.org:
+Every chapter and appendix opens with a zebra, `book/img/zebra-*.png`, on the line after its title. 35 in all, 800 KB.
+
+**The first seven** come from zebralang.org's renders:
 - the reading zebra for the Introduction;
 - the professor for 01;
 - the contract zebra for 14;
-- the zebra riding Ziguana for 22 (FFI and Zig interop);
+- the zebra riding Ziguana for 22;
 - the builder for 22b;
 - the bug net for 22c;
 - the magnifier for Appendix C.
 
-They are `book/img/zebra-*.png`, placed on the line after the chapter's title.
+**The other 28** were drawn for the book (2026-12-22): one themed scene per chapter, kept on-model by passing the site's bug-net zebra as a reference image. Everything needed to redraw one is in `mascots/`:
 
-Each PNG was converted from the site's WebP (xelatex cannot read WebP). The DPI stored in each file sets its printed size, at most 1.5 x 1.9 inches. In the HTML build, `assets/zebra-book.css` floats them right at up to 150 px wide.
+- `batch.py` holds every chapter's scene prompt. It renders two seeds each on the Tiiny with `plm image FLUX.2-klein-4B --ref`, at about 40 s a render. Prompts ask for no lettering, because the model garbles words.
+- `cutout.py` makes the background transparent. Only near-white connected to the image edge is removed, so the white stripes stay. It refuses a render that is not on a white background.
+- `install.py` takes `picks.txt` (the chosen seed per chapter), cuts each pick out, scales it to 360 px tall, and inserts it after the chapter's title.
+- The paths in these scripts are this machine's.
 
-To change one, convert from the site's `img/zebra-NAME.webp` with Pillow, and save it with a DPI that keeps it inside that box:
+**Sizing:** the DPI stored in each PNG sets its printed size, at most 1.5 x 1.9 inches. In the HTML build, `assets/zebra-book.css` floats them right at up to 150 px. They are 128-colour palette PNGs, which keeps the soft transparent edge: 4.5 MB as full colour, 0.8 MB reduced, no visible difference at that size.
 
-```python
-dpi = max(width_px / 1.5, height_px / 1.9)
-im.save(path, optimize=True, dpi=(dpi, dpi))
-```
+**Left without one:** the 30-Minute Quickstart and the Syntax Cheat Sheet. Their pages include files from the repo root, so any image path that works in the book breaks on GitHub, and the cheat sheet is meant to print on one page.
 
-Keep them sparing: they open chapters and do not appear inside chapter text. The site's per-model AI avatars are not used here.
+Keep them to chapter openings. The site's per-model AI avatars are not used here.
 
 ## Output
 

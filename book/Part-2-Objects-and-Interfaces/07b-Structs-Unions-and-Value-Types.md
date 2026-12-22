@@ -1,5 +1,7 @@
 # 7b: Structs, Unions, and Value Types
 
+![](../img/zebra-structs.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 02-Values, 04-Functions, 07-Classes  

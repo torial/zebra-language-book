@@ -1,5 +1,7 @@
 # 14b: Memory Management and Lifetimes
 
+![](../img/zebra-memory.png)
+
 **Audience:** All — required for long-running services or bounded-memory work
 **Time:** 120 minutes
 **Prerequisites:** 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types

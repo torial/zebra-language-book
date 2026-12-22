@@ -1,5 +1,7 @@
 # 12: Error Handling
 
+![](../img/zebra-errors.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 02-Values, 04-Functions, 07-Classes, 11-Nil-Tracking  

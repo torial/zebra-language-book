@@ -1,5 +1,7 @@
 # 06: Strings and Unicode
 
+![](../img/zebra-strings.png)
+
 **Audience:** All  
 **Time:** 90 minutes  
 **Prerequisites:** 01-05  

@@ -1,5 +1,7 @@
 # 08: Interfaces and Protocols
 
+![](../img/zebra-interfaces.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 07-Classes-and-Instances  

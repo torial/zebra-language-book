@@ -1,5 +1,7 @@
 # 13: Generics and Type Constraints
 
+![](../img/zebra-generics.png)
+
 **Audience:** Experienced programmers  
 **Time:** 120 minutes  
 **Prerequisites:** 02-Values-and-Types, 07-Classes-and-Instances, 08-Interfaces-and-Protocols  

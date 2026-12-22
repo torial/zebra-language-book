@@ -1,5 +1,7 @@
 # Chapter 19: Standard Library Tour
 
+![](../img/zebra-stdlib-tour.png)
+
 **Time:** 90 min | **Audience:** Intermediate | **Prerequisites:** Chapters 01-06
 
 ---

@@ -1,5 +1,7 @@
 # 07: Classes and Instances
 
+![](../img/zebra-classes.png)
+
 **Audience:** All (with beginner sidebar)  
 **Time:** 120 minutes  
 **Prerequisites:** 01-06  

@@ -1,5 +1,7 @@
 # Project 1: Command-Line Text Processing Tool
 
+![](../img/zebra-cli-tool.png)
+
 **Time:** 3-4 hours  
 **Prereq:** 01-12  
 **Build:** A file processor that counts words, finds patterns, and analyzes text

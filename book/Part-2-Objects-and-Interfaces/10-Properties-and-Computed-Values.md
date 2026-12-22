@@ -1,5 +1,7 @@
 # 10: Properties and Computed Values
 
+![](../img/zebra-properties.png)
+
 **Audience:** All  
 **Time:** 90 minutes  
 **Prerequisites:** 07-Classes  

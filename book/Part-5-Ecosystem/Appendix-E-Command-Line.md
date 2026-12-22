@@ -1,5 +1,7 @@
 # Appendix E: Command-Line Reference
 
+![](../img/zebra-command-line.png)
+
 This appendix lists every command and flag of the `zebra` compiler in the release this book
 targets (0.9.1). `zebra --help` prints the same list on your machine, and the book's CI fails if
 the two ever differ. The chapters teach each command in context; this is the place to look one up.

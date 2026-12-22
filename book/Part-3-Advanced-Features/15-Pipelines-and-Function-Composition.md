@@ -1,5 +1,7 @@
 # 15: Pipelines and Function Composition
 
+![](../img/zebra-pipelines.png)
+
 **Audience:** Experienced programmers  
 **Time:** 90 minutes  
 **Prerequisites:** 04-Functions-and-Scope, 06-Strings-and-Unicode  

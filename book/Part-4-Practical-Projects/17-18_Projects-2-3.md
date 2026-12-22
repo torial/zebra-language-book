@@ -1,5 +1,7 @@
 # Projects 2 & 3: HTTP Server and Data Analysis
 
+![](../img/zebra-http-data.png)
+
 ## Project 2: HTTP Server (16-18 hours)
 
 **Build:** A small REST API server that answers real HTTP requests with JSON

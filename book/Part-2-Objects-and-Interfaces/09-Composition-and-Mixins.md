@@ -1,5 +1,7 @@
 # 09: Composition and Mixins
 
+![](../img/zebra-mixins.png)
+
 **Audience:** All
 **Time:** 90 minutes
 **Prerequisites:** 07-Classes, 08-Interfaces

@@ -1,5 +1,7 @@
 # 11: Nil Tracking and Safety
 
+![](../img/zebra-nil-safety.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 02-Values, 05-Control-Flow, 07-Classes  

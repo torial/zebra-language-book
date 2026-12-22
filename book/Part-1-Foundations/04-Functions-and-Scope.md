@@ -1,5 +1,7 @@
 # 04: Functions and Scope
 
+![](../img/zebra-functions.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 01-02-03  

@@ -1,5 +1,7 @@
 # 03: Collections
 
+![](../img/zebra-collections.png)
+
 **Audience:** All  
 **Time:** 120 minutes  
 **Prerequisites:** 01-Getting-Started, 02-Values-and-Types  

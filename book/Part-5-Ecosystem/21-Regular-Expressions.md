@@ -1,5 +1,7 @@
 # Chapter 21: Regular Expressions
 
+![](../img/zebra-regex.png)
+
 **Time:** 90 min | **Audience:** Intermediate-Advanced | **Prerequisites:** Chapter 06
 
 ---
