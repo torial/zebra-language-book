@@ -2,9 +2,9 @@
 
 ![](../img/zebra-memory.png)
 
-**Audience:** All — required for long-running services or bounded-memory work
-**Time:** 120 minutes
-**Prerequisites:** 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types
+**Audience:** All — required for long-running services or bounded-memory work  
+**Time:** 120 minutes  
+**Prerequisites:** 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types  
 **You'll learn:** The default arena allocator, scoped `allocate` blocks, the `<<-` copy-out operator, the `using EXPR` resource pattern, and `^T` heap-indirection for recursive types
 
 ---

@@ -2,9 +2,9 @@
 
 ![](../img/zebra-gui.png)
 
-**Audience:** All — anyone who wants a window instead of a terminal
-**Time:** 120 minutes
-**Prerequisites:** 05-Control-Flow, 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types
+**Audience:** All — anyone who wants a window instead of a terminal  
+**Time:** 120 minutes  
+**Prerequisites:** 05-Control-Flow, 07-Classes-and-Instances, 07b-Structs-Unions-and-Value-Types  
 **You'll learn:** The MVU (Model-View-Update) architecture, `Gui.run`, dispatching messages with `g.send`, laying out widgets with `using g.vbox`/`g.hbox`, the widget catalogue, forms, the native tree, drawing on a canvas, the embedded code editor, and how to test a GUI without ever opening a window
 
 > **Version note:** this chapter tracks Zebra **0.9.1**. Trees, toolbars, `g.scope`,

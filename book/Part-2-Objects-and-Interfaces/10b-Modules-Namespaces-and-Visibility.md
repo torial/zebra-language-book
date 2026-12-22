@@ -2,9 +2,9 @@
 
 ![](../img/zebra-modules.png)
 
-**Audience:** All
-**Time:** 90 minutes
-**Prerequisites:** 04-Functions-and-Scope, 07-Classes-and-Instances
+**Audience:** All  
+**Time:** 90 minutes  
+**Prerequisites:** 04-Functions-and-Scope, 07-Classes-and-Instances  
 **You'll learn:** Splitting code across files with `use`, qualified vs. exposed imports, visibility keywords (`public`/`private`/`internal`/`protected`), namespaces (flat and nested), `extend` for adding methods to existing types, partial files
 
 ---

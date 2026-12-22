@@ -2,9 +2,9 @@
 
 ![](../img/zebra-builder.png)
 
-**Audience:** All — required for any multi-file project
-**Time:** 120 minutes
-**Prerequisites:** 01-Hello-World, 04-Functions-and-Scope
+**Audience:** All — required for any multi-file project  
+**Time:** 120 minutes  
+**Prerequisites:** 01-Hello-World, 04-Functions-and-Scope  
 **You'll learn:** The `zebra` compiler's subcommands, the project build system (`zebra build` + `Build` module), the REPL, dead-code analysis, and the DAP debugger
 
 ---

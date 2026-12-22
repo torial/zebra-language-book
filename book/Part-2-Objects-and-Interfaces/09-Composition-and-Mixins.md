@@ -2,9 +2,9 @@
 
 ![](../img/zebra-mixins.png)
 
-**Audience:** All
-**Time:** 90 minutes
-**Prerequisites:** 07-Classes, 08-Interfaces
+**Audience:** All  
+**Time:** 90 minutes  
+**Prerequisites:** 07-Classes, 08-Interfaces  
 **You'll learn:** Why Zebra rejects class inheritance, how to share behaviour with **mixins**, and how to combine smaller classes via **composition**
 
 ---

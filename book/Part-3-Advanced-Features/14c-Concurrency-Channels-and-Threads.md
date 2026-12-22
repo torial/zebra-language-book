@@ -2,9 +2,9 @@
 
 ![](../img/zebra-concurrency.png)
 
-**Audience:** All — required for servers, parallel computation, or any I/O at scale
-**Time:** 120 minutes
-**Prerequisites:** 04-Functions-and-Scope, 14b-Memory-Management-and-Lifetimes
+**Audience:** All — required for servers, parallel computation, or any I/O at scale  
+**Time:** 120 minutes  
+**Prerequisites:** 04-Functions-and-Scope, 14b-Memory-Management-and-Lifetimes  
 **You'll learn:** `Chan(T)` channels, `sys.go()` for spawning threads, `Atomic(T)` for shared counters and flags, `ThreadPool(n)` for bounded worker pools, and which primitive to reach for in each situation
 
 ---

@@ -2,9 +2,9 @@
 
 ![](../img/zebra-contract.png)
 
-**Audience:** All
-**Time:** 90 minutes
-**Prerequisites:** 04-Functions-and-Scope, 07-Classes-and-Instances, 12-Error-Handling
+**Audience:** All  
+**Time:** 90 minutes  
+**Prerequisites:** 04-Functions-and-Scope, 07-Classes-and-Instances, 12-Error-Handling  
 **You'll learn:** `require` (preconditions), `ensure` (postconditions, `result`, `old`), `invariant` (class invariants), `assert`, and the `--turbo` strip flag
 
 ---
