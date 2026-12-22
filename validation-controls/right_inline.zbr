@@ -1,0 +1,6 @@
+# Control: a RIGHT inline claim. validate_run.py must judge it "ok".
+def main()
+    var x = 1 + 2
+    print(x)  # 3
+    print(x > 2)   # true (a comparison)
+    print("Sum: ${x}")  # 3

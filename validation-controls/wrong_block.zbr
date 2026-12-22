@@ -1,0 +1,4 @@
+# Control: a WRONG output block (wrong_block.expected says 3, the program prints 2).
+def main()
+    print("one")
+    print(2)

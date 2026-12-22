@@ -1,0 +1,4 @@
+2025-03-15
+not a date
+Shipped 2025-03-15, delivered 2025-03-18.
+&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;

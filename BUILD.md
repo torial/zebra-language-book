@@ -113,6 +113,44 @@ against yet.
 Output: `validation-report.json` and `validation-report.txt` (full pass/fail
 detail for every example), plus the baseline file itself when updating.
 
+## Running the examples and checking their output
+
+`-c` checks only that an example parses and type-checks. `--run` builds and runs
+every example that has a `main`, then compares what it prints with what the book
+says it prints:
+
+```bash
+python3 validate-examples.py --run                    # gate on validation-baseline-run.txt
+python3 validate-examples.py --run --only 06-strings  # one chapter, no baseline verdict
+python3 validate-examples.py --run --update-baseline  # re-lock (take it on Linux / CI)
+```
+
+The book states output in two ways, and both are checked:
+
+- **An output block.** `extract-examples.py` saves a ```` ```text ```` block that directly
+  follows a code block (blank lines and one `Output:` label may sit between them) as
+  `examples/<chapter>/<name>.expected`. The program's output must equal it. A thread ID in
+  a panic line is ignored, and a block containing `...` is not compared.
+- **A comment on a `print`.** `print(x)  # 3` claims the program prints the line `3`. A
+  number, `true`/`false`/`nil`, a quoted string or a single word is a claim, and a claim
+  that is not one of the printed lines is a finding. A comment of several words
+  (`# Name: Alice`, but also `# Safe to use`) is listed for a reader when it is not a
+  printed line, and never fails the run. `~0.785`, `3.14159...`, `mean:` and ✅/❌ notes are
+  not checked.
+
+Programs that serve or fetch over the network, open a GUI, read stdin, need arguments or
+start other processes or load a separately built library (`DynLib.open`) are not run. The report counts them by reason. Each program is built
+with `zebra --emit-exe`, run from a scratch directory outside the repository (`$BOOK_RUN_SCRATCH`)
+with stdin closed and a 20-second limit, and run a second time if its output does not
+match. If the two runs differ, it is reported as nondeterministic, not as wrong.
+
+The baseline records, per example, whether it exits 0 and that its claims held. An example
+whose claims do not hold today is never baselined: it appears under "CLAIMS THAT DO NOT
+HOLD" in `validation-report-run.txt`, and the fix belongs in its chapter.
+`validation-controls/` holds a right and a wrong claim of each kind. The run refuses with
+exit 2 if any of them is misjudged, if fewer than 100 programs ran, or if no claim was
+parsed at all.
+
 ## Platform notes
 
 - **Mac/Linux:** `bash build-pdf.sh` (or `chmod +x build-pdf.sh && ./build-pdf.sh`).

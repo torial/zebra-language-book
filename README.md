@@ -37,7 +37,8 @@ The website is built with [mdBook](https://rust-lang.github.io/mdBook/) from
 The chapters were re-verified against the current Zebra compiler on
 2026-09-09. `validate-examples.py` is the source of truth for which code
 examples actually compile — it gates on regression against
-`validation-baseline.txt`; run it yourself rather than trusting any
+`validation-baseline.txt` — and, with `--run`, which ones build, run and print what
+the chapter says they print (`validation-baseline-run.txt`, see BUILD.md); run it yourself rather than trusting any
 percentage or completion claim in prose (including older status notes in
 this repo, which predate this pass and may be stale).
 

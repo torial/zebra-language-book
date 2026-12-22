@@ -8,6 +8,9 @@ tools/full_sweep.sh.
 
     python validate-examples.py                    # validate; exit 1 on regression
     python validate-examples.py --update-baseline  # re-lock the passing set
+    python validate-examples.py --run [--update-baseline] [--only SUBSTR]
+        # BUILD and RUN every example with a `main` and check what the book says it prints
+        # (validate_run.py), against validation-baseline-run.txt.
     python validate-examples.py --full [--update-baseline]
         # a REAL build (`zebra -c --check-full`: front end + Zig analysis, not run) of every example that has a `main`, against
         # its own baseline (validation-baseline-full.txt). Slower -- zig runs per file.
@@ -17,7 +20,8 @@ front end only -- parse, resolve, type-check -- with no Zig build and no run. So
 see an example whose emitted Zig does not build (the book itself documents several), and it
 cannot see a WRONG OUTPUT COMMENT: ch06 promised `H` from `text[0].toString()` while the
 program printed `72`, and every run of this validator passed it. `--full` closes the first
-gap. Nothing here closes the second; that takes running the program and comparing.
+gap. `--run` (validate_run.py, 2026-12-22) closes both: it builds and RUNS every program
+with a `main` and compares its output with the book's output blocks and `# value` comments.
 
 Why a baseline instead of "everything must pass": `examples/` is extracted from
 the book's code blocks, and many blocks are legitimately not standalone programs
@@ -192,6 +196,11 @@ def load_baseline(path):
 
 
 def main() -> int:
+    if "--run" in sys.argv:
+        # Build and RUN the programs and check the book's output claims (validate_run.py).
+        sys.path.insert(0, str(REPO))
+        import validate_run
+        return validate_run.main(find_compiler())
     update = "--update-baseline" in sys.argv
     full = "--full" in sys.argv
     baseline_path = BASELINE_FULL if full else BASELINE

@@ -141,10 +141,48 @@ class ExampleExtractor:
             metadata['chapter'] = chapter_name
             metadata['content'] = code
             metadata['index'] = len(code_blocks)
+            metadata['expected'] = self._output_block_after(lines, i, prefix)
 
             code_blocks.append(metadata)
 
         return code_blocks
+
+    # The book shows a program's output in a fenced ```text block right after the code,
+    # sometimes behind a label line ("Output:", "**Output:**"). That block is the
+    # strongest claim the book makes about behaviour, and until 2026-12-22 nothing read
+    # it. It is taken only when it directly follows the code -- blank lines and at most
+    # one label line between them, the same blockquote/list prefix -- so prose output
+    # elsewhere in a chapter is never attached to the wrong program. A plain ``` fence
+    # counts only behind a label. validate-examples.py --run compares it.
+    OUTPUT_LABEL = re.compile(r'^\s*(\*\*)?(output|prints|it prints)\s*:?\s*(\*\*)?\s*:?\s*$', re.I)
+    OUTPUT_FENCE = re.compile(r'^```(text|output|console)\s*$')
+
+    def _output_block_after(self, lines, i, prefix):
+        labelled = False
+        while i < len(lines):
+            ln = strip_prefix(lines[i], prefix)
+            if not ln.strip():
+                i += 1
+                continue
+            if not labelled and self.OUTPUT_LABEL.match(ln):
+                labelled = True
+                i += 1
+                continue
+            break
+        if i >= len(lines):
+            return None
+        head = strip_prefix(lines[i], prefix).strip()
+        if not (self.OUTPUT_FENCE.match(head) or (labelled and head == '```')):
+            return None
+        body = []
+        i += 1
+        while i < len(lines):
+            ln = strip_prefix(lines[i], prefix)
+            if ln.strip() == '```':
+                return '\n'.join(body).rstrip('\n') + '\n'
+            body.append(ln.rstrip())
+            i += 1
+        return None   # an unclosed fence is no claim
 
     def _parse_metadata(self, code: str) -> Dict:
         """Extract metadata from code block comments."""
@@ -184,7 +222,7 @@ class ExampleExtractor:
         # Remove what the previous extraction wrote. Blocks deleted from a chapter used to
         # leave their files behind -- 14 orphans were still being compiled and counted as
         # failures for code that no longer exists in the book.
-        for old in chapter_dir.glob('*.zbr'):
+        for old in list(chapter_dir.glob('*.zbr')) + list(chapter_dir.glob('*.expected')):
             old.unlink()
         return chapter_dir
 
@@ -228,6 +266,9 @@ class ExampleExtractor:
             # error.UnexpectedCharacter and no source location.
             with open(filepath, 'w', encoding='utf-8', newline='\n') as f:
                 f.write(metadata['content'])
+            if metadata.get('expected'):
+                with open(filepath.with_suffix('.expected'), 'w', encoding='utf-8', newline='\n') as f:
+                    f.write(metadata['expected'])
             return True
         except Exception as e:
             print(f"  ✗ Error writing {filepath}: {e}")
@@ -412,7 +453,7 @@ build (`--check-full`) for the examples that have a `main`.
         produced = {Path(e['path']).parent.name for e in self.examples}
         for d in sorted(p for p in self.examples_dir.iterdir() if p.is_dir()):
             if d.name not in produced and list(d.glob('*.zbr')):
-                for old in d.glob('*.zbr'):
+                for old in list(d.glob('*.zbr')) + list(d.glob('*.expected')):
                     old.unlink()
                 print(f"  removed stale directory contents: {d.name}/")
 

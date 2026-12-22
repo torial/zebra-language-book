@@ -11,9 +11,14 @@
 # cannot do -- which is the signal to cut a release, or to say in the chapter which
 # version it needs.
 #
-# What it proves is `zebra -c` (front end: parse and type-check) against the baseline,
-# i.e. that no example which used to pass has stopped passing. It does not build or run
-# the examples; see validate-examples.py for what that leaves unchecked.
+# Two jobs:
+#   examples -- `zebra -c` (front end: parse and type-check) on every example against
+#               validation-baseline.txt: no example that used to pass has stopped passing.
+#   run      -- since 2026-12-22, every example with a `main` is BUILT and RUN, and what it
+#               prints is compared with what the book says it prints: the ```text block
+#               after the code, and `print(x)  # 3` comments. Gated on
+#               validation-baseline-run.txt (validate_run.py says what is and is not run).
+# The -c job alone passed chapter 6's promise of `H` from a program that printed `72`.
 name: Check book examples
 
 on:
@@ -70,3 +75,44 @@ jobs:
             validation-report.txt
             validation-report.json
             validation-baseline.txt
+
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install the latest Zebra release (the reader's installer)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/torial/zebra-language/main/install/install.sh | sh
+          echo "$HOME/.zebra/current" >> "$GITHUB_PATH"
+
+      - name: Which compiler
+        run: zebra --version
+
+      - name: Extract the examples from the chapters
+        run: python3 extract-examples.py
+
+      - name: Build and run the examples against the run baseline
+        if: ${{ !inputs.update_baseline }}
+        env:
+          BOOK_RUN_SCRATCH: ${{ runner.temp }}/book-run
+        run: python3 validate-examples.py --run
+
+      - name: Re-take the run baseline
+        if: ${{ inputs.update_baseline }}
+        env:
+          BOOK_RUN_SCRATCH: ${{ runner.temp }}/book-run
+        run: python3 validate-examples.py --run --update-baseline
+
+      # Which claims did not hold, which programs did not build, and why: the log carries
+      # only the tally.
+      - name: Keep the run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-report
+          path: |
+            validation-report-run.txt
+            validation-report-run.json
+            validation-baseline-run.txt

@@ -1,0 +1,4 @@
+# Control: a RIGHT output block (right_block.expected).
+def main()
+    print("one")
+    print(2)

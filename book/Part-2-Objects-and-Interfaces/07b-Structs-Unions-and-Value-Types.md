@@ -201,7 +201,7 @@ enum Status(int)
 def main()
     var c = Color.red
     var s = Status.ok
-    print(s)  # 0
+    print(s)  # ok (an enum value prints its name)
 ```
 
 Use `branch` (see below) to match on enum values.

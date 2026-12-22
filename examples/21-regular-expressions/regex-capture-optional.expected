@@ -1,0 +1,9 @@
+3
+["a", nil, "b"]
+a-nil-b
+matched: a
+took no part
+matched: b
+["a", "", "b"]
+[nil, "dog"]
+found a dog

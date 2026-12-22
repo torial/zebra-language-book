@@ -1,0 +1,8 @@
+Log Analysis:
+  ERROR: 2
+  WARN: 1
+  INFO: 2
+  unparsed: 1
+Errors:
+  09:01:12  database timeout after 30s
+  09:03:02  disk 91% full

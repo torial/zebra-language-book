@@ -6,5 +6,5 @@ def main()
     print(Math.PI)  # 3.14159...
     print(Math.E)  # 2.71828...
     print(Math.TAU)  # 6.28318... (2 * PI)
-    print(Math.INF)  # infinity
-    print(Math.NAN)  # not a number
+    print(Math.INF)  # inf (infinity)
+    print(Math.NAN)  # nan (not a number)

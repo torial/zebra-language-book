@@ -11,6 +11,6 @@ class StringProcessor
                 -> .replace("  ", " "))
 
 def main()
-    var input = "  HELLO   WORLD  "
+    var input = "  HELLO  WORLD  "
     var output = StringProcessor.process(input)
-    print(output)  # Output: hello world
+    print(output)  # hello world

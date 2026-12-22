@@ -1,0 +1,4 @@
+# Control: a WRONG claim beside a labelled print: the line is "Avg: 25.0", the comment says 25.
+def main()
+    var avg = 100.0 / 4.0
+    print("Avg: ${avg}")  # 25

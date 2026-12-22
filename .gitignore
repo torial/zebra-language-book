@@ -35,3 +35,7 @@ Thumbs.db
 # mdBook output (built by .github/workflows/pages.yml; `mdbook build` locally)
 /public/
 __pycache__/
+
+# validate-examples.py --run writes these; CI keeps them as the run-report artifact
+validation-report-run.txt
+validation-report-run.json

@@ -91,9 +91,9 @@ class StringProcessor
                 -> .replace("  ", " "))
 
 def main()
-    var input = "  HELLO   WORLD  "
+    var input = "  HELLO  WORLD  "
     var output = StringProcessor.process(input)
-    print(output)  # Output: hello world
+    print(output)  # hello world
 ```
 
 Each line applies one transformation. This is **much clearer** than deeply nested method calls.

@@ -347,7 +347,7 @@ def main()
     var it = evens(4)                  # next() by hand: one value per call
     print(it.next()!)
     print(it.next()!)
-    print(it.next() == nil)            # finished
+    print(it.next() == nil)            # true (the generator is finished)
 ```
 
 **Output:**

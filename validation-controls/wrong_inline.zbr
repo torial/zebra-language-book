@@ -1,0 +1,4 @@
+# Control: a WRONG inline claim (the ch06 shape: the book says one thing, the program prints another).
+def main()
+    var text = "Hi"
+    print(text[0].toString())  # H

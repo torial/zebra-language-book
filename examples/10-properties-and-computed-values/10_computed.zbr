@@ -38,6 +38,6 @@ def main()
     data.numbers.add(40)
 
     print("Sum: ${data.sum()}")  # 100
-    print("Average: ${data.average()}")  # 25
+    print("Average: ${data.average()}")  # 25.0
     print("Min: ${data.min_value()}")  # 10
     print("Max: ${data.max_value()}")  # 40

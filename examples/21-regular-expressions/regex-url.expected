@@ -1,0 +1,6 @@
+Valid HTTPS URL
+Valid HTTP URL
+Doesn't match: FTP not in pattern
+scheme: https
+host:   example.com
+path:   /docs/regex

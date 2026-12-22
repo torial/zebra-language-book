@@ -4,6 +4,6 @@ use wallet exposing Wallet
 def main()
     var w = Wallet()
     w.deposit(100.0)            # ok — deposit is public
-    print(w.get_balance())  # ok
+    print(w.get_balance())  # 100.0 -- get_balance is public
     # w.balance                  # ERROR — balance is private
     # w.log_event("oops")        # ERROR — log_event is private

@@ -280,14 +280,14 @@ class Money
 
 def main()
     var price = Money(1505)
-    print(price)                       # toString
-    print("Total: ${price}")           # toString again, inside ${}
+    print(price)                       # 15.05 (toString)
+    print("Total: ${price}")           # Total: 15.05 (toString again, inside ${})
 
     var same = Money(1505)
-    print(price == same)               # equals: same value, two objects
+    print(price == same)               # true (equals: same value, two objects)
     print(price != Money(99))
 
-    print(price < Money(2000))         # compare
+    print(price < Money(2000))         # true (compare)
     var prices = List(Money)()
     prices.add(Money(2000))
     prices.add(price)
