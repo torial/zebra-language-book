@@ -49,6 +49,11 @@ jobs:
       - name: Which compiler
         run: zebra --version
 
+      # Appendix E lists every command and flag; it must match this release's `zebra --help`
+      # in both directions (nothing missing, nothing the compiler no longer has).
+      - name: Appendix E matches zebra --help
+        run: python3 check-cli-appendix.py
+
       - name: Extract the examples from the chapters
         run: python3 extract-examples.py
 

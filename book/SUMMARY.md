@@ -52,6 +52,7 @@
 - [Appendix B: Standard Library Reference](Part-5-Ecosystem/Appendix-B-Stdlib.md)
 - [Appendix C: Troubleshooting](Part-5-Ecosystem/Appendix-C-Troubleshooting.md)
 - [Appendix D: Attribute Reference](Part-5-Ecosystem/Appendix-D-Attributes.md)
+- [Appendix E: Command-Line Reference](Part-5-Ecosystem/Appendix-E-Command-Line.md)
 
 # Quick References
 

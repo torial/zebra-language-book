@@ -28,7 +28,7 @@ into a project-shaped language.
 ## Compiler Subcommands
 
 `zebra` is a single binary with several subcommands. Run `zebra --help` for
-the full list; the everyday ones:
+the full list, or see Appendix E, which lists every command and flag; the everyday ones:
 
 | Command | What it does |
 |---|---|

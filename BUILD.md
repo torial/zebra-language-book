@@ -151,6 +151,15 @@ HOLD" in `validation-report-run.txt`, and the fix belongs in its chapter.
 exit 2 if any of them is misjudged, if fewer than 100 programs ran, or if no claim was
 parsed at all.
 
+## The command-line appendix
+
+Appendix E lists every `zebra` command and flag. `check-cli-appendix.py` reads
+`zebra --help` from the compiler it finds ($ZEBRA, then PATH) and fails when a flag or
+command in the help is missing from the appendix, or when the appendix names a flag the
+help no longer has (move such a flag to the appendix's "Retired flags" section). CI runs it
+against the latest release, so a release that adds a flag turns the book red until the
+appendix describes it.
+
 ## Platform notes
 
 - **Mac/Linux:** `bash build-pdf.sh` (or `chmod +x build-pdf.sh && ./build-pdf.sh`).
