@@ -1,5 +1,7 @@
 # 22c: Testing and Validation
 
+![](../img/zebra-bugnet.png)
+
 **Audience:** All
 **Time:** 90 minutes
 **Prerequisites:** 04-Functions-and-Scope, 12-Error-Handling, 22b-Build-System-and-Tooling

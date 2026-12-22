@@ -1,5 +1,7 @@
 # 01: Getting Started
 
+![](../img/zebra-professor.png)
+
 **Audience:** All  
 **Time:** 30 minutes  
 **Prerequisites:** None  

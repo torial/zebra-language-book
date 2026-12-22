@@ -1,5 +1,7 @@
 # 14: Contracts and Assertions
 
+![](../img/zebra-contract.png)
+
 **Audience:** All
 **Time:** 90 minutes
 **Prerequisites:** 04-Functions-and-Scope, 07-Classes-and-Instances, 12-Error-Handling

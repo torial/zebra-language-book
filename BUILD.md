@@ -191,6 +191,30 @@ building the PDF. There is no Mac/Linux equivalent of `convert-svg-to-png.bat`;
 on those platforms you'd invoke Inkscape yourself or use pandoc/LaTeX's native
 SVG handling if the diagrams stay as SVG.
 
+## Chapter mascots
+
+Seven chapters open with a zebra render, the same set as zebralang.org:
+- the reading zebra for the Introduction;
+- the professor for 01;
+- the contract zebra for 14;
+- the zebra riding Ziguana for 22 (FFI and Zig interop);
+- the builder for 22b;
+- the bug net for 22c;
+- the magnifier for Appendix C.
+
+They are `book/img/zebra-*.png`, placed on the line after the chapter's title.
+
+Each PNG was converted from the site's WebP (xelatex cannot read WebP). The DPI stored in each file sets its printed size, at most 1.5 x 1.9 inches. In the HTML build, `assets/zebra-book.css` floats them right at up to 150 px wide.
+
+To change one, convert from the site's `img/zebra-NAME.webp` with Pillow, and save it with a DPI that keeps it inside that box:
+
+```python
+dpi = max(width_px / 1.5, height_px / 1.9)
+im.save(path, optimize=True, dpi=(dpi, dpi))
+```
+
+Keep them sparing: they open chapters and do not appear inside chapter text. The site's per-model AI avatars are not used here.
+
 ## Output
 
 | Path | From |

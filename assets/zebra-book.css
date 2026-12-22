@@ -5,3 +5,20 @@
 .chapter li.chapter-item > div > strong {
     display: none;
 }
+
+/* Chapter mascots: a render that sits right after a chapter's title (book/img/zebra-*.png,
+   the same zebras as zebralang.org). Floated beside the opening text rather than set on
+   a line of its own, and smaller on a phone. The PDF build sizes them from the DPI stored
+   in each PNG (about 1.5 x 1.9 inches at most). */
+.content img[src*="img/zebra-"] {
+    float: right;
+    max-width: 150px;
+    max-height: 190px;
+    margin: 0 0 1em 1.5em;
+}
+@media (max-width: 600px) {
+    .content img[src*="img/zebra-"] {
+        max-width: 96px;
+        max-height: 120px;
+    }
+}

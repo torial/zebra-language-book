@@ -1,5 +1,7 @@
 # Chapter 22: FFI and Interop
 
+![](../img/zebra-on-ziguana.png)
+
 **Time:** 90 min | **Audience:** Advanced | **Prerequisites:** Chapters 02, 07, 12
 
 ---

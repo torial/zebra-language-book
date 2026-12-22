@@ -1,5 +1,7 @@
 # 22b: Build System and Tooling
 
+![](../img/zebra-builder.png)
+
 **Audience:** All — required for any multi-file project
 **Time:** 120 minutes
 **Prerequisites:** 01-Hello-World, 04-Functions-and-Scope

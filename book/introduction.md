@@ -1,5 +1,7 @@
 # The Zebra Programming Language
 
+![](img/zebra-reading.png)
+
 A guide to Zebra from fundamentals through advanced patterns, for experienced
 programmers learning a new language.
 

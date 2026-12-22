@@ -1,5 +1,7 @@
 # Appendix C: Troubleshooting
 
+![](../img/zebra-magnifier.png)
+
 This appendix helps you debug common Zebra programming errors. Each section shows a problem, its cause, and solution.
 
 ---
