@@ -47,13 +47,13 @@ echo ""
 
 # Build PDF with pandoc
 pandoc "$TEMP_FILE" \
+  --from=markdown+lists_without_preceding_blankline \
   --resource-path=".${PATHSEP}$BOOK_DIR${PATHSEP}$BOOK_DIR/Part-1-Foundations${PATHSEP}$BOOK_DIR/Part-2-Objects-and-Interfaces${PATHSEP}$BOOK_DIR/Part-3-Advanced-Features${PATHSEP}$BOOK_DIR/Part-4-Practical-Projects${PATHSEP}$BOOK_DIR/Part-5-Ecosystem" \
   -o "$OUTPUT_FILE" \
   --pdf-engine=xelatex \
   --include-in-header=header.tex \
   --toc \
   --toc-depth=2 \
-  --number-sections \
   --syntax-highlighting=zenburn \
   -V geometry:margin=1in \
   -V geometry:top=1in \

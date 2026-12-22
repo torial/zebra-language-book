@@ -77,13 +77,16 @@ def main() -> int:
         "lang: en",
         "toc: true",
         "toc-depth: 2",
-        "number-sections: true",
         "---",
         "",
     ]
     for kind, value in steps:
         if kind == "part":
-            parts += ["", f"# {value}", ""]
+            # A real part page, not a `#` heading: a `#` here became one more
+            # "chapter" in the PDF and shifted every chapter's number. Unnumbered,
+            # because SUMMARY's part titles already say "Part 1: ...".
+            parts += ["", "```{=latex}", f"\\part*{{{value}}}",
+                      f"\\addcontentsline{{toc}}{{part}}{{{value}}}", "```", ""]
             print(f"  {value}")
         else:
             src = resolve(value)

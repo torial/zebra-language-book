@@ -58,11 +58,11 @@ if errorlevel 1 (
 REM Build PDF with pandoc
 REM Note: Using xelatex which is more reliable with image handling
 pandoc "%TEMP_FILE%" ^
+  --from=markdown+lists_without_preceding_blankline ^
   -o "%OUTPUT_FILE%" ^
   --pdf-engine=xelatex ^
   --toc ^
   --toc-depth=2 ^
-  --number-sections ^
   --syntax-highlighting=zenburn ^
   --metadata author="Zebra Community"
 
