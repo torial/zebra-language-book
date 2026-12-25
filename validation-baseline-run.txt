@@ -3,6 +3,7 @@
 # Take it on Linux (CI, workflow_dispatch update_baseline): see validation-baseline.txt.
 # An example whose claims do not hold is NOT listed here: it is a finding in
 # validation-report-run.txt, to be fixed in its chapter.
+00-before-you-start/indent.zbr	exit=0 claims=none
 01-getting-started/01-getting-started_1abdcdcc.zbr	exit=0 claims=ok
 01-getting-started/01-getting-started_498a42ab.zbr	exit=0 claims=none
 01-getting-started/01-getting-started_dc5bda7c.zbr	exit=0 claims=ok
@@ -151,7 +152,7 @@
 12-error-handling-with-results/12-error-handling-with-results_d274c687.zbr	exit=0 claims=ok
 12-error-handling-with-results/12_api_client.zbr	exit=0 claims=none
 12-error-handling-with-results/12_propagation.zbr	exit=0 claims=none
-12-error-handling-with-results/12_throws_basic.zbr	exit=0 claims=none
+12-error-handling-with-results/12_throws_basic.zbr	exit=0 claims=ok
 13-generics-and-type-constraints/13-generics-and-type-constraints_2b47179c.zbr	exit=0 claims=none
 13-generics-and-type-constraints/13-generics-and-type-constraints_37ce413a.zbr	exit=0 claims=none
 13-generics-and-type-constraints/13-generics-and-type-constraints_a9621b9b.zbr	exit=0 claims=none
@@ -280,15 +281,21 @@
 22b-build-system-and-tooling/build__2.zbr	exit=nonzero claims=none
 22b-build-system-and-tooling/build__3.zbr	exit=0 claims=none
 22c-testing-and-validation/22c-testing-and-validation_090134fe.zbr	exit=0 claims=none
+22d-production-limits/22d-production-limits_8222379e.zbr	exit=0 claims=ok
 appendix-a-grammar/appendix-a-grammar_d0bb8dab.zbr	exit=0 claims=none
 appendix-c-troubleshooting/appendix-c-troubleshooting_3d14b543.zbr	exit=0 claims=none
 appendix-d-attributes/appendix-d-attributes_4476b8be.zbr	exit=0 claims=ok
 appendix-d-attributes/appendix-d-attributes_bf382540.zbr	exit=nonzero claims=none
 appendix-d-attributes/deprecated_demo.zbr	exit=0 claims=none
 ref-cheatsheet-syntax/ref-cheatsheet-syntax_c641226a.zbr	exit=0 claims=ok
+ref-coming-from-javascript/ref-coming-from-javascript_15e5c33c.zbr	exit=0 claims=ok
+ref-coming-from-javascript/ref-coming-from-javascript_d15b6ed2.zbr	exit=0 claims=ok
+ref-coming-from-javascript/ref-coming-from-javascript_dde6fe20.zbr	exit=0 claims=ok
+ref-coming-from-python/ref-coming-from-python_2d0efbe6.zbr	exit=0 claims=ok
+ref-coming-from-python/ref-coming-from-python_d53d4b0c.zbr	exit=0 claims=ok
 ref-patterns-common-tasks/ref-patterns-common-tasks_4c9b2942.zbr	exit=0 claims=ok
 ref-patterns-common-tasks/ref-patterns-common-tasks_e2c1267c.zbr	exit=0 claims=none
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_22522988.zbr	exit=0 claims=ok
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_8ca55ad1.zbr	exit=0 claims=ok
+ref-quickstart-30-minutes/ref-quickstart-30-minutes_97c6cc09.zbr	exit=nonzero claims=none
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_a71d43b6.zbr	exit=0 claims=none
-ref-quickstart-30-minutes/ref-quickstart-30-minutes_fc760d0f.zbr	exit=nonzero claims=none

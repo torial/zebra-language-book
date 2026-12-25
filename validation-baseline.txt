@@ -4,10 +4,9 @@
 # Take it on a CASE-SENSITIVE filesystem (Linux / CI): on Windows `use Build`
 # resolves to a neighbouring build.zbr, so an example can pass there and fail
 # everywhere else (zebra-language BUG-450, found by this repo's CI on its first run).
-01-getting-started/01-getting-started_18a99d1c.zbr
+00-before-you-start/indent.zbr
 01-getting-started/01-getting-started_1abdcdcc.zbr
 01-getting-started/01-getting-started_498a42ab.zbr
-01-getting-started/01-getting-started_57cf93e3.zbr
 01-getting-started/01-getting-started_b931f5aa.zbr
 01-getting-started/01-getting-started_dc5bda7c.zbr
 01-getting-started/01-getting-started_e480b520.zbr
@@ -16,16 +15,16 @@
 01-getting-started/hello.zbr
 01-getting-started/main.zbr
 01-getting-started/math_utils.zbr
+02-values-and-types/02-values-and-types_1575812d.zbr
 02-values-and-types/02-values-and-types_350676a8.zbr
-02-values-and-types/02-values-and-types_3be0afa8.zbr
 02-values-and-types/02-values-and-types_44d051d9.zbr
 02-values-and-types/02-values-and-types_58d14b38.zbr
 02-values-and-types/02-values-and-types_5fb1a5d4.zbr
 02-values-and-types/02-values-and-types_64a41368.zbr
 02-values-and-types/02-values-and-types_8821ebd1.zbr
-02-values-and-types/02-values-and-types_91e9bda8.zbr
 02-values-and-types/02-values-and-types_9cd62d3c.zbr
 02-values-and-types/02-values-and-types_c6bd144c.zbr
+02-values-and-types/02-values-and-types_cafba420.zbr
 02-values-and-types/02_bools.zbr
 02-values-and-types/02_chained_comparisons.zbr
 02-values-and-types/02_comparisons.zbr
@@ -214,10 +213,10 @@
 10b-modules-namespaces-and-visibility/math_utils.zbr
 10b-modules-namespaces-and-visibility/wallet.zbr
 11-nil-tracking-and-safety/11-nil-tracking-and-safety_16528b75.zbr
+11-nil-tracking-and-safety/11-nil-tracking-and-safety_54b29313.zbr
 11-nil-tracking-and-safety/11-nil-tracking-and-safety_af3a8379.zbr
 11-nil-tracking-and-safety/11-nil-tracking-and-safety_ea7180a9.zbr
 11-nil-tracking-and-safety/11-nil-tracking-and-safety_f1b0080c.zbr
-11-nil-tracking-and-safety/11-nil-tracking-and-safety_fe35ee05.zbr
 11-nil-tracking-and-safety/11_database.zbr
 11-nil-tracking-and-safety/11_if_as.zbr
 11-nil-tracking-and-safety/11_narrowing.zbr
@@ -435,6 +434,7 @@
 22c-testing-and-validation/22c_first_test.zbr
 22c-testing-and-validation/22c_tags.zbr
 22c-testing-and-validation/arithmetic_test.zbr
+22d-production-limits/22d-production-limits_8222379e.zbr
 appendix-a-grammar/appendix-a-grammar_054becd6.zbr
 appendix-a-grammar/appendix-a-grammar_0b923c20.zbr
 appendix-a-grammar/appendix-a-grammar_10c2d92a.zbr
@@ -553,6 +553,12 @@ ref-cheatsheet-syntax/ref-cheatsheet-syntax_c641226a.zbr
 ref-cheatsheet-syntax/ref-cheatsheet-syntax_c8e3541e.zbr
 ref-cheatsheet-syntax/ref-cheatsheet-syntax_e83232d8.zbr
 ref-cheatsheet-syntax/ref-cheatsheet-syntax_ea3f3994.zbr
+ref-coming-from-javascript/ref-coming-from-javascript_15e5c33c.zbr
+ref-coming-from-javascript/ref-coming-from-javascript_cb2fc298.zbr
+ref-coming-from-javascript/ref-coming-from-javascript_d15b6ed2.zbr
+ref-coming-from-javascript/ref-coming-from-javascript_dde6fe20.zbr
+ref-coming-from-python/ref-coming-from-python_2d0efbe6.zbr
+ref-coming-from-python/ref-coming-from-python_d53d4b0c.zbr
 ref-patterns-common-tasks/ref-patterns-common-tasks_02c9595a.zbr
 ref-patterns-common-tasks/ref-patterns-common-tasks_031d9f03.zbr
 ref-patterns-common-tasks/ref-patterns-common-tasks_1100158e.zbr
@@ -604,7 +610,7 @@ ref-quickstart-30-minutes/ref-quickstart-30-minutes_20e6a025.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_22522988.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_4cad8406.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_8ca55ad1.zbr
+ref-quickstart-30-minutes/ref-quickstart-30-minutes_97c6cc09.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_9b83e792.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_a71d43b6.zbr
 ref-quickstart-30-minutes/ref-quickstart-30-minutes_c483d479.zbr
-ref-quickstart-30-minutes/ref-quickstart-30-minutes_fc760d0f.zbr
