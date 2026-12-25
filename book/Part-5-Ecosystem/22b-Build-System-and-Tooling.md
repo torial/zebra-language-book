@@ -15,8 +15,9 @@ Up to this point every example has been a **single `.zbr` file** run with
 `zebra hello.zbr`. That works for examples and small tools. Real projects need:
 
 - **Multi-file builds** — `src/main.zbr` plus a dozen modules, all compiled into one binary
-- **Cross-compilation** — build a Linux binary from your Windows machine
-- **Optimization flags** — `Debug` for development, `ReleaseSafe` for ship
+- **Optimization** — `zebra build --release` for what you ship
+- **Target settings** — `platform` and `option` are recorded in the build file but **not
+  applied yet** (GH-167): `zebra build` builds for the machine it runs on
 - **Library targets** — produce a `.dll` / `.so` for plugin use
 - **A REPL** — try a snippet without writing a file
 - **A debugger** — set breakpoints, inspect variables
@@ -206,7 +207,7 @@ def main()
 
     # exe(name, entry_source) → BuildTarget
     var app = b.exe("myapp", "src/main.zbr")
-    app.platform("x86_64-linux")       # cross-compilation target
+    app.platform("x86_64-linux")       # recorded; not applied yet (GH-167)
     app.option("optimize", "Debug")    # passed through to zig build-exe
 
     # lib(name, entry_source) → BuildTarget (stub for now)
@@ -239,17 +240,18 @@ t.option("optimize", "ReleaseSafe")
 | `b.exe(name, entry)` | Add an executable target |
 | `b.lib(name, entry)` | Add a library target (stub — prints a placeholder message at build time) |
 | `b.run()` | Compile all registered exe targets |
-| `target.platform(str)` | Set a cross-compilation triple (e.g. `"aarch64-linux"`, `"x86_64-windows"`) |
-| `target.option(key, val)` | Pass a key/value through to `zig build-exe` |
+| `target.platform(str)` | Record a target triple (e.g. `"aarch64-linux"`). **Not applied yet** (GH-167): the build is for the host |
+| `target.option(key, val)` | Record a key/value for the target. **Not applied yet** (GH-167): use `zebra build --release` for an optimised build |
 | `target.linkLib(other)` | Record a dependency on another target |
 | `b.dependency(name, ver)` | Reserve a package-manager dependency (post-1.0 stub) |
 
 ### How `b.run()` works
 
 For each `exe` target, `b.run()`:
-1. Runs `zebra --emit-zig <entry>` to produce a `.zig` source file
-2. Runs `zig build-exe <zig_file> -femit-bin=zig-out/bin/<name>`
-3. Threads `platform`/`option` arguments through to step 2
+1. Builds the entry module and every module it `use`s into `zig-out/bin/<name>`
+   (`.exe` on Windows), as a run would, with `--release` / `--turbo` passed on
+2. Records `platform` and `option`, and does **not** apply them yet (GH-167): the
+   binary is for the host, at the optimisation `--release` chose
 
 `lib` and `test_` targets are stubs — they print a "not yet implemented"
 message. Library output is on the post-1.0 roadmap.
@@ -292,7 +294,8 @@ convention and reads more like a manifest.
 ## Compiler Flags
 
 These flags apply to `zebra file.zbr` (the single-file form). The
-project-build equivalent goes through `target.option(key, val)`.
+project build takes `--release`, `--turbo`, `--cpu=` and `--single-threaded` on the
+`zebra build` command line, for every target (`target.option(...)` is recorded, not applied).
 
 | Flag | Effect |
 |---|---|

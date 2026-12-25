@@ -217,6 +217,9 @@ def main()
     print(not true)  # false
 ```
 
+A condition must be a `bool`. There is no "truthiness": `if items` or `if not name`
+is refused, so write what you mean: `items.count() == 0`, `name.len > 0`, `x != nil`.
+
 ### Strings
 
 ```zebra
@@ -239,7 +242,7 @@ def main()
 ```
 
 **String methods** (we'll cover these fully in Chapter 06):
-- `.len` — Length
+- `.len` — Length in **bytes** (UTF-8): `"café".len` is 5; `.codePointCount()` counts characters
 - `.upper()` — Uppercase
 - `.lower()` — Lowercase
 - `.concat()` — Concatenate
@@ -564,21 +567,23 @@ def main()
 > var result: int = compute()  # Clear: it's an int
 > ```
 
-> ❌ **Mistake:** Mixing types in arithmetic
+> ❌ **Mistake:** Expecting `/` on two integers to keep the fraction
 >
 > ```zebra
-> var x = 10
-> var y = 3.14
-> print(x + y)  # ❌ Can't add int + float
+> var total = 7
+> var people = 2
+> print(total / people)  # 3, not 3.5
 > ```
 >
-> 💡 **Why:** Different types might need different handling.
+> 💡 **Why:** `/` on two `int`s is integer division, and it truncates toward zero
+> (`-7 / 2` is `-3`; Python's `//` gives `-4`). Mixing an `int` with a `float` takes
+> the wider type, so making one side a float keeps the fraction.
 >
 > ✅ **Better:**
 > ```zebra
-> var x = 10.0
-> var y = 3.14
-> print(x + y)  # ✅ Both float
+> var total = 7
+> var people = 2
+> print(total.toFloat() / people)  # 3.5
 > ```
 
 > ❌ **Mistake:** Using a nullable type without checking
@@ -696,9 +701,9 @@ def main()
 - **Every value has a type** — Integers, floats, booleans, strings, and more
 - **Types are checked at compile time** — Catches bugs early
 - **Use type inference when obvious, explicit types when clarity matters**
-- **Conversions are explicit** — No silent type changes
+- **Conversions are explicit** — `int` + `float` gives a `float`, but nothing narrows on its own (`.toInt()`, `.toByte()`)
 - **Nullable types use `?`** — `str?` can be string or nil
-- **Always check nil before using** — `if value != nil { ... }`
+- **Always check nil before using** — `if value != nil` (or `if value as v`)
 
 ---
 

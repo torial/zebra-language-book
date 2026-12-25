@@ -948,7 +948,7 @@ def main()
     print("Total value: ${store.total_inventory_value()}")
 ```
 
-> `this.quantity.toFloat()` converts the `int` before multiplying: Zebra's `int * float` doesn't auto-promote (mixed-type arithmetic is rejected, by design), so the conversion is written where it happens.
+> `this.quantity.toFloat()` makes the conversion visible. Zebra's `int * float` would give a `float` anyway (mixed arithmetic takes the wider type), so it is there for the reader, not the compiler.
 
 </details>
 

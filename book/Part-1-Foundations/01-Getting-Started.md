@@ -315,14 +315,14 @@ greet.zbr:3:11: error: cannot concatenate 'str' and 'int' — call .toString() o
 - **Error type:** "cannot concatenate 'str' and 'int'" — `+` doesn't mix strings and numbers in Zebra
 - **The problem:** `+` expects both sides to be strings (or both numbers), but got `"Hello "` (a string) and `count` (an int)
 
-**Fix:** Use string concatenation:
+**Fix:** Put the value inside the text with `${...}` (string interpolation):
 ```zebra
-print("Hello ".concat(5.toString()))
+print("Hello ${count}")
 ```
 
-Or use string interpolation:
+Or convert it and join the two strings:
 ```zebra
-print("Hello ${5}")
+print("Hello ".concat(count.toString()))
 ```
 
 ---
@@ -464,8 +464,10 @@ My name is Bob Smith and I'm 30 years old.
 **"error: cannot concatenate 'str' and 'int'"**
 → You mixed types (like string + number). Use `toString()` or string interpolation instead.
 
-**Program compiles but doesn't run**
-→ The executable was created but you need to run it. Try: `./hello` (Unix/Mac) or `hello.exe` (Windows)
+**I want the executable itself**
+→ `zebra hello.zbr` builds in a temporary folder and runs the program. To keep the
+executable, build it to a path: `zebra --emit-exe=hello hello.zbr` (`.exe` is added
+on Windows), then run `./hello` (Unix/Mac) or `hello.exe` (Windows).
 
 ---
 

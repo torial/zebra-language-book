@@ -155,8 +155,8 @@ def main()
 
 > A **List** is like a numbered shelf. You can:
 > - Add items: `list.add(item)`
-> - Take items: `list.remove(item)`  
-> - Check what's there: `list.at(0)` gets the first item
+> - Take items: `list.remove(position)` — by position, not by value  
+> - Check what's there: `list.at(0)` gets the first item (positions count from 0)
 > - Count items: `list.count()`
 
 ### If you know Python

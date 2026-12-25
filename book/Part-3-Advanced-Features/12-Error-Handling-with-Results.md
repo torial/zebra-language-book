@@ -42,12 +42,13 @@ class Validator
         def parse_int(text: str): int throws
             if text.len == 0
                 raise "Empty string"
-            # Parse and return
-            return 42
+            if text.tryInt() as n
+                return n
+            raise "Not a number: ${text}"
 
 def main()
     var result = Validator.parse_int("123") catch 0
-    print(result)
+    print(result)  # 123
 ```
 
 **Breakdown:**
@@ -308,7 +309,7 @@ def main()
 - **`raise`** — Signals an error, exits the function immediately
 - **Method-level `catch`** — Attach a `catch` clause to a `def` at the same indent level; it runs when any `throws` call in the body raises
 - **`catch` expression** — Inline fallback: `expr catch default`
-- **Errors propagate with `?`** — Mark every call to a `throws` function with `?` to send its error to the caller; propagation is not automatic
+- **Errors propagate with `?`** — Mark every call to a `throws` function with `?` to send its error to the caller; propagation is not automatic. The one exception: inside a `def` that has its own `catch` clause, a call needs no `?`, because its error goes to that `catch`
 - **Errors are explicit** — You always know which functions can fail
 
 ---

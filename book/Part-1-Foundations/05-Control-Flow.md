@@ -518,20 +518,22 @@ else
 
 ## Common Mistakes
 
-> ❌ **Mistake:** Forgetting the condition
+> ❌ **Mistake:** Indenting a line that should run either way
 >
 > ```zebra
-> if age >= 18  # Missing condition or wrong structure
+> if age >= 18
 >     print("Adult")
->     print("Extra")  # Both print regardless
+>     print("Checked")  # indented, so it runs only for adults
 > ```
+>
+> 💡 **Why:** Indentation is what puts a line inside the `if`. Every line indented under it
+> belongs to it.
 >
 > ✅ **Better:**
 > ```zebra
 > if age >= 18
 >     print("Adult")
-> else
->     print("Minor")
+> print("Checked")  # back at the `if`'s level: runs every time
 > ```
 
 > ❌ **Mistake:** Unreachable code
@@ -688,7 +690,7 @@ def main()
 
 - **if/else** handles simple binary choices
 - **Inline if** (`if cond: stmt`) compresses a simple branch to one line
-- **If-expression** (`var x = if cond: a else: b`) produces a value — `else:` required; chained `else if` not supported in expression position
+- **If-expression** (`var x = if(cond, a, b)`) produces a value; nest it for more than two outcomes. The colon form `if cond: a else: b` is a statement only
 - **match** (branch) is better for many cases
 - **for** loops iterate over collections, ranges, and anything with `cue iter` / `cue next`
 - **Generators** (`def f(): Iter(T)` with `yield`) produce a sequence lazily, one value per request

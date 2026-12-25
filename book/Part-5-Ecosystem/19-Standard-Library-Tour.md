@@ -543,8 +543,9 @@ def main()
 | Call | Returns | Notes |
 |---|---|---|
 | `Sqlite.open(path)` | `SqliteDb?` | `nil` on failure — always unwrap/check before use; `:memory:` for in-memory |
-| `db.exec(sql)` | `void` | Run a statement without expecting rows |
-| `db.query(sql)` | list | Snapshot of rows — `for row in db.query(...)` iterates it |
+| `db.exec(sql)` / `db.exec(sql, [params])` | `void` | Run a statement without expecting rows; `?` in the SQL is bound, in order, to the list's values (`int`, `str`, `float`) |
+| `db.query(sql)` / `db.query(sql, [params])` | list | Snapshot of rows — `for row in db.query(...)` iterates it. A refused query gives an empty list: check `lastError()` |
+| `db.lastError()` / `db.lastErrorCode()` | `str?` / `int` | SQLite's message and result code for the last call's refusal (`19` constraint, `5` busy, ...); `nil` / `0` after a call that succeeded |
 | `row.asInt(col)` / `asStr(col)` / `asFloat(col)` / `asBool(col)` | typed | Column value at `col` — the **column name**, not an index. Each converts as SQLite does (a `REAL` read by `asInt` truncates; `asBool` is "the number is not zero"); `NULL` reads as the zero value |
 | `row.has(col)` / `row.isNull(col)` | `bool` | Does the row have that column; is its stored value `NULL` |
 | `db.begin()` / `db.commit()` / `db.rollback()` | `void` | Transaction control |
@@ -554,9 +555,23 @@ A column name the row does not have **stops the program**, naming the columns it
 (`no column 'nmae' in this row (columns: id, name)`): a misspelt name is a bug, not a zero.
 Ask with `row.has(col)` when a column may be missing.
 
-For parameterised queries, build the SQL string explicitly — the API
-doesn't yet have prepared statements. Use `Crypto` (below) for any
-sensitive values.
+**Pass user input as parameters, never by building the SQL string:**
+`db.exec("INSERT INTO users VALUES (?, ?)", [id, name])`. A name like
+`O'Brien` then needs no escaping, and input cannot change the statement.
+
+**A refused statement does not stop the program.** SQLite's message is printed on
+stderr and kept: `exec` returns as usual, so check `db.lastError()` after any write
+whose failure matters, and before `commit()`:
+
+```zebra
+db.begin()
+db.exec("INSERT INTO users VALUES (?, ?)", [3, "carol"])
+if db.lastError() as why
+    db.rollback()
+    print("insert refused: ${why}")
+else
+    db.commit()
+```
 
 ---
 

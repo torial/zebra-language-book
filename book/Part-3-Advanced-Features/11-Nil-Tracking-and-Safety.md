@@ -97,17 +97,17 @@ def process_name(input: str?)
         print(input.upper())  # ✅ Safe
 ```
 
-Narrowing follows the `if x != nil` block, not an early `return`. The early-return
-shape — `if input == nil: return` and then using `input` below — does **not** narrow
-(the else-branch of `== nil` is on the not-yet list), so write it as the block above,
-or bind with `if input as name` (next section), or unwrap explicitly with `input!`.
+An early exit narrows too. After `if input == nil` with no `else`, whose body always
+leaves (`return`, `raise`, `break` or `continue`), `input` is a plain `str` for the rest
+of the block; and the `else` of an `if input == nil` sees a `str` as well. Narrowing
+is lost if the name is assigned again in that stretch.
 
 ```zebra
-# an early return still works, with an explicit unwrap after it
+# a guard clause: after it, input is a str
 def shout(input: str?): str
     if input == nil
         return ""
-    return input!.upper()
+    return input.upper()
 ```
 
 ---
@@ -465,7 +465,7 @@ def main()
 ## Key Takeaways
 
 - **`?` marks nullable types** — `str?` can be string or nil
-- **Check before using** — `if value != nil { ... }`
+- **Check before using** — `if value != nil`, or a guard: `if value == nil` then `return`
 - **Type narrowing** — Compiler recognizes after checks
 - **`!` unwraps** — Only when certain it's not nil
 - **Guard clauses** — Exit early if nil

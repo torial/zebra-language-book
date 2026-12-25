@@ -225,8 +225,8 @@ def main()
 > name, and `error` is a Zig keyword there — `interface Logger` with a plain
 > `def error(...)` type-checks but fails at build with a Zig parse error
 > (`expected '.', found ':'`). It's a gap in the compiler's keyword-escaping
-> for interface vtables specifically (BUG to file), not a rule of the
-> language — but until it's fixed, avoid `error` as an interface method name.
+> for interface vtables specifically (GH-165, fixed after 0.9.1), not a rule of
+> the language — until a release has the fix, avoid `error` as an interface method name.
 
 ---
 

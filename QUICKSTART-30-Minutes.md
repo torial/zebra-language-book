@@ -170,7 +170,7 @@ def main()
 
     print("File: ${filename}")
     print("Lines: ${lines.count()}")
-    print("Total characters: ${content.len}")
+    print("Total bytes: ${content.len}")  # .len counts UTF-8 bytes; .codePointCount() counts characters
 ```
 
 Run:

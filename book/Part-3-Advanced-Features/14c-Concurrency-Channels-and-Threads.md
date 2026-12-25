@@ -133,8 +133,9 @@ def main()
   return a result.
 - **No backpressure.** Every `sys.go()` call spawns a new OS thread.
   If you need bounded concurrency, use `ThreadPool(n)` (below).
-- **No panic recovery.** If the body raises, the thread terminates.
-  Design tasks to validate inputs before running heavy work.
+- **No panic recovery.** A panic in any thread (a failed `File.read`, a nil
+  unwrap, an integer overflow) ends the **whole program**, not just that thread.
+  Validate inputs before running heavy work.
 
 ---
 
@@ -309,8 +310,8 @@ def main()
   `wait` blocks on the new tasks.
 - **Workers run for the pool's lifetime** — they're spawned at
   construction.
-- **Task panics terminate the worker, not the program** — and they are
-  not recovered. Validate inputs before submitting.
+- **A task that panics ends the program**, not just its worker: a panic is
+  never recovered. Validate inputs before submitting.
 
 ### `ThreadPool` vs. `sys.go()`
 

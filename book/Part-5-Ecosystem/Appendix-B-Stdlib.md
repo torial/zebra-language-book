@@ -99,8 +99,10 @@ var replaced = "hello world".replace("world", "zebra")
 ### Type Conversion
 
 ```zebra
-text.toInt()                # int?: convert to integer (nil if invalid)
-text.toFloat()              # float?: convert to float (nil if invalid)
+text.toInt()                # int: convert to integer (0 if invalid)
+text.toFloat()              # float: convert to float (0.0 if invalid)
+text.tryInt()               # int?: nil if invalid -- use it to tell "0" from bad input
+text.tryFloat()             # float?: nil if invalid
 ```
 
 **Example:**
