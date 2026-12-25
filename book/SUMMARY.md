@@ -4,6 +4,7 @@
 
 # Part 1: Foundations
 
+- [00: Before You Start](Part-1-Foundations/00-Before-You-Start.md)
 - [01: Getting Started](Part-1-Foundations/01-Getting-Started.md)
 - [02: Values and Types](Part-1-Foundations/02-Values-and-Types.md)
 - [03: Collections](Part-1-Foundations/03-Collections.md)
@@ -44,6 +45,7 @@
 - [22: FFI and Interop](Part-5-Ecosystem/22-FFI-and-Interop.md)
 - [22b: Build System and Tooling](Part-5-Ecosystem/22b-Build-System-and-Tooling.md)
 - [22c: Testing and Validation](Part-5-Ecosystem/22c-Testing-and-Validation.md)
+- [22d: Production Limits](Part-5-Ecosystem/22d-Production-Limits.md)
 - [Part 5 Recap and Where to Go Next](Part-5-Ecosystem/19-22_Final-Chapters.md)
 
 # Appendices
@@ -57,5 +59,7 @@
 # Quick References
 
 - [30-Minute Quickstart](reference/quickstart.md)
+- [Coming from Python](reference/coming-from-python.md)
+- [Coming from JavaScript and TypeScript](reference/coming-from-javascript.md)
 - [Syntax Cheat Sheet](reference/cheatsheet.md)
 - [Common Patterns](reference/patterns.md)

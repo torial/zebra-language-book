@@ -1,0 +1,11 @@
+def main()
+    var text = "{\"users\": [{\"name\": \"ana\", \"age\": 31}, {\"name\": \"bo\"}]}"
+    if Json.parse(text) as doc
+        if doc.tryList("users") as users
+            for u in users
+                var name = u.tryStr("name") orelse "?"
+                var age = u.tryInt("age") orelse -1
+                print("${name} ${age}")
+    var out = Json.object()
+    out.put("ok", "yes")
+    print(out.stringify())            # {"ok":"yes"}

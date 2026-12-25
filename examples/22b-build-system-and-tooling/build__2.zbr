@@ -7,7 +7,7 @@ def main()
 
     # exe(name, entry_source) → BuildTarget
     var app = b.exe("myapp", "src/main.zbr")
-    app.platform("x86_64-linux")       # cross-compilation target
+    app.platform("x86_64-linux")       # recorded; not applied yet (GH-167)
     app.option("optimize", "Debug")    # passed through to zig build-exe
 
     # lib(name, entry_source) → BuildTarget (stub for now)

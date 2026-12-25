@@ -32,7 +32,8 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Tuple
 
-QUICK_REFS = ("QUICKSTART-30-Minutes.md", "CHEATSHEET-Syntax.md", "PATTERNS-Common-Tasks.md")
+QUICK_REFS = ("QUICKSTART-30-Minutes.md", "CHEATSHEET-Syntax.md", "PATTERNS-Common-Tasks.md",
+              "COMING-FROM-PYTHON.md", "COMING-FROM-JAVASCRIPT.md")
 
 
 def strip_prefix(line: str, prefix: str) -> str:

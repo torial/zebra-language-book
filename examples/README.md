@@ -1,6 +1,6 @@
 # Zebra Programming Book - Code Examples
 
-This directory contains 811 runnable code examples extracted from the Zebra Programming Book.
+This directory contains 820 runnable code examples extracted from the Zebra Programming Book.
 
 ## Organization
 
@@ -47,14 +47,17 @@ build (`--check-full`) for the examples that have a `main`.
 
 ## By the Numbers
 
-- **Total Examples:** 811
-- **Chapters Covered:** 36
-- **Topics:** 231
+- **Total Examples:** 820
+- **Chapters Covered:** 40
+- **Topics:** 232
 
 ## Quick Reference
 
 ### Examples by Chapter
 
+
+### 00-Before-You-Start (1 examples)
+- `indent.zbr` — indentation groups lines under the line above them
 
 ### 01-Getting-Started (13 examples)
 - `hello.zbr` — hello world, the print function
@@ -63,8 +66,8 @@ build (`--check-full`) for the examples that have a `main`.
 - `01-getting-started_e480b520.zbr` — basic example
 - `greet.zbr` — variables, string interpolation
 - `01-getting-started_b069eac4.zbr` — basic example
-- `01-getting-started_18a99d1c.zbr` — basic example
-- `01-getting-started_57cf93e3.zbr` — basic example
+- `01-getting-started_f0b4591a.zbr` — basic example
+- `01-getting-started_eef0fa6b.zbr` — basic example
 - `math_utils.zbr` — basic example
 - `main.zbr` — basic example
 - `01-getting-started_b931f5aa.zbr` — basic example
@@ -74,10 +77,6 @@ build (`--check-full`) for the examples that have a `main`.
 ### 02-Values-and-Types (31 examples)
 - `02_integers.zbr` — integer types, arithmetic
 - `02-values-and-types_8821ebd1.zbr` — basic example
-- `02_overflow_trap.zbr` — integer overflow stops the program
-- `02_wrap_saturate.zbr` — wrapping (+% -% *%) and saturating (+| -| *|) arithmetic
-- `02_mixing_ints.zbr` — how two integer types combine
-- `02_literal_suffixes.zbr` — typed literals
 - `02_floats.zbr` — float types, precision
 - `02_bools.zbr` — boolean values, logic
 - `02_strings.zbr` — string type, string operations
@@ -94,10 +93,14 @@ build (`--check-full`) for the examples that have a `main`.
 - `02_nullables.zbr` — nullable types introduction
 - `02-values-and-types_ec972f5c.zbr` — basic example
 - `02_user_data.zbr` — realistic variable use
+- `02_overflow_trap.zbr` — integer overflow stops the program
+- `02_wrap_saturate.zbr` — wrapping (+% -% *%) and saturating (+| -| *|) arithmetic
+- `02_mixing_ints.zbr` — how two integer types combine
+- `02_literal_suffixes.zbr` — typed literals
 - `02-values-and-types_e0c51a57.zbr` — basic example
 - `02-values-and-types_f15b5132.zbr` — basic example
-- `02-values-and-types_3be0afa8.zbr` — basic example
-- `02-values-and-types_91e9bda8.zbr` — basic example
+- `02-values-and-types_1575812d.zbr` — basic example
+- `02-values-and-types_cafba420.zbr` — basic example
 - `02-values-and-types_6d68373c.zbr` — basic example
 - `02-values-and-types_c6bd144c.zbr` — basic example
 - `02-values-and-types_58d14b38.zbr` — basic example
@@ -170,8 +173,8 @@ build (`--check-full`) for the examples that have a `main`.
 - `05-control-flow_842f4539.zbr` — basic example
 - `05-control-flow_d101b2ab.zbr` — basic example
 - `05-control-flow_64c681e6.zbr` — basic example
-- `05-control-flow_ed7fddf0.zbr` — basic example
-- `05-control-flow_e4036fa8.zbr` — basic example
+- `05-control-flow_bd5d302e.zbr` — basic example
+- `05-control-flow_b2e76e25.zbr` — basic example
 - `05-control-flow_1a006f1a.zbr` — basic example
 - `05-control-flow_39d3b13e.zbr` — basic example
 - `05-control-flow_deb62335.zbr` — basic example
@@ -346,7 +349,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `11_nullable.zbr` — nullable types
 - `11_nil_check.zbr` — nil checking
 - `11_narrowing.zbr` — type narrowing
-- `11-nil-tracking-and-safety_fe35ee05.zbr` — basic example
+- `11-nil-tracking-and-safety_54b29313.zbr` — basic example
 - `11_if_as.zbr` — optional unwrap binding form
 - `11-nil-tracking-and-safety_50b4484d.zbr` — basic example
 - `11_unwrap.zbr` — force-unwrap operator
@@ -545,7 +548,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `19-22_final-chapters_9f6e3064.zbr` — basic example
 - `19-22_final-chapters_b28cfe07.zbr` — basic example
 
-### 19-Standard-Library-Tour (22 examples)
+### 19-Standard-Library-Tour (23 examples)
 - `stdlib-string-inspect.zbr` — string properties and inspection methods
 - `stdlib-string-case.zbr` — case conversion methods
 - `stdlib-string-split-join.zbr` — splitting and joining strings
@@ -564,6 +567,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `stdlib-console-io.zbr` — printing to console
 - `19-standard-library-tour_64552e94.zbr` — basic example
 - `19-standard-library-tour_b340ac6e.zbr` — basic example
+- `19-standard-library-tour_39738e02.zbr` — basic example
 - `19-standard-library-tour_f7cad1ff.zbr` — basic example
 - `19-standard-library-tour_2f7f8822.zbr` — basic example
 - `19-standard-library-tour_cd35c09f.zbr` — basic example
@@ -662,6 +666,9 @@ build (`--check-full`) for the examples that have a `main`.
 - `22c-testing-and-validation_67b791d4.zbr` — basic example
 - `22c-testing-and-validation_42b0f81c.zbr` — basic example
 
+### 22d-Production-Limits (1 examples)
+- `22d-production-limits_8222379e.zbr` — basic example
+
 ### Appendix-A-Grammar (53 examples)
 - `appendix-a-grammar_672b569f.zbr` — basic example
 - `appendix-a-grammar_4450cb39.zbr` — basic example
@@ -727,7 +734,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `appendix-b-stdlib_1b5021af.zbr` — basic example
 - `appendix-b-stdlib_353d9e16.zbr` — basic example
 - `appendix-b-stdlib_f0b71348.zbr` — basic example
-- `appendix-b-stdlib_22031907.zbr` — basic example
+- `appendix-b-stdlib_93cdc9c4.zbr` — basic example
 - `appendix-b-stdlib_15b862f6.zbr` — basic example
 - `appendix-b-stdlib_1dab84c8.zbr` — basic example
 - `appendix-b-stdlib_b8c47de1.zbr` — basic example
@@ -868,6 +875,16 @@ build (`--check-full`) for the examples that have a `main`.
 - `ref-cheatsheet-syntax_983ad7b7.zbr` — basic example
 - `ref-cheatsheet-syntax_0e61ca98.zbr` — basic example
 
+### ref-coming-from-javascript (4 examples)
+- `ref-coming-from-javascript_15e5c33c.zbr` — basic example
+- `ref-coming-from-javascript_d15b6ed2.zbr` — basic example
+- `ref-coming-from-javascript_dde6fe20.zbr` — basic example
+- `ref-coming-from-javascript_cb2fc298.zbr` — basic example
+
+### ref-coming-from-python (2 examples)
+- `ref-coming-from-python_cab01b85.zbr` — basic example
+- `ref-coming-from-python_d53d4b0c.zbr` — basic example
+
 ### ref-patterns-common-tasks (58 examples)
 - `ref-patterns-common-tasks_1354f748.zbr` — basic example
 - `ref-patterns-common-tasks_5267fec2.zbr` — basic example
@@ -935,6 +952,6 @@ build (`--check-full`) for the examples that have a `main`.
 - `ref-quickstart-30-minutes_20e6a025.zbr` — basic example
 - `ref-quickstart-30-minutes_c483d479.zbr` — basic example
 - `ref-quickstart-30-minutes_8ca55ad1.zbr` — basic example
-- `ref-quickstart-30-minutes_fc760d0f.zbr` — basic example
+- `ref-quickstart-30-minutes_97c6cc09.zbr` — basic example
 - `ref-quickstart-30-minutes_22522988.zbr` — basic example
 - `ref-quickstart-30-minutes_7c07b7c4.zbr` — basic example

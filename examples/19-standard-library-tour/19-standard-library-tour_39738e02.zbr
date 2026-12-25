@@ -1,0 +1,7 @@
+db.begin()
+db.exec("INSERT INTO users VALUES (?, ?)", [3, "carol"])
+if db.lastError() as why
+    db.rollback()
+    print("insert refused: ${why}")
+else
+    db.commit()

@@ -7,9 +7,10 @@ class Validator
         def parse_int(text: str): int throws
             if text.len == 0
                 raise "Empty string"
-            # Parse and return
-            return 42
+            if text.tryInt() as n
+                return n
+            raise "Not a number: ${text}"
 
 def main()
     var result = Validator.parse_int("123") catch 0
-    print(result)
+    print(result)  # 123

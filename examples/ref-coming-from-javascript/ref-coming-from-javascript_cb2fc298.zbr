@@ -1,0 +1,6 @@
+def main()
+    if Http.get("https://example.com") as r
+        print(r.status)
+        print(r.text.len)
+    else
+        print("the request did not complete")

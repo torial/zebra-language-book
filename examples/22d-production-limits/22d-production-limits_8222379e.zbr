@@ -1,0 +1,16 @@
+def main()
+    var db = Sqlite.open(":memory:")!
+    db.exec("CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)")
+    db.begin()
+    var failed = false
+    for id in [1, 1, 2]                  # the second insert reuses id 1
+        db.exec("INSERT INTO accounts VALUES (?, ?)", [id, 100])
+        if db.lastError() != nil
+            failed = true
+            break
+    if failed
+        db.rollback()
+        print("rolled back")           # rolled back
+    else
+        db.commit()
+    print(db.query("SELECT id FROM accounts").count())        # 0

@@ -19,8 +19,14 @@ Most languages handle memory in one of three ways:
 Zebra picks a fourth option: **a program-wide arena allocator, with
 optional bounded scopes**. By default every allocation lives until program
 exit; you never write `free`. When you need to reclaim memory mid-program
-— for a long-running server, a streaming file processor, a large batch
-job — you wrap the work in an `allocate Arena()` block.
+— a streaming file processor, a large batch job, a long-running loop —
+you wrap the work in an `allocate Arena()` block.
+
+> **Single-threaded only.** An `allocate` block swaps the allocator the
+> whole program uses, so it must not run while another thread is
+> allocating. That rules it out in server handlers, which run one thread
+> per connection ([#168](https://github.com/torial/zebra-language/issues/168));
+> Chapter 22d covers what that means for a long-running server.
 
 This model has two benefits worth naming:
 

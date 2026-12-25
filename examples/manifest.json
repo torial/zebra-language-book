@@ -1,8 +1,15 @@
 {
   "version": "1.0",
-  "total_examples": 811,
-  "generated": "1790380721.5064442",
+  "total_examples": 820,
+  "generated": "1798224351.7389078",
   "examples": [
+    {
+      "chapter": "00-Before-You-Start",
+      "file": "indent.zbr",
+      "teaches": "indentation groups lines under the line above them",
+      "project": null,
+      "path": "examples/00-before-you-start/indent.zbr"
+    },
     {
       "chapter": "01-Getting-Started",
       "file": "hello.zbr",
@@ -47,17 +54,17 @@
     },
     {
       "chapter": "01-Getting-Started",
-      "file": "01-getting-started_18a99d1c.zbr",
+      "file": "01-getting-started_f0b4591a.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/01-getting-started/01-getting-started_18a99d1c.zbr"
+      "path": "examples/01-getting-started/01-getting-started_f0b4591a.zbr"
     },
     {
       "chapter": "01-Getting-Started",
-      "file": "01-getting-started_57cf93e3.zbr",
+      "file": "01-getting-started_eef0fa6b.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/01-getting-started/01-getting-started_57cf93e3.zbr"
+      "path": "examples/01-getting-started/01-getting-started_eef0fa6b.zbr"
     },
     {
       "chapter": "01-Getting-Started",
@@ -107,34 +114,6 @@
       "teaches": null,
       "project": null,
       "path": "examples/02-values-and-types/02-values-and-types_8821ebd1.zbr"
-    },
-    {
-      "chapter": "02-Values-and-Types",
-      "file": "02_overflow_trap.zbr",
-      "teaches": "integer overflow stops the program",
-      "project": null,
-      "path": "examples/02-values-and-types/02_overflow_trap.zbr"
-    },
-    {
-      "chapter": "02-Values-and-Types",
-      "file": "02_wrap_saturate.zbr",
-      "teaches": "wrapping (+% -% *%) and saturating (+| -| *|) arithmetic",
-      "project": null,
-      "path": "examples/02-values-and-types/02_wrap_saturate.zbr"
-    },
-    {
-      "chapter": "02-Values-and-Types",
-      "file": "02_mixing_ints.zbr",
-      "teaches": "how two integer types combine",
-      "project": null,
-      "path": "examples/02-values-and-types/02_mixing_ints.zbr"
-    },
-    {
-      "chapter": "02-Values-and-Types",
-      "file": "02_literal_suffixes.zbr",
-      "teaches": "typed literals",
-      "project": null,
-      "path": "examples/02-values-and-types/02_literal_suffixes.zbr"
     },
     {
       "chapter": "02-Values-and-Types",
@@ -250,6 +229,34 @@
     },
     {
       "chapter": "02-Values-and-Types",
+      "file": "02_overflow_trap.zbr",
+      "teaches": "integer overflow stops the program",
+      "project": null,
+      "path": "examples/02-values-and-types/02_overflow_trap.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
+      "file": "02_wrap_saturate.zbr",
+      "teaches": "wrapping (+% -% *%) and saturating (+| -| *|) arithmetic",
+      "project": null,
+      "path": "examples/02-values-and-types/02_wrap_saturate.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
+      "file": "02_mixing_ints.zbr",
+      "teaches": "how two integer types combine",
+      "project": null,
+      "path": "examples/02-values-and-types/02_mixing_ints.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
+      "file": "02_literal_suffixes.zbr",
+      "teaches": "typed literals",
+      "project": null,
+      "path": "examples/02-values-and-types/02_literal_suffixes.zbr"
+    },
+    {
+      "chapter": "02-Values-and-Types",
       "file": "02-values-and-types_e0c51a57.zbr",
       "teaches": null,
       "project": null,
@@ -264,17 +271,17 @@
     },
     {
       "chapter": "02-Values-and-Types",
-      "file": "02-values-and-types_3be0afa8.zbr",
+      "file": "02-values-and-types_1575812d.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/02-values-and-types/02-values-and-types_3be0afa8.zbr"
+      "path": "examples/02-values-and-types/02-values-and-types_1575812d.zbr"
     },
     {
       "chapter": "02-Values-and-Types",
-      "file": "02-values-and-types_91e9bda8.zbr",
+      "file": "02-values-and-types_cafba420.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/02-values-and-types/02-values-and-types_91e9bda8.zbr"
+      "path": "examples/02-values-and-types/02-values-and-types_cafba420.zbr"
     },
     {
       "chapter": "02-Values-and-Types",
@@ -740,17 +747,17 @@
     },
     {
       "chapter": "05-Control-Flow",
-      "file": "05-control-flow_ed7fddf0.zbr",
+      "file": "05-control-flow_bd5d302e.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/05-control-flow/05-control-flow_ed7fddf0.zbr"
+      "path": "examples/05-control-flow/05-control-flow_bd5d302e.zbr"
     },
     {
       "chapter": "05-Control-Flow",
-      "file": "05-control-flow_e4036fa8.zbr",
+      "file": "05-control-flow_b2e76e25.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/05-control-flow/05-control-flow_e4036fa8.zbr"
+      "path": "examples/05-control-flow/05-control-flow_b2e76e25.zbr"
     },
     {
       "chapter": "05-Control-Flow",
@@ -1860,10 +1867,10 @@
     },
     {
       "chapter": "11-Nil-Tracking-and-Safety",
-      "file": "11-nil-tracking-and-safety_fe35ee05.zbr",
+      "file": "11-nil-tracking-and-safety_54b29313.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/11-nil-tracking-and-safety/11-nil-tracking-and-safety_fe35ee05.zbr"
+      "path": "examples/11-nil-tracking-and-safety/11-nil-tracking-and-safety_54b29313.zbr"
     },
     {
       "chapter": "11-Nil-Tracking-and-Safety",
@@ -3232,6 +3239,13 @@
     },
     {
       "chapter": "19-Standard-Library-Tour",
+      "file": "19-standard-library-tour_39738e02.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/19-standard-library-tour/19-standard-library-tour_39738e02.zbr"
+    },
+    {
+      "chapter": "19-Standard-Library-Tour",
       "file": "19-standard-library-tour_f7cad1ff.zbr",
       "teaches": null,
       "project": null,
@@ -3840,6 +3854,13 @@
       "path": "examples/22c-testing-and-validation/22c-testing-and-validation_42b0f81c.zbr"
     },
     {
+      "chapter": "22d-Production-Limits",
+      "file": "22d-production-limits_8222379e.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/22d-production-limits/22d-production-limits_8222379e.zbr"
+    },
+    {
       "chapter": "Appendix-A-Grammar",
       "file": "appendix-a-grammar_672b569f.zbr",
       "teaches": null,
@@ -4275,10 +4296,10 @@
     },
     {
       "chapter": "Appendix-B-Stdlib",
-      "file": "appendix-b-stdlib_22031907.zbr",
+      "file": "appendix-b-stdlib_93cdc9c4.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_22031907.zbr"
+      "path": "examples/appendix-b-stdlib/appendix-b-stdlib_93cdc9c4.zbr"
     },
     {
       "chapter": "Appendix-B-Stdlib",
@@ -5087,10 +5108,10 @@
     },
     {
       "chapter": "ref-quickstart-30-minutes",
-      "file": "ref-quickstart-30-minutes_fc760d0f.zbr",
+      "file": "ref-quickstart-30-minutes_97c6cc09.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/ref-quickstart-30-minutes/ref-quickstart-30-minutes_fc760d0f.zbr"
+      "path": "examples/ref-quickstart-30-minutes/ref-quickstart-30-minutes_97c6cc09.zbr"
     },
     {
       "chapter": "ref-quickstart-30-minutes",
@@ -5679,6 +5700,48 @@
       "teaches": null,
       "project": null,
       "path": "examples/ref-patterns-common-tasks/ref-patterns-common-tasks_b4a32c19.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-python",
+      "file": "ref-coming-from-python_cab01b85.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-python/ref-coming-from-python_cab01b85.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-python",
+      "file": "ref-coming-from-python_d53d4b0c.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-python/ref-coming-from-python_d53d4b0c.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-javascript",
+      "file": "ref-coming-from-javascript_15e5c33c.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-javascript/ref-coming-from-javascript_15e5c33c.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-javascript",
+      "file": "ref-coming-from-javascript_d15b6ed2.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-javascript/ref-coming-from-javascript_d15b6ed2.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-javascript",
+      "file": "ref-coming-from-javascript_dde6fe20.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-javascript/ref-coming-from-javascript_dde6fe20.zbr"
+    },
+    {
+      "chapter": "ref-coming-from-javascript",
+      "file": "ref-coming-from-javascript_cb2fc298.zbr",
+      "teaches": null,
+      "project": null,
+      "path": "examples/ref-coming-from-javascript/ref-coming-from-javascript_cb2fc298.zbr"
     }
   ]
 }

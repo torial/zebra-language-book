@@ -1,0 +1,10 @@
+def main()
+    var xs = [1, 2, 3, 4]
+    var evens = xs.filter(def(x) = x % 2 == 0)
+    print(evens)                                    # [2, 4]
+    print(xs.map(def(x) = x * 10))                  # [10, 20, 30, 40]
+    print(xs.reduce(0, def(acc, x) = acc + x))      # 10
+    var a = 1
+    var b = 2
+    a, b = b, a
+    print("${a} ${b}")                              # 2 1

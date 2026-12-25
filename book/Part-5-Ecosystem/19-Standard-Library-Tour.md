@@ -560,8 +560,8 @@ Ask with `row.has(col)` when a column may be missing.
 `O'Brien` then needs no escaping, and input cannot change the statement.
 
 **A refused statement does not stop the program.** SQLite's message is printed on
-stderr and kept: `exec` returns as usual, so check `db.lastError()` after any write
-whose failure matters, and before `commit()`:
+stderr and kept until the next call: `exec` returns as usual, so check `db.lastError()`
+straight after each write whose failure matters (a later call that succeeds clears it):
 
 ```zebra
 db.begin()

@@ -1,0 +1,24 @@
+class Address
+    var city: str = ""
+
+class User
+    var name: str = ""
+    var address: Address? = nil
+
+def cityOf(u: User?): str
+    return u?.address?.city orelse "unknown"
+
+def greet(name: str?): str
+    if name == nil
+        return "hello, stranger"
+    return "hello, ${name}"          # name is a str here
+
+def main()
+    var u = User()
+    print(cityOf(u))                  # unknown
+    var a = Address()
+    a.city = "Lisbon"
+    u.address = a
+    print(cityOf(u))                  # Lisbon
+    print(greet(nil))                 # hello, stranger
+    print(greet("ana"))               # hello, ana

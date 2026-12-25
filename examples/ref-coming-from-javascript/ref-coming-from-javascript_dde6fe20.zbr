@@ -1,0 +1,8 @@
+def main()
+    var prices = [12, 5, 30, 8]
+    var cheap = prices.filter(def(p) = p < 10)
+    print(cheap)                                       # [5, 8]
+    print(prices.map(def(p) = p * 2))                  # [24, 10, 60, 16]
+    print(prices.reduce(0, def(sum, p) = sum + p))     # 55
+    print(prices.any(def(p) = p > 25))                 # true
+    print(prices.count())                              # 4

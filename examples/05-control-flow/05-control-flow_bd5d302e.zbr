@@ -1,0 +1,3 @@
+if age >= 18
+    print("Adult")
+    print("Checked")  # indented, so it runs only for adults

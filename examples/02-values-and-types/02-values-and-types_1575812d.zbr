@@ -1,0 +1,3 @@
+var total = 7
+var people = 2
+print(total / people)  # 3, not 3.5

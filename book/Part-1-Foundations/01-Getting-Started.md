@@ -4,7 +4,7 @@
 
 **Audience:** All  
 **Time:** 30 minutes  
-**Prerequisites:** None  
+**Prerequisites:** A terminal and a text editor you can use (new to both? [00: Before You Start](00-Before-You-Start.md))  
 **You'll learn:** Install Zebra, run your first program, understand the toolchain
 
 ---
@@ -145,6 +145,10 @@ zebra hello.zbr
 Hello, Zebra!
 ```
 
+Above that line Zebra prints a few of its own (`compiling: hello.zbr`, `parsing...`,
+`parsed OK`, `resolved OK`, `wrote ...`). They are progress, not errors, and they go to the
+error stream, so `zebra hello.zbr > out.txt` puts only `Hello, Zebra!` in the file.
+
 ### What just happened?
 
 1. **`def main()`** — Defined the entry point function. Zebra runs `main` automatically when the program starts.
@@ -152,6 +156,11 @@ Hello, Zebra!
 3. **`zebra hello.zbr`** — Compiled and ran the program.
 
 That's the whole program. No class wrapper, no boilerplate.
+
+**Indentation is the structure.** `print` is indented four spaces under `def main()`,
+which is what makes it part of `main`. There are no braces and no `end`: a block is the
+lines indented under the line that opens it, and it ends at the first line indented
+less. Keep to four spaces.
 
 ### If you're new to programming
 

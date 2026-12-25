@@ -1,0 +1,5 @@
+# a guard clause: after it, input is a str
+def shout(input: str?): str
+    if input == nil
+        return ""
+    return input.upper()
