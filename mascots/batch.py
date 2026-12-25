@@ -2,7 +2,7 @@
 Usage: python batch.py [slug ...]   (no slugs: all). Skips a render whose file already exists."""
 import subprocess, sys, time, os
 
-PLM = "C:/Projects/pocket-lab-manager/out/plm_new.exe"
+PLM = "C:/Projects/pocket-lab-manager/out/plm.exe"
 D = "C:/Projects/.zebra-tmp/zz_mascots"
 REF = D + "/ref_bugnet.png"
 PRE = ("The same cartoon zebra character from the reference image, same art style: bold black "
@@ -11,6 +11,8 @@ POST = (" Lively, natural pose for the action, not standing stiffly. Full body, 
         "no numbers, children's book illustration.")
 
 SCENES = [
+ ("before-start", "The zebra stands at the bottom of a short, friendly staircase of three big colourful toy blocks, one hoof lifted onto the first block, looking up at the next one with an eager, slightly nervous smile."),
+ ("production", "The zebra is a pilot in a leather cap and goggles, ticking items off a clipboard checklist with a pencil, a small red toy propeller plane parked beside it."),
  ("values-types", "The zebra happily sorts colourful toy blocks of different shapes (cubes, balls, pyramids) into three wooden crates, each crate holding one shape."),
  ("collections", "The zebra carries a tall, slightly wobbly stack of colourful gift boxes, balancing it carefully with a cheeky grin."),
  ("functions", "The zebra turns the crank of a small whimsical machine: a red ball drops into a funnel on top and a yellow star pops out of a chute at the side."),

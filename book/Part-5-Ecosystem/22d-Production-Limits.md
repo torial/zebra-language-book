@@ -1,5 +1,7 @@
 # 22d: Production Limits
 
+![](../img/zebra-production.png)
+
 **Audience:** Anyone deciding whether to run a Zebra program as a service, or to ship one to users  
 **Time:** 20 minutes  
 **Prerequisites:** Chapters 12 (errors), 14b (memory) and 14c (threads) help, but are not required  

@@ -9,6 +9,8 @@ from PIL import Image
 BOOK = "C:/Projects/zebra-language-book/book"
 D = "C:/Projects/.zebra-tmp/zz_mascots"
 CHAPTER = {
+ "before-start": "Part-1-Foundations/00-Before-You-Start.md",
+ "production": "Part-5-Ecosystem/22d-Production-Limits.md",
  "values-types": "Part-1-Foundations/02-Values-and-Types.md",
  "collections": "Part-1-Foundations/03-Collections.md",
  "functions": "Part-1-Foundations/04-Functions-and-Scope.md",
@@ -53,6 +55,8 @@ for slug, seed in picks:
     im = im.resize((w, h), Image.LANCZOS)
     dpi = max(w / 1.5, h / 1.9)
     png = f"{BOOK}/img/zebra-{slug}.png"
+    # 128-colour palette keeps the soft transparent edge at a fifth of the size (BUILD.md).
+    im = im.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
     im.save(png, optimize=True, dpi=(dpi, dpi))
     s = io.open(ch, encoding="utf-8", newline="").read()
     if "img/zebra-" in s:

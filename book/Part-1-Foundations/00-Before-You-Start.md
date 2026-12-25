@@ -1,5 +1,7 @@
 # 00: Before You Start
 
+![](../img/zebra-before-start.png)
+
 **Audience:** Readers who have never written a program  
 **Time:** 30 minutes  
 **Prerequisites:** A computer, and permission to install software on it  

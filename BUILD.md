@@ -193,7 +193,7 @@ SVG handling if the diagrams stay as SVG.
 
 ## Chapter mascots
 
-Every chapter and appendix opens with a zebra, `book/img/zebra-*.png`, on the line after its title. 35 in all, 800 KB.
+Every chapter and appendix opens with a zebra, `book/img/zebra-*.png`, on the line after its title. 37 in all, 844 KB.
 
 **The first seven** come from zebralang.org's renders:
 - the reading zebra for the Introduction;
@@ -204,14 +204,14 @@ Every chapter and appendix opens with a zebra, `book/img/zebra-*.png`, on the li
 - the bug net for 22c;
 - the magnifier for Appendix C.
 
-**The other 28** were drawn for the book (2026-12-22): one themed scene per chapter, kept on-model by passing the site's bug-net zebra as a reference image. Everything needed to redraw one is in `mascots/`:
+**The other 30** were drawn for the book (28 on 2026-12-22; 00 Before You Start and 22d Production Limits on 2026-12-25): one themed scene per chapter, kept on-model by passing the site's bug-net zebra as a reference image. Everything needed to redraw one is in `mascots/`:
 
 - `batch.py` holds every chapter's scene prompt. It renders two seeds each on the Tiiny with `plm image FLUX.2-klein-4B --ref`, at about 40 s a render. Prompts ask for no lettering, because the model garbles words.
 - `cutout.py` makes the background transparent. Only near-white connected to the image edge is removed, so the white stripes stay. It refuses a render that is not on a white background.
 - `install.py` takes `picks.txt` (the chosen seed per chapter), cuts each pick out, scales it to 360 px tall, and inserts it after the chapter's title.
 - The paths in these scripts are this machine's.
 
-**Sizing:** the DPI stored in each PNG sets its printed size, at most 1.5 x 1.9 inches. In the HTML build, `assets/zebra-book.css` floats them right at up to 150 px. They are 128-colour palette PNGs, which keeps the soft transparent edge: 4.5 MB as full colour, 0.8 MB reduced, no visible difference at that size.
+**Sizing:** the DPI stored in each PNG sets its printed size, at most 1.5 x 1.9 inches. In the HTML build, `assets/zebra-book.css` floats them right at up to 150 px. They are 128-colour palette PNGs, which keeps the soft transparent edge: 4.5 MB as full colour, 0.8 MB reduced, no visible difference at that size. `install.py` does the reduction (from 2026-12-25; the first 28 were reduced in a separate step). It re-renders the image of every pick it is given, so pass it a picks file with only the new chapters, then append those lines to `picks.txt`.
 
 **Left without one:** the 30-Minute Quickstart and the Syntax Cheat Sheet. Their pages include files from the repo root, so any image path that works in the book breaks on GitHub, and the cheat sheet is meant to print on one page.
 
