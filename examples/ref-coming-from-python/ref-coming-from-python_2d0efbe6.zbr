@@ -1,0 +1,8 @@
+def main()
+    print(7 / 2)                # 3 -- `/` on two ints is integer division
+    print(7 / 2.0)              # 3.5 -- one float operand makes it float division
+    print(-7 / 2)               # -3 -- it truncates toward zero (Python's -7 // 2 is -4)
+    print(-7 % 2)               # -1 -- the remainder takes the dividend's sign (Python: 1)
+    print("café".len)           # 5 -- `.len` counts UTF-8 bytes, not characters
+    print("café".codePointCount())  # 4 -- this counts characters
+    print("abc"[0])             # 97 -- indexing a string gives a byte, not a 1-character str

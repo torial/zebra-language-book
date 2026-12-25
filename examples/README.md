@@ -882,7 +882,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `ref-coming-from-javascript_cb2fc298.zbr` — basic example
 
 ### ref-coming-from-python (2 examples)
-- `ref-coming-from-python_cab01b85.zbr` — basic example
+- `ref-coming-from-python_2d0efbe6.zbr` — basic example
 - `ref-coming-from-python_d53d4b0c.zbr` — basic example
 
 ### ref-patterns-common-tasks (58 examples)
