@@ -386,8 +386,8 @@ For practical purposes: declare your channels and pools at function
 scope (or higher) and pass them by reference. Don't nest them inside
 `allocate Arena()` blocks unless you understand the lifetime implications.
 And keep `allocate` blocks out of any stretch of the program where other
-threads are running: a block swaps the allocator every thread shares, so
-the two together can corrupt memory
+threads are running: while a block is open, what any thread allocates is
+treated as the block's and freed at its end, so the two together corrupt memory
 ([#168](https://github.com/torial/zebra-language/issues/168)).
 
 ---

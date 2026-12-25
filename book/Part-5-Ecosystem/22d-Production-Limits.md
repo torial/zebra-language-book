@@ -120,9 +120,10 @@ enough to log every few minutes. `zebra --census app.zbr` counts allocations by 
 line and reports, at exit, what each line still holds (chapter 14b).
 
 An `allocate Arena()` block bounds memory: what is allocated inside it is freed when the
-block ends. **But an `allocate` block is single-threaded only.** It swaps the
-allocator the whole program uses, so running one while another thread allocates can
-corrupt memory and crash the program intermittently
+block ends. **But an `allocate` block is single-threaded only.** While a block is
+open, what any thread allocates is treated as the block's, and is freed when the block
+ends, so running one while another thread allocates corrupts memory and crashes the
+program, on both backends (through Zig and through V)
 ([#168](https://github.com/torial/zebra-language/issues/168)). Every server
 (`Http.serve`, `Ws.serve`, `Tcp.serve`) runs each connection on its own thread, so:
 

@@ -22,9 +22,9 @@ exit; you never write `free`. When you need to reclaim memory mid-program
 — a streaming file processor, a large batch job, a long-running loop —
 you wrap the work in an `allocate Arena()` block.
 
-> **Single-threaded only.** An `allocate` block swaps the allocator the
-> whole program uses, so it must not run while another thread is
-> allocating. That rules it out in server handlers, which run one thread
+> **Single-threaded only.** While an `allocate` block is open, what any
+> thread allocates is treated as the block's, so a block must not run
+> while another thread is allocating. That rules it out in server handlers, which run one thread
 > per connection ([#168](https://github.com/torial/zebra-language/issues/168));
 > Chapter 22d covers what that means for a long-running server.
 
