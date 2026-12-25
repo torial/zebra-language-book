@@ -398,17 +398,31 @@ def main(zebra):
               " baselined examples no longer exist: the extraction has probably broken.")
         return 2
     regressed = []
+    gained = []
     for k, want in base.items():
         if k not in present:
             continue
         r = recs[k]
         now = sigs[k]
+        # An example that gained a claim that holds (same exit, `none` -> `ok`) is checked
+        # MORE than its baseline says: a gain to lock in, not a regression. The reverse, a
+        # claim lost, still fails -- that is coverage gone.
+        if now is not None and want.endswith(" claims=none") and \
+                now == want[:-len("none")] + "ok":
+            gained.append(k)
+            continue
         if now != want:
             why = (r.get("skip") and "now skipped (" + r["skip"] + ")") or r.get("build") or \
                   (r.get("timeout") and "timed out") or \
                   (r.get("claims") in ("MISMATCH", "NONDETERMINISTIC") and "; ".join(r["problems"])) or \
                   ("was " + want + ", now " + str(now))
             regressed.append((k, why))
+    if gained:
+        print("\n[GAINED] " + str(len(gained)) + " example(s) now carry output claims that hold "
+              "(baselined as claims=none); re-take the baseline (--run --update-baseline, on "
+              "Linux) to lock them in:")
+        for k in gained[:25]:
+            print("   " + k)
     if regressed:
         print("\n[FAIL] " + str(len(regressed)) + " example(s) that used to run as the book says no longer do:")
         for k, why in regressed[:25]:
