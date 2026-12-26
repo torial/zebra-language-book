@@ -207,8 +207,8 @@ def main()
 
     # exe(name, entry_source) → BuildTarget
     var app = b.exe("myapp", "src/main.zbr")
-    app.platform("x86_64-linux")       # recorded; not applied yet (GH-167)
-    app.option("optimize", "Debug")    # passed through to zig build-exe
+    # app.platform("x86_64-linux")     # not applied yet: zebra build refuses it (GH-167)
+    # app.option("optimize", "Debug")  # not applied yet: zebra build refuses it (GH-167)
 
     # lib(name, entry_source) → BuildTarget (stub for now)
     var support = b.lib("support", "src/support.zbr")
@@ -226,22 +226,26 @@ def main()
 today's compiler, chaining two of them together (`t.platform(...).option(...)`,
 or `b.exe(...).option(...)` directly) fails to compile, whichever position the
 chain is in (bare statement, `var` init, or after a stored target). Call each
-one as its own statement on a stored target instead — this is the pattern
-that actually works:
+one as its own statement on a stored target instead.
 
-```zebra
-var t = b.exe("app", "src/main.zbr")
-t.platform("aarch64-linux")
-t.option("optimize", "ReleaseSafe")
+`platform` and `option` are not applied yet. Since Zebra 0.9.2, `zebra build`
+refuses a target that calls either one, naming the target and the value, and
+builds nothing. Before 0.9.2 they were recorded and silently ignored, so the
+build was for the host at the default optimisation (GH-167):
+
+```text
+build: app: platform("aarch64-linux") is not applied yet: zebra build cannot cross-compile, so it would build for this machine. Remove the call to build for this machine.
 ```
+
+For an optimised build, pass `--release` on the command line: `zebra build --release`.
 
 | Method | Effect |
 |---|---|
 | `b.exe(name, entry)` | Add an executable target |
 | `b.lib(name, entry)` | Add a library target (stub — prints a placeholder message at build time) |
 | `b.run()` | Compile all registered exe targets |
-| `target.platform(str)` | Record a target triple (e.g. `"aarch64-linux"`). **Not applied yet** (GH-167): the build is for the host |
-| `target.option(key, val)` | Record a key/value for the target. **Not applied yet** (GH-167): use `zebra build --release` for an optimised build |
+| `target.platform(str)` | A target triple (e.g. `"aarch64-linux"`). **Not applied yet: `zebra build` refuses it** (GH-167) |
+| `target.option(key, val)` | A key/value for the target. **Not applied yet: `zebra build` refuses it** (GH-167); use `zebra build --release` for an optimised build |
 | `target.linkLib(other)` | Record a dependency on another target |
 | `b.dependency(name, ver)` | Reserve a package-manager dependency (post-1.0 stub) |
 
@@ -250,8 +254,9 @@ t.option("optimize", "ReleaseSafe")
 For each `exe` target, `b.run()`:
 1. Builds the entry module and every module it `use`s into `zig-out/bin/<name>`
    (`.exe` on Windows), as a run would, with `--release` / `--turbo` passed on
-2. Records `platform` and `option`, and does **not** apply them yet (GH-167): the
-   binary is for the host, at the optimisation `--release` chose
+2. Refuses, before building anything, a target that calls `platform` or `option`:
+   neither is applied yet (GH-167). The binary is for the host, at the optimisation
+   `--release` chose
 
 `lib` and `test_` targets are stubs — they print a "not yet implemented"
 message. Library output is on the post-1.0 roadmap.
@@ -281,7 +286,6 @@ after `main()` returns:
 def main()
     var b = Build.new()
     var t = b.exe("myapp", "src/main.zbr")
-    t.option("optimize", "ReleaseSafe")
     # no b.run() needed — zebra build calls it automatically
 ```
 
@@ -295,7 +299,7 @@ convention and reads more like a manifest.
 
 These flags apply to `zebra file.zbr` (the single-file form). The
 project build takes `--release`, `--turbo`, `--cpu=` and `--single-threaded` on the
-`zebra build` command line, for every target (`target.option(...)` is recorded, not applied).
+`zebra build` command line, for every target (`target.option(...)` is not applied yet, and `zebra build` refuses it).
 
 | Flag | Effect |
 |---|---|
@@ -465,13 +469,12 @@ def run(opts: cli.Options)
 def main()
     var b = Build.new()
     var t = b.exe("my-tool", "src/main.zbr")
-    t.option("optimize", "ReleaseSafe")
 ```
 
-Run it:
+Run it (`--release` for an optimised binary):
 
 ```bash
-$ zebra build
+$ zebra build --release
 $ zig-out/bin/my-tool --verbose somefile.txt
 Processing somefile.txt
 ```
@@ -479,21 +482,12 @@ Processing somefile.txt
 The compiler resolves `use cli` by looking for `cli.zbr` next to the
 importing file — `src/cli.zbr` is found relative to `src/main.zbr`.
 
-### Adding a debug target
+### Debug and release builds
 
-For a side-by-side debug build, register two exe targets:
-
-```zebra
-def main()
-    var b = Build.new()
-    var t = b.exe("my-tool", "src/main.zbr")
-    t.option("optimize", "ReleaseSafe")
-    var td = b.exe("my-tool-debug", "src/main.zbr")
-    td.option("optimize", "Debug")
-```
-
-`zebra build` produces both binaries. Use the debug one with
-`zebra debug src/main.zbr` for breakpoint sessions.
+`--release` applies to every target of one `zebra build`, and a target cannot
+choose its own optimisation yet (`option(...)` is refused, GH-167). So a debug
+build is a `zebra build` without `--release`, and a release build is one with
+it. For breakpoint sessions, `zebra debug src/main.zbr` builds its own debug binary.
 
 ---
 
@@ -537,8 +531,8 @@ def main()
 
 ### Exercise 1: Two-Target Build
 
-Write a `build.zbr` that produces both a debug and a release build of the
-same source file under different binary names.
+Write a `build.zbr` that produces two programs from one project: `app` from
+`src/main.zbr` and `admin` from `src/admin.zbr`.
 
 <details>
 <summary>Solution</summary>
@@ -546,35 +540,32 @@ same source file under different binary names.
 ```zebra
 def main()
     var b = Build.new()
-    var debug_t = b.exe("app-debug", "src/main.zbr")
-    debug_t.option("optimize", "Debug")
-    var release_t = b.exe("app-release", "src/main.zbr")
-    release_t.option("optimize", "ReleaseSafe")
+    var app = b.exe("app", "src/main.zbr")
+    var admin = b.exe("admin", "src/admin.zbr")
 ```
+
+`zebra build` writes `zig-out/bin/app` and `zig-out/bin/admin`
+(`.exe` on Windows); `zebra build --release` writes optimised builds of both.
 
 </details>
 
-### Exercise 2: Cross-Compilation
+### Exercise 2: What Is Not Applied Yet
 
-Modify Exercise 1 so the release build targets `aarch64-linux` instead of
-the host platform.
+Add `app.platform("aarch64-linux")` to Exercise 1's script and run `zebra build`.
+What does it print, and what does it build?
 
 <details>
 <summary>Solution</summary>
 
-```zebra
-def main()
-    var b = Build.new()
-    var debug_t = b.exe("app-debug", "src/main.zbr")
-    debug_t.option("optimize", "Debug")
-    var release_t = b.exe("app-release", "src/main.zbr")
-    release_t.option("optimize", "ReleaseSafe")
-    release_t.platform("aarch64-linux")
+It refuses the target by name and builds nothing:
+
+```text
+build: app: platform("aarch64-linux") is not applied yet: zebra build cannot cross-compile, so it would build for this machine. Remove the call to build for this machine.
 ```
 
-(Each `BuildTarget` method call is its own statement — chaining two of them
-together, `t.option(...).platform(...)`, does not compile in today's
-compiler even though both are documented as returning the target.)
+Before Zebra 0.9.2 the call was recorded and ignored, so the "cross-compiled"
+binary was quietly built for the host (GH-167). Remove the call; cross-compiling
+from `zebra build` is not available yet.
 
 </details>
 
