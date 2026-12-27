@@ -1,6 +1,6 @@
 # Zebra Programming Book - Code Examples
 
-This directory contains 820 runnable code examples extracted from the Zebra Programming Book.
+This directory contains 817 runnable code examples extracted from the Zebra Programming Book.
 
 ## Organization
 
@@ -47,7 +47,7 @@ build (`--check-full`) for the examples that have a `main`.
 
 ## By the Numbers
 
-- **Total Examples:** 820
+- **Total Examples:** 817
 - **Chapters Covered:** 40
 - **Topics:** 232
 
@@ -631,21 +631,18 @@ build (`--check-full`) for the examples that have a `main`.
 - `22-ffi-and-interop_a05611e2.zbr` — basic example
 - `greeter_host.zbr` — DynLib.open + lookup
 
-### 22b-Build-System-and-Tooling (14 examples)
+### 22b-Build-System-and-Tooling (11 examples)
 - `build.zbr` — basic example
 - `build__2.zbr` — imperative-style build script
-- `22b-build-system-and-tooling_e6c57be2.zbr` — basic example
 - `22b-build-system-and-tooling_eb7a15a6.zbr` — basic example
 - `build__3.zbr` — declarative-style build script
 - `22b-build-system-and-tooling_8394c7ab.zbr` — basic example
 - `22b-build-system-and-tooling_4a770990.zbr` — basic example
 - `22b-build-system-and-tooling_fd52fc95.zbr` — basic example
-- `22b-build-system-and-tooling_d244c54b.zbr` — basic example
-- `22b-build-system-and-tooling_5f9642f4.zbr` — basic example
+- `22b-build-system-and-tooling_7e57cb4b.zbr` — basic example
 - `22b-build-system-and-tooling_f9fd4f57.zbr` — basic example
 - `22b-build-system-and-tooling_e1b3e185.zbr` — basic example
-- `22b-build-system-and-tooling_489777a7.zbr` — basic example
-- `22b-build-system-and-tooling_246b02c3.zbr` — basic example
+- `22b-build-system-and-tooling_305f1f4c.zbr` — basic example
 
 ### 22c-Testing-and-Validation (17 examples)
 - `22c_first_test.zbr` — writing a single test

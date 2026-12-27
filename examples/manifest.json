@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "total_examples": 820,
-  "generated": "1798224351.7389078",
+  "total_examples": 817,
+  "generated": "1798225096.1240804",
   "examples": [
     {
       "chapter": "00-Before-You-Start",
@@ -3652,13 +3652,6 @@
     },
     {
       "chapter": "22b-Build-System-and-Tooling",
-      "file": "22b-build-system-and-tooling_e6c57be2.zbr",
-      "teaches": null,
-      "project": null,
-      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_e6c57be2.zbr"
-    },
-    {
-      "chapter": "22b-Build-System-and-Tooling",
       "file": "22b-build-system-and-tooling_eb7a15a6.zbr",
       "teaches": null,
       "project": null,
@@ -3694,17 +3687,10 @@
     },
     {
       "chapter": "22b-Build-System-and-Tooling",
-      "file": "22b-build-system-and-tooling_d244c54b.zbr",
+      "file": "22b-build-system-and-tooling_7e57cb4b.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_d244c54b.zbr"
-    },
-    {
-      "chapter": "22b-Build-System-and-Tooling",
-      "file": "22b-build-system-and-tooling_5f9642f4.zbr",
-      "teaches": null,
-      "project": null,
-      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_5f9642f4.zbr"
+      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_7e57cb4b.zbr"
     },
     {
       "chapter": "22b-Build-System-and-Tooling",
@@ -3722,17 +3708,10 @@
     },
     {
       "chapter": "22b-Build-System-and-Tooling",
-      "file": "22b-build-system-and-tooling_489777a7.zbr",
+      "file": "22b-build-system-and-tooling_305f1f4c.zbr",
       "teaches": null,
       "project": null,
-      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_489777a7.zbr"
-    },
-    {
-      "chapter": "22b-Build-System-and-Tooling",
-      "file": "22b-build-system-and-tooling_246b02c3.zbr",
-      "teaches": null,
-      "project": null,
-      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_246b02c3.zbr"
+      "path": "examples/22b-build-system-and-tooling/22b-build-system-and-tooling_305f1f4c.zbr"
     },
     {
       "chapter": "22c-Testing-and-Validation",

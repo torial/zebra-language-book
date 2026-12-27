@@ -1,3 +1,0 @@
-var t = b.exe("app", "src/main.zbr")
-t.platform("aarch64-linux")
-t.option("optimize", "ReleaseSafe")

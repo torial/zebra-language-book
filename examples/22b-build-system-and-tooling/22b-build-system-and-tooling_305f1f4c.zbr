@@ -1,0 +1,4 @@
+def main()
+    var b = Build.new()
+    var app = b.exe("app", "src/main.zbr")
+    var admin = b.exe("admin", "src/admin.zbr")

@@ -7,8 +7,8 @@ def main()
 
     # exe(name, entry_source) → BuildTarget
     var app = b.exe("myapp", "src/main.zbr")
-    app.platform("x86_64-linux")       # recorded; not applied yet (GH-167)
-    app.option("optimize", "Debug")    # passed through to zig build-exe
+    # app.platform("x86_64-linux")     # not applied yet: zebra build refuses it (GH-167)
+    # app.option("optimize", "Debug")  # not applied yet: zebra build refuses it (GH-167)
 
     # lib(name, entry_source) → BuildTarget (stub for now)
     var support = b.lib("support", "src/support.zbr")

@@ -1,6 +1,0 @@
-def main()
-    var b = Build.new()
-    var t = b.exe("my-tool", "src/main.zbr")
-    t.option("optimize", "ReleaseSafe")
-    var td = b.exe("my-tool-debug", "src/main.zbr")
-    td.option("optimize", "Debug")

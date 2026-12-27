@@ -1,6 +1,0 @@
-def main()
-    var b = Build.new()
-    var debug_t = b.exe("app-debug", "src/main.zbr")
-    debug_t.option("optimize", "Debug")
-    var release_t = b.exe("app-release", "src/main.zbr")
-    release_t.option("optimize", "ReleaseSafe")
