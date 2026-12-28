@@ -118,8 +118,8 @@ uses another `.zbr` file on its own, put that file beside the source (Chapter 10
 | `zebra test --target v FILE` | Write a V test runner instead of the program: the same tests, order, `RUN:`/`PASS:`/`FAIL:` lines and exit code as `zebra test` |
 
 `--target v` refuses the flags it cannot honour yet, by name, with exit 2 and no file:
-`--release` (build the `.v` with `v -prod` yourself), `--coverage`, `--cpu` and
-`--library-mode`. `--turbo` works with it.
+`--release` (build the `.v` with `v -prod` yourself), `--coverage` and `--cpu` among
+them. `--turbo` works with it.
 
 ## GUI programs
 
