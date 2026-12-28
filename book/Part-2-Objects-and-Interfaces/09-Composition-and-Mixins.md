@@ -95,7 +95,7 @@ def main()
   name, that's a compile error — pick one or rename one.
 
 > **Do not redeclare a mixin's field or method on the class.** A field with
-> the mixin field's name is not the same field: Zebra 0.9.1 accepts it and gives
+> the mixin field's name is not the same field: Zebra 0.9.2 accepts it and gives
 > the class a second, separate copy, which the mixin's methods never see. The
 > program runs and prints stale values. A method with the mixin method's name
 > fails when the program is built (a "duplicate struct member" error). Both

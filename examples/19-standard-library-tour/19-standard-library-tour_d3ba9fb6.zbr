@@ -1,0 +1,14 @@
+def main()
+    Log.info("server starting on :8080")
+    Log.warn("config key missing — using default")
+    Log.err("database connection failed")   # `Log.error` is the same call
+
+    # JSON-lines output for ingestion by log aggregators. `data` is a plain
+    # str that gets embedded as the JSON-string value of the "data" field —
+    # it is NOT merged in as structured key/value pairs, so pre-format it
+    # yourself if you want nested JSON there.
+    Log.json("info", "request handled", "method=GET path=/api")
+
+    # Also append each later JSON line to a file (stderr still gets it):
+    Log.setFile("./out.log")
+    Log.json("info", "now also in out.log", "")

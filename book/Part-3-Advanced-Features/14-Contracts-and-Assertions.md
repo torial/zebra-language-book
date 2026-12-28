@@ -176,7 +176,9 @@ post-condition check.
 
 A class `invariant` block lists conditions that must hold whenever the
 object is observable from outside.  Zebra checks the invariant after `cue
-init` returns and after every public method exits:
+init` returns and after every public method exits. A type with no `cue init`
+is checked whenever a value is built: a struct made by position or by name, a
+copy made with `except`, or a class made through its generated constructor:
 
 ```zebra
 # file: 14_invariant.zbr

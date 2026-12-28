@@ -5,8 +5,7 @@
 def main()
     var args = Arg.parse()
 
-    # flag() takes BOTH a long and a short form — there's no 1-argument
-    # overload, even if you never plan to use the short form.
+    # flag() takes a long form and, optionally, a short one.
     var verbose = args.flag("--verbose", "-v")
     var output = args.option("--out", "default.txt")
 

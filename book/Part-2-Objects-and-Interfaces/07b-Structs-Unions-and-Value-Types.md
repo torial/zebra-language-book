@@ -168,6 +168,8 @@ def main()
     print(owned.verbose)  # false (unchanged)
 ```
 
+`except` works on structs only. On a class it is refused: a class instance is a reference, so there is no value to copy. Construct a new instance instead, or declare the type as a `struct`.
+
 ### Critical rule: no method chaining on temporaries
 
 ```zebra
@@ -277,7 +279,11 @@ def main()
 
 **Rules:**
 - Each `on` arm binds the variant's payload to a name (`as r`, `as d`)
-- `else` with `pass` is required for non-exhaustive branches
+- A branch with no `else` must cover every value. On a union or enum that means an
+  unguarded arm for each member; a branch on a number, `str`, `char` or struct pattern
+  always needs an `else` (`else` with `pass` if nothing should happen), and a `bool`
+  branch needs `on true` and `on false`. An arm with an `if` guard does not count toward
+  covering its member.
 - Payload-less variants (`point`) don't need `as` binding
 
 ### Branch on enums and strings

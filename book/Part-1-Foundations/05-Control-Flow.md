@@ -226,7 +226,12 @@ branch color
         print("Stop")
     on "green"
         print("Go")
+    else
+        pass
 ```
+
+Python's `match` quietly matches nothing when no case fits. A Zebra `branch` on a string
+must say what happens then: without the `else` the compiler refuses it.
 
 ---
 

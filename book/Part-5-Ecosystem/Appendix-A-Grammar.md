@@ -123,10 +123,9 @@ def divide(a: int, b: int): Result
 
 ### Basic Class Definition
 
-The constructor keyword is `cue init`, not `def init` — a plain `def
-init` collides with the class's auto-generated default constructor and
-fails full compile with `error: duplicate struct member name 'init'`
-(it passes `zebra -c`, so this one is a checker blind spot):
+The constructor keyword is `cue init`, not `def init`. A plain `def init`
+would collide with the class's generated constructor, and `zebra -c` refuses
+it: "the constructor is written `cue init(...)`, not `def init`":
 
 ```zebra
 class Person
@@ -600,9 +599,9 @@ text.charAt(0)                  # Byte at position (returns `byte`, not `str`)
 
 ### List Operations
 
-A bare `List()` with no type argument and no annotated `var` type
-compiles under `zebra -c` but fails full compile — give it a type
-argument. `.remove()` takes an **index**, not a value — there's no
+A bare `List()` with no type argument and no annotated `var` type is
+refused ("'List()' needs its type argument here") — write `List(int)()`
+or annotate the variable. `.remove()` takes an **index**, not a value — there's no
 remove-by-value; filter it out instead:
 
 ```zebra
@@ -706,9 +705,9 @@ assert x > 0, "x must be positive"
 ### Mixins
 
 Mixins are pulled in with `adds`, not `implements` — `implements` is
-for interfaces. `class Person implements Serializable` compiles under
-`zebra -c` but fails full compile with `error: use of undeclared
-identifier 'Serializable'`:
+for interfaces. `class Person implements Serializable` is refused, and the
+message names the fix ("'Serializable' is a mixin: bring it in with `adds
+Serializable`"):
 
 ```zebra
 mixin Serializable
@@ -799,9 +798,8 @@ namespace MyApp.Utils
 | `union` | `Shape.circle(5)` | Stack | Tagged union |
 
 A bare `List()` / `HashMap()` with no type argument and no annotated
-`var` type is a checker blind spot: it compiles under `zebra -c` but
-fails full compile with `error: expected expression, found 'anytype'`
-— always supply the type, as in the examples above.
+`var` type is refused, naming both fixes: supply the type argument or
+annotate the variable, as in the examples above.
 
 ---
 

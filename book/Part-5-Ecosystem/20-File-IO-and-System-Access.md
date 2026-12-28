@@ -505,7 +505,9 @@ def main()
     Http.serve(8080, handle)
 ```
 
-`HttpResponse.new(status, body)` builds a response with any other status code; a
+`HttpResponse.new(status, body)` builds a response with any other status code from 100
+to 599: a constant outside that range is refused by the compiler, and one computed at run
+time stops the program (`HttpResponse.new: 600 is not an HTTP status (100..599)`). A
 response's body is its `.text`.
 
 For a typical small server (under 1000 RPS) the server primitives are

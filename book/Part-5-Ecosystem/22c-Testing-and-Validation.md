@@ -67,6 +67,10 @@ Internally, `zebra test`:
 4. Runs the synthetic main and counts pass/fail
 5. Exits `0` if all passed, `1` if any failed
 
+If there is nothing to run (the file has no `test_*` functions, or an `--only` or `--tag`
+filter matches none of them), `zebra test` exits `2` before building and says which case
+it is; `zebra test --list FILE` prints the tests a file has.
+
 Tests run **sequentially in declaration order**. A failure in one test
 does not abort the others — every test gets a chance to run, so you see
 all the failures in one pass.

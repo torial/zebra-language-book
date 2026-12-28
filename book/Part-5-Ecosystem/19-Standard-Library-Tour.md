@@ -148,6 +148,9 @@ def main()
     print(result)  # "Hello, World!"
 ```
 
+Printing the builder itself shows the same text: `print(sb)` prints `Hello, World!`
+(since 0.9.2; before, it printed the builder's bytes as numbers).
+
 ---
 
 ## Collection Operations
@@ -376,8 +379,7 @@ accessors instead:
 def main()
     var args = Arg.parse()
 
-    # flag() takes BOTH a long and a short form — there's no 1-argument
-    # overload, even if you never plan to use the short form.
+    # flag() takes a long form and, optionally, a short one.
     var verbose = args.flag("--verbose", "-v")
     var output = args.option("--out", "default.txt")
 
@@ -393,11 +395,17 @@ def main()
 
 | Call | Returns | Notes |
 |---|---|---|
-| `args.positional(i)` | `str?` | i-th non-flag argument, 0-based |
-| `args.flag(long, short)` | `bool` | true if either form is present; **both forms are required arguments** |
+| `args.positional(i)` | `str?` | i-th non-flag argument, 0-based; everything after `--` counts |
+| `args.flag(long)` / `args.flag(long, short)` | `bool` | true if either form is present |
 | `args.option(name, default)` | `str` | value after `name`, or `default` if absent |
 | `args.optionInt(name, default)` | `int` | same, parsed as an integer |
-| `args.contains(name)` | `bool` | true if `name` appears anywhere in argv |
+| `args.contains(name)` | `bool` | true if `name` appears before any `--` |
+
+Nothing after the first `--` is a flag (since 0.9.2): `prog -v -- -x in.txt` has the flag `-v`
+and the positionals `-x` and `in.txt`. An option's value written with a space (`--out
+a.txt`) also counts as a positional, since nothing knows which flags take values, so a
+program that reads positionals should ask for `--out=a.txt`. With compile-and-run,
+`zebra prog.zbr -- -c` hands `-c` to the program rather than to the compiler.
 
 ---
 
@@ -489,12 +497,7 @@ severity levels:
 def main()
     Log.info("server starting on :8080")
     Log.warn("config key missing — using default")
-    # NOTE: the error-level call is `Log.err`, not `Log.error` — `Log.error`
-    # both fails to compile if anything follows it (misread by the checker
-    # as a noreturn/error-raising call) and isn't implemented in codegen
-    # (`Log.error` alone gives "selfhost: unknown Log.error"). QUICKSTART's
-    # own table documents `Log.error(msg)`, which is also wrong today.
-    Log.err("database connection failed")
+    Log.err("database connection failed")   # `Log.error` is the same call
 
     # JSON-lines output for ingestion by log aggregators. `data` is a plain
     # str that gets embedded as the JSON-string value of the "data" field —
@@ -502,17 +505,17 @@ def main()
     # yourself if you want nested JSON there.
     Log.json("info", "request handled", "method=GET path=/api")
 
-    # Redirect to a file (subsequent calls write there):
+    # Also append each later JSON line to a file (stderr still gets it):
     Log.setFile("./out.log")
-    Log.info("now writing to a file")
+    Log.json("info", "now also in out.log", "")
 ```
 
 | Call | Notes |
 |---|---|
 | `Log.info(msg)` / `Log.warn(msg)` | Timestamped line; uppercase level prefix |
-| `Log.err(msg)` | Same, at error level — **not** `Log.error`, despite QUICKSTART documenting that name |
+| `Log.err(msg)` / `Log.error(msg)` | Same, at error level; the two names are one call |
 | `Log.json(level, msg, data)` | One JSON object per line; `data` is a `str`, embedded as the "data" field's string value |
-| `Log.setFile(path)` | Redirect all subsequent log output to a file |
+| `Log.setFile(path)` | Also append each later `Log.json` line to `path` (stderr still gets it); `info`/`warn`/`err` lines are not written there; `""` closes it |
 
 For interactive output use `print`; for diagnostic output meant for
 operators or log files, use `Log`.
@@ -598,7 +601,7 @@ def main()
 | Call | Returns | Notes |
 |---|---|---|
 | `Compress.gzip(data)` | `str` | gzip-compress a string; result is raw bytes packed into a `str`, not text |
-| `Compress.gunzip(data)` | `str?` | gzip-decompress; `nil` on invalid input |
+| `Compress.gunzip(data)` | `str?` | gzip-decompress; `nil` on invalid input, including a wrong CRC-32 or length trailer (since 0.9.2) |
 
 Useful when reading or writing `.gz` files, or when sending compressed
 payloads over the network without depending on the transport's
@@ -609,18 +612,16 @@ compression.
 ## Cryptography: `Crypto`
 
 `Crypto` provides authenticated symmetric encryption (AES-256-GCM). It's
-the right tool for "encrypt this value so an operator can't read it" —
-not for password hashing (use bcrypt/argon2 via FFI) and not for TLS
-(use the `Ws` / `Http` modules, which handle TLS themselves).
+the right tool for "encrypt this value so an operator can't read it". It
+also hashes passwords (argon2id), makes secure random tokens and compares
+secrets in constant time. It is not for TLS (use the `Ws` / `Http` modules,
+which handle TLS themselves).
 
-> **No key-derivation helper.** An earlier build of the compiler added
-> `Crypto.deriveKey(password, salt)`, and it's still listed in some
-> notes — but calling it today compiles fine under `zebra -c` (the
-> checker accepts it) and then fails at full compile with `error:
-> selfhost: unknown Crypto.deriveKey` — the code generator never
-> learned about it. Until that's fixed, supply your own fixed-length
-> key string (from a secrets manager, an environment variable, etc.)
-> instead of deriving one from a password.
+> **Deriving a key.** `Crypto.deriveKey(secret, salt)` turns a secret and a salt into a
+> 32-byte key, returned as 64 hex characters (HKDF-SHA256). HKDF is fast by design, so
+> it does not slow down someone guessing a weak human password: derive from a long
+> random secret (from a secrets manager or an environment variable). To store a
+> password a person typed, use `Crypto.hashPassword` instead (below).
 
 ```zebra
 def main()
@@ -639,6 +640,11 @@ def main()
 |---|---|---|
 | `Crypto.encrypt(key, plaintext)` | `str` | AES-256-GCM; output is hex-encoded |
 | `Crypto.decrypt(key, ciphertext)` | `str?` | `nil` on authentication failure (wrong key or tampered ciphertext) |
+| `Crypto.deriveKey(secret, salt)` | `str` | HKDF-SHA256; a 32-byte key as 64 hex characters |
+| `Crypto.hashPassword(pw)` | `str` | argon2id, as a PHC string carrying its own random salt; store the whole string |
+| `Crypto.verifyPassword(pw, phc)` | `bool` | true when `phc` is that password's hash; a malformed string is `false` |
+| `Crypto.randomToken(n)` | `str` | `n` bytes from the OS's secure random source, as `2n` hex characters |
+| `Crypto.equal(a, b)` | `bool` | compare tokens and MACs in time that does not depend on where they differ |
 
 Notice the key comes **first** in both calls — some older notes show
 `Crypto.encrypt(plaintext, key)` with the arguments reversed, which
@@ -649,12 +655,29 @@ The `str?` return on `decrypt` is the API's safety mechanism — checking
 for `nil` is **mandatory** because that's how you detect a tampered or
 forged ciphertext. Don't `!` the result without thinking about it.
 
+Storing a password is a different job: keep only its hash, and check a login against it.
+
+```zebra
+# file: stdlib-crypto-password.zbr
+# teaches: hashing and verifying a password
+# chapter: 19
+
+def main()
+    var stored = Crypto.hashPassword("correct horse battery staple")
+    print(stored.startsWith("$argon2id$"))
+    print(Crypto.verifyPassword("correct horse battery staple", stored))
+    print(Crypto.verifyPassword("wrong guess", stored))
+```
+
+It prints `true`, `true`, `false`. The hash carries its own random salt, so hashing the
+same password twice gives two different strings, and both verify.
+
 ---
 
 ## Dates with Time Zones: `DateTime.inZone`
 
 The `DateTime` module ships with an embedded IANA timezone table covering
-~75 zones. `inZone("Region/City")` is an **instance** method — call it on
+82 zones. `inZone("Region/City")` is an **instance** method — call it on
 a `DateTime` value (such as the one `DateTime.now()` returns), not on the
 `DateTime` module itself: `DateTime.inZone(...)` is refused, and the message
 names the module's static functions (`fromEpoch`, `local`, `now`, `of`).
@@ -674,15 +697,18 @@ def main()
             print("${zone}: not in the zone table")
 ```
 
-> **Known issue (0.9.1):** the zoned value prints with a `Z` suffix, which
-> claims UTC; `11:07:41Z` for New York should read `11:07:41-05:00`. Comparing a
-> zoned value with a UTC one is off by the offset for the same reason
-> ([#107](https://github.com/torial/zebra-language/issues/107)). Use the zoned
-> value for display, and compare the UTC ones.
+> **The zoned value is the same moment.** Since 0.9.2 a value from `inZone` keeps the
+> instant and carries its offset in `offsetMinutes`: `toIso8601()` prints New York's
+> wall clock with its offset (`11:07:41-05:00`, where a UTC value ends in `Z`), and
+> `==`, `before` and `secondsBetween` compare instants, so a zoned view and its UTC
+> original are equal. In 0.9.1 the zoned value printed `11:07:41Z` and compared off by
+> the offset ([#107](https://github.com/torial/zebra-language/issues/107)).
 
 The table includes the major US, EU, AU, and NZ zones plus the typical
-international set. DST is handled correctly for the included rule families
-(US, EU, AU, NZ).
+international set. Each zone follows its current rules, so offsets are right for
+dates from 2027 on and for recent years; a date before a zone's current rules
+(US summer time before 2007, the EU's before 1996) can be an hour off
+([#173](https://github.com/torial/zebra-language/issues/173)).
 
 > **There is no way to list the zone table at run time.** `DateTime.listZones()`
 > does not exist (the compiler refuses it by name), so treat the zone families

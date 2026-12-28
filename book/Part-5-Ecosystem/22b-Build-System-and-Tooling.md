@@ -222,11 +222,10 @@ def main()
 
 ### BuildTarget chain methods
 
-`platform`/`option`/`linkLib` are documented as returning the target — but in
-today's compiler, chaining two of them together (`t.platform(...).option(...)`,
-or `b.exe(...).option(...)` directly) fails to compile, whichever position the
-chain is in (bare statement, `var` init, or after a stored target). Call each
-one as its own statement on a stored target instead.
+`platform`, `option` and `linkLib` are documented as returning the target, but
+chaining calls on a target (`b.exe(...).linkLib(...)`) does not compile. Store the
+target in a variable and call each method as its own statement, as the example above
+does.
 
 `platform` and `option` are not applied yet. Since Zebra 0.9.2, `zebra build`
 refuses a target that calls either one, naming the target and the value, and

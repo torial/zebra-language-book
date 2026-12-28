@@ -220,13 +220,12 @@ def main()
     app.do_work()
 ```
 
-> **Why `log_error`, not `error`?** `error` is a plain identifier in Zebra
-> itself, but an interface's methods are also emitted as a Zig vtable field
-> name, and `error` is a Zig keyword there — `interface Logger` with a plain
-> `def error(...)` type-checks but fails at build with a Zig parse error
-> (`expected '.', found ':'`). It's a gap in the compiler's keyword-escaping
-> for interface vtables specifically (GH-165, fixed after 0.9.1), not a rule of
-> the language — until a release has the fix, avoid `error` as an interface method name.
+> **Could `log_error` be called `error`?** Yes. `error` is a plain identifier in Zebra
+> itself, and since 0.9.2 it is fine as an interface method name too. In 0.9.1 an
+> interface's methods were written into a Zig vtable without escaping, so `interface
+> Logger` with a plain `def error(...)` type-checked and then failed at build with a Zig
+> parse error (`expected '.', found ':'`) (GH-165). If you must support 0.9.1, avoid
+> `error` as an interface method name.
 
 ---
 

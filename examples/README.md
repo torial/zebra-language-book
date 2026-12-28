@@ -1,6 +1,6 @@
 # Zebra Programming Book - Code Examples
 
-This directory contains 817 runnable code examples extracted from the Zebra Programming Book.
+This directory contains 818 runnable code examples extracted from the Zebra Programming Book.
 
 ## Organization
 
@@ -47,9 +47,9 @@ build (`--check-full`) for the examples that have a `main`.
 
 ## By the Numbers
 
-- **Total Examples:** 817
+- **Total Examples:** 818
 - **Chapters Covered:** 40
-- **Topics:** 232
+- **Topics:** 233
 
 ## Quick Reference
 
@@ -548,7 +548,7 @@ build (`--check-full`) for the examples that have a `main`.
 - `19-22_final-chapters_9f6e3064.zbr` — basic example
 - `19-22_final-chapters_b28cfe07.zbr` — basic example
 
-### 19-Standard-Library-Tour (23 examples)
+### 19-Standard-Library-Tour (24 examples)
 - `stdlib-string-inspect.zbr` — string properties and inspection methods
 - `stdlib-string-case.zbr` — case conversion methods
 - `stdlib-string-split-join.zbr` — splitting and joining strings
@@ -565,11 +565,12 @@ build (`--check-full`) for the examples that have a `main`.
 - `stdlib-json.zbr` — JSON parsing and generation
 - `stdlib-file-io.zbr` — file system operations
 - `stdlib-console-io.zbr` — printing to console
-- `19-standard-library-tour_64552e94.zbr` — basic example
+- `19-standard-library-tour_d3ba9fb6.zbr` — basic example
 - `19-standard-library-tour_b340ac6e.zbr` — basic example
 - `19-standard-library-tour_39738e02.zbr` — basic example
 - `19-standard-library-tour_f7cad1ff.zbr` — basic example
 - `19-standard-library-tour_2f7f8822.zbr` — basic example
+- `stdlib-crypto-password.zbr` — hashing and verifying a password
 - `19-standard-library-tour_cd35c09f.zbr` — basic example
 - `stdlib-data-processing.zbr` — combining stdlib functions for data processing
 

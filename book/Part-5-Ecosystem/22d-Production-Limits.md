@@ -11,7 +11,7 @@
 
 The rest of the book teaches what Zebra does. This chapter is about where it stops: the
 behaviour you need to know before a program runs unattended. Everything here is true of
-Zebra 0.9.1. Where a limit has an issue in the
+Zebra 0.9.2. Where a limit has an issue in the
 [compiler's tracker](https://github.com/torial/zebra-language/issues), it is named, so you
 can see whether it has changed since.
 
@@ -168,10 +168,10 @@ program, on both backends (through Zig and through V)
 - The executable needs nothing beside it: the runtime, and SQLite if the program uses it,
   are linked in. On Windows a `--release` build also writes a `.pdb` (debug symbols) next
   to it, which the program does not need.
-- `zebra build` builds for the machine it runs on. A build file's `platform(...)` and
-  `option(...)` are recorded but not applied yet
-  ([#167](https://github.com/torial/zebra-language/issues/167)), so to ship a Linux
-  binary, build it on Linux.
+- `zebra build` builds for the machine it runs on. It refuses a target that calls
+  `platform(...)` or `option(...)`, naming the call, and builds nothing
+  ([#167](https://github.com/torial/zebra-language/issues/167)); to ship a Linux binary,
+  build it on Linux.
 
 ## What does not exist yet
 

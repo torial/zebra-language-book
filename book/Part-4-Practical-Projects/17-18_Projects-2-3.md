@@ -88,7 +88,7 @@ escaped correctly without any hand-written string gymnastics.
 The router is a single function from `HttpRequest` to `HttpResponse`. The
 built-in `HttpResponse` has factories for the common cases — `HttpResponse.ok(body)`
 and `HttpResponse.notFound(body)` — and `HttpResponse.new(status, body)` for any
-other status code.
+other status code (100 to 599; anything else is refused).
 
 ```zebra
 # file: router.zbr

@@ -199,6 +199,10 @@ def main()
     print(safe_name)  # Guest
 ```
 
+`orelse` belongs on a value that can be nil. On one that cannot, such as an `int` or a
+`str` returned by a function declared `: str`, the compiler refuses it and names the type:
+drop the `orelse`, or make the value optional.
+
 ---
 
 ## Real World: Database Queries

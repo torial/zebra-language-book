@@ -3,17 +3,17 @@
 ![](../img/zebra-command-line.png)
 
 This appendix lists every command and flag of the `zebra` compiler in the release this book
-targets (0.9.1). `zebra --help` prints the same list on your machine, and the book's CI fails if
+targets (0.9.2). `zebra --help` prints the same list on your machine, and the book's CI fails if
 the two ever differ. The chapters teach each command in context; this is the place to look one up.
 
 Flag conventions: a whole word takes two dashes (`--turbo`); a single letter takes one (`-c`).
 Flags are case-sensitive, and an unrecognised flag is an error, not ignored. A flag that takes a
-value accepts both `--NAME VALUE` and `--NAME=VALUE`, except `--also=LIST` and `--census=host`,
-which take only the `=` form (with a space, the value is read as the source file).
+value accepts both `--NAME VALUE` and `--NAME=VALUE`, except `--census=host`, which takes only
+the `=` form (with a space, `host` is read as the source file).
 
 **Put the command word first** when you combine it with a value flag: `zebra test --only
-test_add f.zbr`, not `zebra --only test_add test f.zbr`. In 0.9.1 a value given with a space before
-the command can be read as the command itself.
+test_add f.zbr` reads most clearly. Since 0.9.2 `zebra --only test_add test f.zbr` works too;
+in 0.9.1 a value given with a space before the command could be read as the command itself.
 
 ## Commands
 
@@ -46,6 +46,7 @@ the command can be read as the command itself.
 | `zebra debug` | `--dump-map FILE` | Print the `.zbr` to `.zig` line map the debugger uses |
 | | `--dump-transform FILE` | Read one debug-protocol message on stdin and print what the relay would forward |
 | `zebra diagnostics` | `--out F` | Write the JSON to `F` instead of stdout |
+| `zebra diagnostics` | `--module-path DIR` | Resolve `use` on `DIR` too, as a build would; without it a module found only there is reported as not found |
 | `zebra fmt` | `--check` | Change nothing; exit 1 if the file would be reformatted |
 | | `--print` | Print the formatted file to stdout instead of rewriting it |
 | `zebra up` | `--check` | Only report whether a newer release exists |
@@ -91,8 +92,9 @@ and neither implies the other. A shipping build is `zebra --release --turbo app.
 A `.zbr` file found on `--module-path` is read **for its types only**. Its code is not compiled
 into your program. That is for a program built into a host that supplies the module's
 generated code. The compiler prints a note naming each such module. To build a program that
-uses another `.zbr` file on its own, put that file beside the source (Chapter 10b). A prebuilt
-library (`.lib`, `.a`, `.so`, `.dylib`) found there is linked (Chapter 22).
+uses another `.zbr` file on its own, put that file beside the source (Chapter 10b). A C source
+(`.c`) found there is compiled and linked, and a prebuilt library (`.lib`, `.a`, `.so`,
+`.dylib`) is linked (Chapter 22).
 
 ## Measuring a program
 
@@ -113,6 +115,11 @@ library (`.lib`, `.a`, `.so`, `.dylib`) found there is linked (Chapter 22).
 | `--target v --partial` | ... and keep the partial `.v` of a refused emit (still exit 1; for working on the emitter) |
 | `--target v --no-gc` | ... and write the run line with V's garbage collector off |
 | `--target v --gc` | Accepted and unneeded: V's collector is the default (kept so an older command line still runs) |
+| `zebra test --target v FILE` | Write a V test runner instead of the program: the same tests, order, `RUN:`/`PASS:`/`FAIL:` lines and exit code as `zebra test` |
+
+`--target v` refuses the flags it cannot honour yet, by name, with exit 2 and no file:
+`--release` (build the `.v` with `v -prod` yourself), `--coverage`, `--cpu` and
+`--library-mode`. `--turbo` works with it.
 
 ## GUI programs
 
